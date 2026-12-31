@@ -48,25 +48,30 @@ export default function Navbar({ overlay = false }) {
   const isOverlayTop = overlay && !scrolled && !mobileMenuOpen;
 
   const headerClass = isOverlayTop
-    ? "fixed top-0 inset-x-0 z-50 border-b border-[#f2ede4]/10 bg-transparent text-[#f2ede4] transition-colors duration-200"
+    ? "fixed top-0 inset-x-0 z-50 border-b border-[#f2ede4]/10 bg-transparent text-[#f2ede4] transition-[background-color,border-color] duration-150"
     : overlay
-    ? "fixed top-0 inset-x-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-colors duration-200"
-    : "sticky top-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-colors duration-200";
+    ? "fixed top-0 inset-x-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-[background-color,border-color] duration-150"
+    : "sticky top-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-[background-color,border-color] duration-150";
 
   const mutedText = isOverlayTop
-    ? "text-[#f2ede4]/70 hover:text-[#f2ede4]"
+    ? "text-[#f2ede4]/80 hover:text-[#f2ede4]"
     : "text-[var(--text-secondary)] hover:text-[var(--text-main)]";
 
   const iconBtnClass = isOverlayTop
-    ? "h-9 w-9 rounded-lg border border-[#f2ede4]/12 text-[#f2ede4]/75 hover:text-[#f2ede4] hover:border-[#f2ede4]/25 flex items-center justify-center transition-colors"
-    : "h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] flex items-center justify-center transition-colors";
+    ? "h-9 w-9 rounded-lg border border-[#f2ede4]/20 text-[#f2ede4]/85 hover:text-[#f2ede4] hover:border-[#f2ede4]/35 flex items-center justify-center"
+    : "h-9 w-9 rounded-lg border border-[var(--border-strong)] text-[var(--text-main)] hover:bg-[var(--bg-elevated)] flex items-center justify-center";
 
   return (
     <header className={headerClass}>
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         <div className="flex items-center justify-between h-16">
           {/* Flat editorial wordmark + minimal ember mark */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Link
+            href="/"
+            className={`flex items-center gap-2.5 group shrink-0 ${
+              isOverlayTop ? "text-[#f2ede4]" : "text-[var(--text-main)]"
+            }`}
+          >
             <span
               className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0"
               aria-hidden="true"
@@ -84,7 +89,7 @@ export default function Navbar({ overlay = false }) {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors relative py-1 ${
+                  className={`text-sm font-medium relative py-1 ${
                     active
                       ? isOverlayTop
                         ? "text-[#f2ede4]"
@@ -103,7 +108,7 @@ export default function Navbar({ overlay = false }) {
             {user && (
               <Link
                 href="/dashboard"
-                className={`text-sm font-medium transition-colors relative py-1 ${
+                className={`text-sm font-medium relative py-1 ${
                   isActive("/dashboard")
                     ? isOverlayTop
                       ? "text-[#f2ede4]"
@@ -126,11 +131,8 @@ export default function Navbar({ overlay = false }) {
               className={iconBtnClass}
               aria-label="Toggle color theme"
             >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4" strokeWidth={1.5} />
-              ) : (
-                <Moon className="w-4 h-4" strokeWidth={1.5} />
-              )}
+              <Sun className="w-4 h-4 hidden dark:block" strokeWidth={1.5} />
+              <Moon className="w-4 h-4 block dark:hidden" strokeWidth={1.5} />
             </button>
 
             {user && (
@@ -261,7 +263,7 @@ export default function Navbar({ overlay = false }) {
               <div className="flex items-center gap-4 pl-2">
                 <Link
                   href="/login"
-                  className={`text-sm font-medium transition-colors ${mutedText}`}
+                  className={`text-sm font-medium ${mutedText}`}
                 >
                   Log in
                 </Link>
@@ -282,11 +284,8 @@ export default function Navbar({ overlay = false }) {
           {/* Mobile controls */}
           <div className="flex md:hidden items-center gap-2">
             <button onClick={toggleTheme} className={iconBtnClass} aria-label="Toggle color theme">
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4" strokeWidth={1.5} />
-              ) : (
-                <Moon className="w-4 h-4" strokeWidth={1.5} />
-              )}
+              <Sun className="w-4 h-4 hidden dark:block" strokeWidth={1.5} />
+              <Moon className="w-4 h-4 block dark:hidden" strokeWidth={1.5} />
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
