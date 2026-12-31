@@ -71,11 +71,11 @@ export default function ApplyTrainerPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <Award className="w-6 h-6 text-emerald-400" />
           Apply as PulseForge Trainer
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Join our accredited roster of fitness coaches. Create high-energy classes and build your clientele.
         </p>
       </div>
@@ -83,26 +83,26 @@ export default function ApplyTrainerPage() {
       {isTrainer ? (
         <div className="p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
           <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-          <h2 className="text-lg font-bold text-white">You are a Verified Trainer!</h2>
-          <p className="text-xs text-slate-300">
+          <h2 className="text-lg font-bold text-[var(--text-main)]">You are a Verified Trainer!</h2>
+          <p className="text-xs text-[var(--text-secondary)]">
             Head to the Trainer section in your dashboard to list new sessions and manage attendees.
           </p>
         </div>
       ) : existingApp && existingApp.status === "Pending" ? (
         <div className="p-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center space-y-3">
           <Clock className="w-12 h-12 text-amber-400 mx-auto" />
-          <h2 className="text-lg font-bold text-white">Application Under Review</h2>
-          <p className="text-xs text-slate-300 max-w-sm mx-auto">
+          <h2 className="text-lg font-bold text-[var(--text-main)]">Application Under Review</h2>
+          <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
             You already have an active submission pending administrator approval. We will notify you once reviewed.
           </p>
         </div>
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
+          className="p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl space-y-5"
         >
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Coaching Experience (Years)
             </label>
             <input
@@ -111,19 +111,19 @@ export default function ApplyTrainerPage() {
               max="40"
               value={experience}
               onChange={(e) => setExperience(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Primary Coaching Specialty
             </label>
             <select
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="Yoga">Yoga & Mobility</option>
               <option value="Weights">Weights & Hypertrophy</option>
@@ -135,7 +135,7 @@ export default function ApplyTrainerPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Available Coaching Schedule / Hours
             </label>
             <input
@@ -143,7 +143,7 @@ export default function ApplyTrainerPage() {
               value={availableTime}
               onChange={(e) => setAvailableTime(e.target.value)}
               placeholder="e.g. Mon-Fri Mornings, Weekend Evenings"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
               required
             />
           </div>

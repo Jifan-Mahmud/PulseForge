@@ -54,32 +54,32 @@ export default function ManageTrainersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <UserCog className="w-6 h-6 text-emerald-400" />
           Manage Active Trainers
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Review currently verified instructors across the platform. You may demote a coach if guidelines are violated.
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : trainers.length === 0 ? (
           <div className="p-16 text-center space-y-2">
-            <Award className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Active Trainers</h3>
-            <p className="text-xs text-slate-400">
+            <Award className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Active Trainers</h3>
+            <p className="text-xs text-[var(--text-muted)]">
               Approve candidate submissions in Applied Trainers to add coaches.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
                 <tr>
                   <th className="py-4 px-6">Trainer</th>
                   <th className="py-4 px-6">Email</th>
@@ -87,9 +87,9 @@ export default function ManageTrainersPage() {
                   <th className="py-4 px-6 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {trainers.map((t) => (
-                  <tr key={t._id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={t._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         <img
@@ -103,7 +103,7 @@ export default function ManageTrainersPage() {
                           className="w-8 h-8 rounded-full border border-emerald-500/30 object-cover"
                         />
                         <div>
-                          <span className="font-bold text-white block">
+                          <span className="font-bold text-[var(--text-main)] block">
                             {t.name}
                           </span>
                           <span className="text-[10px] text-emerald-400 font-semibold">
@@ -112,7 +112,7 @@ export default function ManageTrainersPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-slate-300 font-mono">
+                    <td className="py-4 px-6 text-[var(--text-secondary)] font-mono">
                       {t.email}
                     </td>
                     <td className="py-4 px-6">

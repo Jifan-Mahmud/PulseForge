@@ -73,32 +73,32 @@ export default function ManageClassesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <FolderKanban className="w-6 h-6 text-emerald-400" />
           Manage Platform Classes
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Review all classes submitted by trainers. Approve to make them visible to public athletes, or reject/delete.
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : classes.length === 0 ? (
           <div className="p-16 text-center space-y-2">
-            <FolderKanban className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Classes Submitted</h3>
-            <p className="text-xs text-slate-400">
+            <FolderKanban className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Classes Submitted</h3>
+            <p className="text-xs text-[var(--text-muted)]">
               When trainers submit classes, they will appear here for verification.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
                 <tr>
                   <th className="py-4 px-6">Class Name</th>
                   <th className="py-4 px-6">Trainer</th>
@@ -108,22 +108,22 @@ export default function ManageClassesPage() {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {classes.map((item) => (
-                  <tr key={item._id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={item._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
                     <td className="py-4 px-6">
-                      <span className="font-bold text-white block text-sm">
+                      <span className="font-bold text-[var(--text-main)] block text-sm">
                         {item.name}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-[var(--text-muted)]">
                         {item.schedule}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-slate-300">
+                    <td className="py-4 px-6 text-[var(--text-secondary)]">
                       {item.trainerName}
                     </td>
-                    <td className="py-4 px-6 text-slate-300">
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 font-semibold text-[11px]">
+                    <td className="py-4 px-6 text-[var(--text-secondary)]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-main)] font-semibold text-[11px]">
                         {item.category}
                       </span>
                     </td>

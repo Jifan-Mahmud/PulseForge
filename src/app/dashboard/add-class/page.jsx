@@ -74,11 +74,11 @@ export default function AddClassPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <PlusCircle className="w-6 h-6 text-emerald-400" />
           Add New Fitness Class
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Publish an elite workout session. Newly created classes default to "Pending"
           status until verified by platform administrators.
         </p>
@@ -86,10 +86,10 @@ export default function AddClassPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
+        className="p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl space-y-5"
       >
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Class Name
           </label>
           <input
@@ -97,20 +97,20 @@ export default function AddClassPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Spartan Core & Plyometrics"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             required
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="HIIT">HIIT</option>
               <option value="Yoga">Yoga</option>
@@ -122,13 +122,13 @@ export default function AddClassPage() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Difficulty Level
             </label>
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -140,7 +140,7 @@ export default function AddClassPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Duration
             </label>
             <input
@@ -148,13 +148,13 @@ export default function AddClassPage() {
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               placeholder="e.g. 50 mins"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
               required
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
               Price (USD)
             </label>
             <input
@@ -163,14 +163,14 @@ export default function AddClassPage() {
               max="500"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
               required
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Class Schedule (Days & Time)
           </label>
           <input
@@ -178,13 +178,13 @@ export default function AddClassPage() {
             value={schedule}
             onChange={(e) => setSchedule(e.target.value)}
             placeholder="e.g. Mon, Wed, Fri - 07:00 AM"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             required
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Banner Image URL
           </label>
           <input
@@ -192,12 +192,12 @@ export default function AddClassPage() {
             value={image}
             onChange={(e) => setImage(e.target.value)}
             placeholder="https://images.unsplash.com/..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Class Description & Syllabus
           </label>
           <textarea
@@ -205,7 +205,7 @@ export default function AddClassPage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Detail the workout format, target muscle groups, and required gear..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm resize-none"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm resize-none"
             required
           />
         </div>

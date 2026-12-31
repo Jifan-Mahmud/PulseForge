@@ -312,22 +312,22 @@ export default function DashboardOverviewPage() {
                         <stop offset="100%" stopColor="#e05a2b" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(242,237,228,0.06)" vertical={false} />
-                    <XAxis dataKey="month" stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border-main)" vertical={false} />
+                    <XAxis dataKey="month" stroke="var(--text-muted)" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false} axisLine={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#131315",
-                        border: "1px solid rgba(242,237,228,0.12)",
+                        backgroundColor: "var(--bg-surface)",
+                        border: "1px solid var(--border-strong)",
                         borderRadius: "8px",
                         fontSize: "12px",
-                        color: "#f2ede4",
+                        color: "var(--text-main)",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#e05a2b"
+                      stroke="var(--accent)"
                       strokeWidth={1.75}
                       fillOpacity={1}
                       fill="url(#emberArea)"
@@ -349,20 +349,20 @@ export default function DashboardOverviewPage() {
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stats?.categoryData || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(242,237,228,0.06)" vertical={false} />
-                    <XAxis dataKey="category" stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--border-main)" vertical={false} />
+                    <XAxis dataKey="category" stroke="var(--text-muted)" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis stroke="var(--text-muted)" fontSize={11} tickLine={false} axisLine={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#131315",
-                        border: "1px solid rgba(242,237,228,0.12)",
+                        backgroundColor: "var(--bg-surface)",
+                        border: "1px solid var(--border-strong)",
                         borderRadius: "8px",
                         fontSize: "12px",
-                        color: "#f2ede4",
+                        color: "var(--text-main)",
                       }}
                     />
-                    <Bar dataKey="classes" fill="#3a3835" name="Classes" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="bookings" fill="#e05a2b" name="Bookings" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="classes" fill="var(--text-muted)" name="Classes" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="bookings" fill="var(--accent)" name="Bookings" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

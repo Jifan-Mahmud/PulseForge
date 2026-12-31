@@ -499,15 +499,15 @@ export default function HomePage() {
               <div className="lg:col-span-5 lg:col-start-8">
                 <form
                   onSubmit={calculateBMI}
-                  className="p-8 rounded-xl bg-[#131315]/90 backdrop-blur-md border border-[#f2ede4]/12 space-y-5"
+                  className="p-8 rounded-xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-strong)] text-[var(--text-main)] space-y-5 shadow-xl"
                 >
-                  <h3 className="text-base font-medium text-[#f2ede4]">
+                  <h3 className="text-base font-medium text-[var(--text-main)]">
                     BMI calculator
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs text-[#a8a29a] block">
+                      <label className="text-xs text-[var(--text-secondary)] block">
                         Weight (kg)
                       </label>
                       <input
@@ -516,12 +516,12 @@ export default function HomePage() {
                         max="250"
                         value={weight}
                         onChange={(e) => setWeight(Number(e.target.value))}
-                        className="w-full h-11 px-3.5 rounded-lg bg-[#1b1b1e] border border-[#f2ede4]/10 text-[#f2ede4] font-mono text-sm tabular-nums focus:outline-none focus:border-[#e05a2b] transition-colors"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-[var(--text-main)] font-mono text-sm tabular-nums focus:outline-none focus:border-[var(--accent)] transition-colors"
                         required
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs text-[#a8a29a] block">
+                      <label className="text-xs text-[var(--text-secondary)] block">
                         Height (cm)
                       </label>
                       <input
@@ -530,7 +530,7 @@ export default function HomePage() {
                         max="250"
                         value={height}
                         onChange={(e) => setHeight(Number(e.target.value))}
-                        className="w-full h-11 px-3.5 rounded-lg bg-[#1b1b1e] border border-[#f2ede4]/10 text-[#f2ede4] font-mono text-sm tabular-nums focus:outline-none focus:border-[#e05a2b] transition-colors"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-[var(--text-main)] font-mono text-sm tabular-nums focus:outline-none focus:border-[var(--accent)] transition-colors"
                         required
                       />
                     </div>
@@ -538,7 +538,7 @@ export default function HomePage() {
 
                   <button
                     type="submit"
-                    className="w-full h-11 rounded-lg bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] text-sm font-medium"
+                    className="btn-studio-primary w-full h-11 text-sm"
                   >
                     Calculate BMI
                   </button>
@@ -548,16 +548,16 @@ export default function HomePage() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="pt-4 border-t border-[#f2ede4]/10 flex items-baseline justify-between"
+                      className="pt-4 border-t border-[var(--border-main)] flex items-baseline justify-between"
                     >
                       <div>
-                        <span className="text-xs text-[#a8a29a] block">Score</span>
-                        <p className="font-mono text-3xl font-medium text-[#f2ede4] tabular-nums">
+                        <span className="text-xs text-[var(--text-muted)] block">Score</span>
+                        <p className="font-mono text-3xl font-medium text-[var(--text-main)] tabular-nums">
                           {bmiResult.bmi}
                         </p>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs text-[#a8a29a] block">Classification</span>
+                        <span className="text-xs text-[var(--text-muted)] block">Classification</span>
                         <p className={`text-sm font-medium ${bmiResult.color}`}>
                           {bmiResult.category}
                         </p>

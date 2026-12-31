@@ -26,32 +26,32 @@ export default function TransactionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <DollarSign className="w-6 h-6 text-emerald-400" />
           Platform Payment Transactions
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Read-only audit record of all Stripe payments processed across PulseForge.
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : transactions.length === 0 ? (
           <div className="p-16 text-center space-y-2">
-            <CreditCard className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Transactions Logged</h3>
-            <p className="text-xs text-slate-400">
+            <CreditCard className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Transactions Logged</h3>
+            <p className="text-xs text-[var(--text-muted)]">
               When athletes checkout classes, the transaction history appears here.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
                 <tr>
                   <th className="py-4 px-6">User Email</th>
                   <th className="py-4 px-6">Enrolled Class</th>
@@ -60,21 +60,21 @@ export default function TransactionsPage() {
                   <th className="py-4 px-6 text-right">Transaction ID</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {transactions.map((tx) => (
-                  <tr key={tx._id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={tx._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
                     <td className="py-4 px-6 font-mono text-slate-200">
                       {tx.userEmail}
                     </td>
-                    <td className="py-4 px-6 font-semibold text-white">
+                    <td className="py-4 px-6 font-semibold text-[var(--text-main)]">
                       {tx.className}
                     </td>
                     <td className="py-4 px-6 font-bold text-emerald-400">
                       ${tx.price}
                     </td>
-                    <td className="py-4 px-6 text-slate-400">
+                    <td className="py-4 px-6 text-[var(--text-muted)]">
                       <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                        <Calendar className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                         {new Date(tx.paidAt).toLocaleDateString(undefined, {
                           dateStyle: "medium",
                         })}

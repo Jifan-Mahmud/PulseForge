@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StudioLoader from "@/components/StudioLoader";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import {
@@ -234,11 +235,9 @@ export default function ForumPostDetailsPage({ params }) {
 
   if (loading || authLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
+      <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        </div>
+        <StudioLoader className="flex-1" label="Loading discussion" />
         <Footer />
       </div>
     );
@@ -246,14 +245,14 @@ export default function ForumPostDetailsPage({ params }) {
 
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
+      <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)]">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center py-20 text-center">
           <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
           <h2 className="text-2xl font-bold">Post Not Found</h2>
           <Link
             href="/forum"
-            className="mt-6 px-6 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-sm"
+            className="mt-6 px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
           >
             Back to Forum
           </Link>
@@ -267,20 +266,20 @@ export default function ForumPostDetailsPage({ params }) {
   const hasDisliked = post.dislikes?.includes(user?.email);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
 
       <main className="flex-1 py-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/forum"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-emerald-400 transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Discussions
           </Link>
 
           {/* Article Container */}
-          <article className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-2xl">
+          <article className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-lg dark:shadow-2xl">
             {/* Header Image */}
             <div className="relative h-72 sm:h-96 w-full overflow-hidden">
               <img
@@ -288,7 +287,7 @@ export default function ForumPostDetailsPage({ params }) {
                 alt={post.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4 bg-[#0d0d0e]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-400 border border-white/10 capitalize flex items-center gap-1.5">
+              <div className="absolute top-4 left-4 bg-[var(--bg-surface)]/92 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--accent)] border border-[var(--border-main)] capitalize flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" /> {post.authorRole || "Trainer"} Verified
               </div>
             </div>
@@ -302,16 +301,16 @@ export default function ForumPostDetailsPage({ params }) {
                       post.authorImage ||
                       `https://ui-avatars.com/api/?name=${encodeURIComponent(
                         post.authorName || "Coach"
-                      )}&background=10b981&color=000`
+                      )}&background=e05a2b&color=fff`
                     }
                     alt={post.authorName}
-                    className="w-10 h-10 rounded-full object-cover border border-emerald-500/30"
+                    className="w-10 h-10 rounded-full object-cover border border-[var(--accent)]/40"
                   />
                   <div>
-                    <span className="text-sm font-bold text-white block">
+                    <span className="text-sm font-bold text-[var(--text-main)] block">
                       {post.authorName}
                     </span>
-                    <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
                       <Clock className="w-3 h-3" />
                       {new Date(post.createdAt).toLocaleDateString(undefined, {
                         dateStyle: "medium",
@@ -320,13 +319,13 @@ export default function ForumPostDetailsPage({ params }) {
                   </div>
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                <h1 className="text-2xl sm:text-4xl font-black text-[var(--text-main)] leading-tight">
                   {post.title}
                 </h1>
               </div>
 
               {/* Full Description */}
-              <div className="text-slate-300 text-sm sm:text-base leading-relaxed whitespace-pre-line border-t border-b border-white/10 py-6">
+              <div className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed whitespace-pre-line border-t border-b border-[var(--border-main)] py-6">
                 {post.description}
               </div>
 
@@ -338,8 +337,8 @@ export default function ForumPostDetailsPage({ params }) {
                     onClick={() => handleVote("like")}
                     className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all border ${
                       hasLiked
-                        ? "bg-rose-500 text-white border-rose-500 shadow-md shadow-rose-500/20"
-                        : "bg-white/[0.04] text-slate-300 border-white/10 hover:border-rose-500/50 hover:text-rose-400"
+                        ? "bg-rose-500 text-white border-rose-500 shadow-md"
+                        : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-main)] hover:border-rose-500/50 hover:text-rose-500"
                     }`}
                   >
                     <Heart
@@ -353,19 +352,19 @@ export default function ForumPostDetailsPage({ params }) {
                     onClick={() => handleVote("dislike")}
                     className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold transition-all border ${
                       hasDisliked
-                        ? "bg-slate-700 text-white border-slate-600"
-                        : "bg-white/[0.04] text-slate-300 border-white/10 hover:border-slate-500 hover:text-slate-200"
+                        ? "bg-[var(--text-main)] text-[var(--bg-main)] border-[var(--text-main)]"
+                        : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-main)] hover:border-[var(--border-strong)] hover:text-[var(--text-main)]"
                     }`}
                   >
                     <ThumbsDown
-                      className={`w-4 h-4 ${hasDisliked ? "fill-white" : ""}`}
+                      className={`w-4 h-4 ${hasDisliked ? "fill-current" : ""}`}
                     />
                     <span>Dislike ({post.dislikes?.length || 0})</span>
                   </button>
                 </div>
 
-                <div className="text-xs text-slate-400 flex items-center gap-1.5">
-                  <MessageSquare className="w-4 h-4 text-cyan-400" />
+                <div className="text-xs text-[var(--text-muted)] flex items-center gap-1.5">
+                  <MessageSquare className="w-4 h-4 text-[var(--accent)]" />
                   <span>{post.comments?.length || 0} Discussions</span>
                 </div>
               </div>
@@ -373,9 +372,9 @@ export default function ForumPostDetailsPage({ params }) {
           </article>
 
           {/* COMMENTS & REPLIES SECTION */}
-          <section className="mt-10 rounded-xl bg-[#131315] border border-white/10 p-6 sm:p-10 space-y-8">
-            <h3 className="text-xl font-black text-white flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-emerald-400" />
+          <section className="mt-10 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-6 sm:p-10 space-y-8 shadow-sm dark:shadow-xl">
+            <h3 className="text-xl font-black text-[var(--text-main)] flex items-center gap-2">
+              <MessageSquare className="w-5 h-5 text-[var(--accent)]" />
               Comments & Athlete Insights
             </h3>
 
@@ -387,10 +386,10 @@ export default function ForumPostDetailsPage({ params }) {
                     user?.image ||
                     `https://ui-avatars.com/api/?name=${encodeURIComponent(
                       user?.name || "Member"
-                    )}&background=10b981&color=000`
+                    )}&background=e05a2b&color=fff`
                   }
                   alt={user?.name || "Member"}
-                  className="w-8 h-8 rounded-full border border-emerald-500/30 shrink-0 mt-1"
+                  className="w-8 h-8 rounded-full border border-[var(--accent)]/30 shrink-0 mt-1"
                 />
                 <div className="flex-1 relative">
                   <textarea
@@ -398,14 +397,14 @@ export default function ForumPostDetailsPage({ params }) {
                     value={newComment}
                     onChange={(e) => setNewComment(e.target.value)}
                     placeholder="Share your thoughts, ask questions, or contribute experience..."
-                    className="w-full px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-2xl bg-[var(--bg-input)] border border-[var(--border-main)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] text-sm focus:outline-none focus:border-[var(--accent)] transition-colors resize-none"
                     required
                   />
                   <div className="flex justify-end mt-2">
                     <button
                       type="submit"
                       disabled={submittingComment}
-                      className="px-5 py-2 rounded-xl bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 text-black font-extrabold text-xs shadow-md shadow-none  active:scale-95 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                      className="btn-studio-primary px-5 py-2 text-xs active:scale-95 transition-all flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" /> Post Comment
                     </button>
@@ -415,9 +414,9 @@ export default function ForumPostDetailsPage({ params }) {
             </form>
 
             {/* Comments List */}
-            <div className="space-y-6 pt-4 border-t border-white/10">
+            <div className="space-y-6 pt-4 border-t border-[var(--border-main)]">
               {(!post.comments || post.comments.length === 0) ? (
-                <p className="text-xs text-slate-400 text-center py-6">
+                <p className="text-xs text-[var(--text-muted)] text-center py-6">
                   No comments yet. Start the conversation!
                 </p>
               ) : (
@@ -428,7 +427,7 @@ export default function ForumPostDetailsPage({ params }) {
                   return (
                     <div
                       key={comm.id}
-                      className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3"
+                      className="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] space-y-3"
                     >
                       {/* Top comment header */}
                       <div className="flex items-center justify-between">
@@ -438,16 +437,16 @@ export default function ForumPostDetailsPage({ params }) {
                               comm.userImage ||
                               `https://ui-avatars.com/api/?name=${encodeURIComponent(
                                 comm.userName || "User"
-                              )}&background=10b981&color=000`
+                              )}&background=e05a2b&color=fff`
                             }
                             alt={comm.userName}
-                            className="w-7 h-7 rounded-full object-cover border border-white/10"
+                            className="w-7 h-7 rounded-full object-cover border border-[var(--border-main)]"
                           />
                           <div>
-                            <span className="text-xs font-bold text-white block">
+                            <span className="text-xs font-bold text-[var(--text-main)] block">
                               {comm.userName}
                             </span>
-                            <span className="text-[10px] text-slate-500">
+                            <span className="text-[10px] text-[var(--text-muted)]">
                               {new Date(comm.createdAt).toLocaleDateString()}
                             </span>
                           </div>
@@ -461,7 +460,7 @@ export default function ForumPostDetailsPage({ params }) {
                                 setEditingCommentId(comm.id);
                                 setEditContent(comm.content);
                               }}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-white/5 transition-colors"
+                              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--bg-surface)] transition-colors"
                               title="Edit Comment"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
@@ -470,7 +469,7 @@ export default function ForumPostDetailsPage({ params }) {
                           {canModerate && (
                             <button
                               onClick={() => handleDeleteComment(comm.id)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-white/5 transition-colors"
+                              className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-rose-500 hover:bg-[var(--bg-surface)] transition-colors"
                               title="Delete Comment"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -486,25 +485,25 @@ export default function ForumPostDetailsPage({ params }) {
                             value={editContent}
                             onChange={(e) => setEditContent(e.target.value)}
                             rows={2}
-                            className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                            className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-main)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)] resize-none"
                           />
                           <div className="flex gap-2 justify-end">
                             <button
                               onClick={() => setEditingCommentId(null)}
-                              className="px-3 py-1 rounded-lg border border-white/10 text-[11px] text-slate-400 hover:text-white"
+                              className="px-3 py-1 rounded-lg border border-[var(--border-main)] text-[11px] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                             >
                               Cancel
                             </button>
                             <button
                               onClick={() => handleSaveEdit(comm.id)}
-                              className="px-3 py-1 rounded-lg bg-emerald-500 text-black text-[11px] font-bold"
+                              className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-[11px] font-bold"
                             >
                               Save
                             </button>
                           </div>
                         </div>
                       ) : (
-                        <p className="text-xs text-slate-300 leading-relaxed pl-9">
+                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed pl-9">
                           {comm.content}
                         </p>
                       )}
@@ -518,7 +517,7 @@ export default function ForumPostDetailsPage({ params }) {
                             );
                             setReplyContent("");
                           }}
-                          className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors"
+                          className="text-[11px] font-semibold text-[var(--accent)] hover:opacity-80 flex items-center gap-1 transition-colors"
                         >
                           <CornerDownRight className="w-3 h-3" />
                           Reply
@@ -534,11 +533,11 @@ export default function ForumPostDetailsPage({ params }) {
                               value={replyContent}
                               onChange={(e) => setReplyContent(e.target.value)}
                               placeholder={`Reply to ${comm.userName}...`}
-                              className="flex-1 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-white focus:outline-none focus:border-emerald-500"
+                              className="flex-1 px-3 py-1.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-main)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                             />
                             <button
                               onClick={() => handleReplySubmit(comm.id)}
-                              className="px-3 py-1.5 rounded-xl bg-emerald-500 text-black font-bold text-xs"
+                              className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white font-bold text-xs"
                             >
                               Send
                             </button>
@@ -548,7 +547,7 @@ export default function ForumPostDetailsPage({ params }) {
 
                       {/* Nested Replies List */}
                       {comm.replies && comm.replies.length > 0 && (
-                        <div className="pl-9 pt-3 space-y-2.5 border-t border-white/5 mt-2">
+                        <div className="pl-9 pt-3 space-y-2.5 border-t border-[var(--border-main)] mt-2">
                           {comm.replies.map((rep) => {
                             const isRepOwner = rep.userEmail === user?.email;
                             const canModRep = isRepOwner || isAdmin;
@@ -556,7 +555,7 @@ export default function ForumPostDetailsPage({ params }) {
                             return (
                               <div
                                 key={rep.id}
-                                className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-1.5"
+                                className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-1.5"
                               >
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
@@ -565,15 +564,15 @@ export default function ForumPostDetailsPage({ params }) {
                                         rep.userImage ||
                                         `https://ui-avatars.com/api/?name=${encodeURIComponent(
                                           rep.userName || "User"
-                                        )}&background=10b981&color=000`
+                                        )}&background=e05a2b&color=fff`
                                       }
                                       alt={rep.userName}
                                       className="w-5 h-5 rounded-full object-cover"
                                     />
-                                    <span className="text-[11px] font-bold text-white">
+                                    <span className="text-[11px] font-bold text-[var(--text-main)]">
                                       {rep.userName}
                                     </span>
-                                    <span className="text-[10px] text-slate-500">
+                                    <span className="text-[10px] text-[var(--text-muted)]">
                                       {new Date(rep.createdAt).toLocaleDateString()}
                                     </span>
                                   </div>
@@ -586,7 +585,7 @@ export default function ForumPostDetailsPage({ params }) {
                                             setEditingCommentId(rep.id);
                                             setEditContent(rep.content);
                                           }}
-                                          className="text-slate-400 hover:text-emerald-400 p-1"
+                                          className="text-[var(--text-muted)] hover:text-[var(--accent)] p-1"
                                         >
                                           <Edit2 className="w-3 h-3" />
                                         </button>
@@ -595,7 +594,7 @@ export default function ForumPostDetailsPage({ params }) {
                                         onClick={() =>
                                           handleDeleteComment(rep.id)
                                         }
-                                        className="text-slate-400 hover:text-rose-400 p-1"
+                                        className="text-[var(--text-muted)] hover:text-rose-500 p-1"
                                       >
                                         <Trash2 className="w-3 h-3" />
                                       </button>
@@ -611,27 +610,27 @@ export default function ForumPostDetailsPage({ params }) {
                                       onChange={(e) =>
                                         setEditContent(e.target.value)
                                       }
-                                      className="w-full px-2 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-white"
+                                      className="w-full px-2 py-1 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-xs text-[var(--text-main)]"
                                     />
                                     <div className="flex gap-2 justify-end">
                                       <button
                                         onClick={() =>
                                           setEditingCommentId(null)
                                         }
-                                        className="text-[10px] text-slate-400"
+                                        className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-main)]"
                                       >
                                         Cancel
                                       </button>
                                       <button
                                         onClick={() => handleSaveEdit(rep.id)}
-                                        className="px-2 py-0.5 rounded bg-emerald-500 text-black text-[10px] font-bold"
+                                        className="px-2 py-0.5 rounded bg-[var(--accent)] text-white text-[10px] font-bold"
                                       >
                                         Save
                                       </button>
                                     </div>
                                   </div>
                                 ) : (
-                                  <p className="text-xs text-slate-300 pl-7">
+                                  <p className="text-xs text-[var(--text-secondary)] pl-7">
                                     {rep.content}
                                   </p>
                                 )}

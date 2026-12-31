@@ -134,11 +134,11 @@ export default function TransformationPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white flex items-center gap-2">
+          <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
             <Scale className="w-6 h-6 text-orange-500" />
             Body Transformation & Weight Loss Analytics
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             Visual telemetry tracking your body composition, weekly weigh-ins, and conditioning milestones.
           </p>
         </div>
@@ -153,30 +153,30 @@ export default function TransformationPage() {
 
       {/* KPI Cards Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+        <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-xl space-y-1">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase font-bold tracking-wider">
             Starting Weight
           </span>
-          <div className="text-2xl font-black text-white">
-            {startWeight} <span className="text-xs text-slate-400 font-normal">kg</span>
+          <div className="text-2xl font-black text-[var(--text-main)]">
+            {startWeight} <span className="text-xs text-[var(--text-muted)] font-normal">kg</span>
           </div>
-          <span className="text-[10px] text-slate-500 block">Baseline check-in</span>
+          <span className="text-[10px] text-[var(--text-muted)] block">Baseline check-in</span>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+        <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-xl space-y-1">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase font-bold tracking-wider">
             Current Weight
           </span>
-          <div className="text-2xl font-black text-white">
-            {currentWeight} <span className="text-xs text-slate-400 font-normal">kg</span>
+          <div className="text-2xl font-black text-[var(--text-main)]">
+            {currentWeight} <span className="text-xs text-[var(--text-muted)] font-normal">kg</span>
           </div>
           <span className="text-[10px] text-emerald-400 font-semibold block">
             Latest Weigh-in
           </span>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+        <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-xl space-y-1">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase font-bold tracking-wider">
             Net Change
           </span>
           <div className={`text-2xl font-black flex items-center gap-1 ${Number(weightDelta) <= 0 ? "text-emerald-400" : "text-amber-400"}`}>
@@ -187,29 +187,29 @@ export default function TransformationPage() {
             )}
             {weightDelta} <span className="text-xs font-normal">kg</span>
           </div>
-          <span className="text-[10px] text-slate-400 block">Since program start</span>
+          <span className="text-[10px] text-[var(--text-muted)] block">Since program start</span>
         </div>
 
-        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
-          <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
+        <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-xl space-y-1">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase font-bold tracking-wider">
             Est. Body Fat
           </span>
           <div className="text-2xl font-black text-orange-400">
             {currentBodyFat} <span className="text-xs font-normal">%</span>
           </div>
-          <span className="text-[10px] text-slate-400 block">Athletic condition</span>
+          <span className="text-[10px] text-[var(--text-muted)] block">Athletic condition</span>
         </div>
       </div>
 
       {/* Main Graph Card */}
-      <div className="p-6 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-main)] pb-4">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[var(--text-main)] flex items-center gap-2">
               <Activity className="w-4 h-4 text-orange-500" />
               Weight Progression Curve (kg)
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[var(--text-muted)]">
               Interactive timeline tracking weight fluctuation and fat loss trajectory.
             </p>
           </div>
@@ -224,28 +224,28 @@ export default function TransformationPage() {
             <AreaChart data={sortedLogs} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
               <defs>
                 <linearGradient id="weightGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="var(--accent)" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="var(--accent)" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />
-              <XAxis dataKey="date" stroke="#94a3b8" fontSize={11} tickLine={false} />
-              <YAxis domain={["dataMin - 2", "dataMax + 2"]} stroke="#94a3b8" fontSize={11} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--border-main)" />
+              <XAxis dataKey="date" stroke="var(--text-muted)" fontSize={11} tickLine={false} />
+              <YAxis domain={["dataMin - 2", "dataMax + 2"]} stroke="var(--text-muted)" fontSize={11} tickLine={false} />
               <Tooltip
                 content={({ active, payload, label }) => {
                   if (active && payload && payload.length) {
                     const data = payload[0].payload;
                     return (
-                      <div className="p-3.5 rounded-2xl bg-[#0b0e17] border border-white/10 shadow-2xl text-xs space-y-1">
-                        <p className="font-bold text-white">{label}</p>
-                        <p className="text-orange-400 font-extrabold text-sm">
+                      <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-xl text-xs space-y-1">
+                        <p className="font-bold text-[var(--text-main)]">{label}</p>
+                        <p className="text-[var(--accent)] font-extrabold text-sm tabular-nums">
                           Weight: {data.weight} kg
                         </p>
                         {data.bodyFat && (
-                          <p className="text-slate-300 text-[11px]">Body Fat: {data.bodyFat}%</p>
+                          <p className="text-[var(--text-secondary)] text-[11px]">Body Fat: {data.bodyFat}%</p>
                         )}
                         {data.notes && (
-                          <p className="text-slate-400 italic text-[10px] max-w-[180px]">
+                          <p className="text-[var(--text-muted)] italic text-[10px] max-w-[180px]">
                             "{data.notes}"
                           </p>
                         )}
@@ -258,8 +258,8 @@ export default function TransformationPage() {
               <Area
                 type="monotone"
                 dataKey="weight"
-                stroke="#f97316"
-                strokeWidth={3}
+                stroke="var(--accent)"
+                strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#weightGrad)"
               />
@@ -269,17 +269,17 @@ export default function TransformationPage() {
       </div>
 
       {/* History Measurements Table */}
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
-        <div className="p-4 px-6 border-b border-white/10 flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
+        <div className="p-4 px-6 border-b border-[var(--border-main)] flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-main)]">
             Measurement Check-In History
           </h3>
-          <span className="text-xs text-slate-400">{logs.length} Logged Entries</span>
+          <span className="text-xs text-[var(--text-muted)]">{logs.length} Logged Entries</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+            <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
               <tr>
                 <th className="py-4 px-6">Date</th>
                 <th className="py-4 px-6">Weight</th>
@@ -289,24 +289,24 @@ export default function TransformationPage() {
                 <th className="py-4 px-6 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[var(--border-main)]">
               {sortedLogs.map((log, i) => (
-                <tr key={log._id || i} className="hover:bg-white/[0.02] transition-colors">
-                  <td className="py-4 px-6 font-bold text-white">{log.date}</td>
+                <tr key={log._id || i} className="hover:bg-[var(--bg-elevated)] transition-colors">
+                  <td className="py-4 px-6 font-bold text-[var(--text-main)]">{log.date}</td>
                   <td className="py-4 px-6 font-bold text-orange-400">{log.weight} kg</td>
-                  <td className="py-4 px-6 text-slate-300">
+                  <td className="py-4 px-6 text-[var(--text-secondary)]">
                     {log.bodyFat ? `${log.bodyFat}%` : "—"}
                   </td>
-                  <td className="py-4 px-6 text-slate-400 font-mono text-[11px]">
+                  <td className="py-4 px-6 text-[var(--text-muted)] font-mono text-[11px]">
                     {log.waist || "—"} / {log.chest || "—"} / {log.biceps || "—"} cm
                   </td>
-                  <td className="py-4 px-6 text-slate-400 max-w-xs truncate">
+                  <td className="py-4 px-6 text-[var(--text-muted)] max-w-xs truncate">
                     {log.notes || "—"}
                   </td>
                   <td className="py-4 px-6 text-right">
                     <button
                       onClick={() => handleDeleteLog(log._id)}
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                      className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-400 hover:bg-red-500/10 transition-colors"
                       title="Remove Record"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -322,15 +322,15 @@ export default function TransformationPage() {
       {/* Log Measurement Modal */}
       {showLogModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#131315] border border-white/10 p-6 space-y-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+          <div className="w-full max-w-md rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-6 space-y-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-main)] pb-4">
+              <h3 className="text-base font-bold text-[var(--text-main)] flex items-center gap-2">
                 <Scale className="w-5 h-5 text-orange-500" />
                 Log Body Measurements
               </h3>
               <button
                 onClick={() => setShowLogModal(false)}
-                className="text-slate-400 hover:text-white text-xs font-bold"
+                className="text-[var(--text-muted)] hover:text-[var(--text-main)] text-xs font-bold"
               >
                 ✕
               </button>
@@ -339,20 +339,20 @@ export default function TransformationPage() {
             <form onSubmit={handleLogSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                     Check-in Date
                   </label>
                   <input
                     type="date"
                     value={form.date}
                     onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-orange-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                     Weight (kg) *
                   </label>
                   <input
@@ -361,7 +361,7 @@ export default function TransformationPage() {
                     placeholder="e.g. 78.5"
                     value={form.weight}
                     onChange={(e) => setForm({ ...form, weight: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-orange-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                     required
                   />
                 </div>
@@ -369,7 +369,7 @@ export default function TransformationPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                     Body Fat %
                   </label>
                   <input
@@ -378,11 +378,11 @@ export default function TransformationPage() {
                     placeholder="18.5"
                     value={form.bodyFat}
                     onChange={(e) => setForm({ ...form, bodyFat: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                     Waist (cm)
                   </label>
                   <input
@@ -391,11 +391,11 @@ export default function TransformationPage() {
                     placeholder="84"
                     value={form.waist}
                     onChange={(e) => setForm({ ...form, waist: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                     Chest (cm)
                   </label>
                   <input
@@ -404,13 +404,13 @@ export default function TransformationPage() {
                     placeholder="104"
                     value={form.chest}
                     onChange={(e) => setForm({ ...form, chest: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-orange-500"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-1.5 uppercase">
+                <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5 uppercase">
                   Workout / Nutrition Notes
                 </label>
                 <textarea
@@ -418,7 +418,7 @@ export default function TransformationPage() {
                   placeholder="e.g. Completed heavy squats, calorie deficit on point..."
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 

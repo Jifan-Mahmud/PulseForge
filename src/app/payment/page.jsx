@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StudioLoader from "@/components/StudioLoader";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import { loadStripe } from "@stripe/stripe-js";
@@ -24,31 +25,34 @@ import {
   Zap,
 } from "lucide-react";
 
-const CARD_ELEMENT_OPTIONS = {
-  style: {
-    base: {
-      color: "#0f172a",
-      fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
-      fontSmoothing: "antialiased",
-      fontSize: "15px",
-      "::placeholder": {
-        color: "#94a3b8",
+function getCardElementOptions(isDark) {
+  return {
+    style: {
+      base: {
+        color: isDark ? "#f2ede4" : "#141210",
+        fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif",
+        fontSmoothing: "antialiased",
+        fontSize: "15px",
+        "::placeholder": {
+          color: isDark ? "#8c867e" : "#5c554c",
+        },
+        iconColor: isDark ? "#e05a2b" : "#c2441b",
       },
-      iconColor: "#f97316",
+      invalid: {
+        color: isDark ? "#e5484d" : "#b91c1c",
+        iconColor: isDark ? "#e5484d" : "#b91c1c",
+      },
     },
-    invalid: {
-      color: "#f43f5e",
-      iconColor: "#f43f5e",
-    },
-  },
-  hidePostalCode: true,
-};
+    hidePostalCode: true,
+  };
+}
 
 // Official Stripe Elements Card Form (Runs against live Stripe API)
 function RealStripeCardForm({
   classData,
   clientSecret,
   user,
+  theme,
   apiFetch,
   onSuccess,
 }) {
@@ -58,6 +62,10 @@ function RealStripeCardForm({
   const [processing, setProcessing] = useState(false);
   const [cardError, setCardError] = useState(null);
   const [cardComplete, setCardComplete] = useState(false);
+  const cardOptions = useMemo(
+    () => getCardElementOptions(theme === "dark"),
+    [theme]
+  );
 
   const handlePay = async (e) => {
     e.preventDefault();
@@ -125,18 +133,18 @@ function RealStripeCardForm({
   return (
     <form onSubmit={handlePay} className="space-y-5">
       {/* Test Card Quick Info Badge */}
-      <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
-          <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+      <div className="p-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2 text-[var(--accent)]">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
           <strong>Stripe Live Gateway Active</strong>
         </div>
-        <div className="text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-2">
-          <span>Test Card: <code className="bg-slate-200 dark:bg-black/40 px-1.5 py-0.5 rounded text-orange-600 dark:text-orange-400 font-mono">4242 4242 4242 4242</code></span>
+        <div className="text-[11px] text-[var(--text-secondary)] flex items-center gap-2">
+          <span>Test Card: <code className="bg-[var(--bg-elevated)] px-1.5 py-0.5 rounded text-[var(--accent)] font-mono border border-[var(--border-main)]">4242 4242 4242 4242</code></span>
         </div>
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+        <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
           Cardholder Full Name
         </label>
         <input
@@ -144,18 +152,18 @@ function RealStripeCardForm({
           value={cardName}
           onChange={(e) => setCardName(e.target.value)}
           placeholder="e.g. Alex Morgan"
-          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+          className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] text-sm shadow-sm"
           required
         />
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+        <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
           Card Information (Stripe Secure Elements)
         </label>
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 focus-within:border-orange-500 transition-colors shadow-sm">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] focus-within:border-[var(--accent)] transition-colors shadow-sm">
           <CardElement
-            options={CARD_ELEMENT_OPTIONS}
+            options={cardOptions}
             onChange={(e) => {
               setCardComplete(e.complete);
               if (e.error) setCardError(e.error.message);
@@ -164,8 +172,8 @@ function RealStripeCardForm({
           />
         </div>
         {cardError && (
-          <p className="text-xs text-rose-500 mt-1.5 flex items-center gap-1">
-            <span>⚠</span> {cardError}
+          <p className="text-xs text-[var(--negative)] mt-1.5 flex items-center gap-1">
+            <span>!</span> {cardError}
           </p>
         )}
       </div>
@@ -174,11 +182,11 @@ function RealStripeCardForm({
         <button
           type="submit"
           disabled={!stripe || processing || !cardComplete}
-          className="w-full py-4 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-sm shadow-xl shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
         >
           {processing ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <StudioLoader compact label="Authorizing payment" />
               Authorizing Payment...
             </>
           ) : (
@@ -251,24 +259,24 @@ function SandboxStripeForm({
 
   return (
     <form onSubmit={handlePay} className="space-y-4">
-      <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-between gap-3">
+      <div className="p-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Zap className="w-4 h-4 text-orange-500 shrink-0" />
-          <span className="text-xs text-orange-600 dark:text-orange-400">
+          <Zap className="w-4 h-4 text-[var(--accent)] shrink-0" />
+          <span className="text-xs text-[var(--accent)]">
             <strong>Stripe Test Mode</strong>
           </span>
         </div>
         <button
           type="button"
           onClick={fillTestCard}
-          className="text-xs font-bold text-orange-500 hover:text-orange-600 dark:hover:text-orange-300 underline"
+          className="text-xs font-bold text-[var(--accent)] hover:opacity-80 underline"
         >
           Fill Test Card
         </button>
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+        <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
           Cardholder Full Name
         </label>
         <input
@@ -276,13 +284,13 @@ function SandboxStripeForm({
           value={cardName}
           onChange={(e) => setCardName(e.target.value)}
           placeholder="e.g. Alex Morgan"
-          className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+          className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] text-sm shadow-sm"
           required
         />
       </div>
 
       <div>
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+        <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
           Card Number
         </label>
         <div className="relative">
@@ -292,16 +300,16 @@ function SandboxStripeForm({
             onChange={(e) => setCardNumber(e.target.value)}
             placeholder="4242 4242 4242 4242"
             maxLength={19}
-            className="w-full px-4 py-2.5 pl-10 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm font-mono shadow-sm"
+            className="w-full px-4 py-2.5 pl-10 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] text-sm font-mono shadow-sm"
             required
           />
-          <CreditCard className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <CreditCard className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Expiration Date
           </label>
           <input
@@ -310,12 +318,12 @@ function SandboxStripeForm({
             onChange={(e) => setCardExpiry(e.target.value)}
             placeholder="MM/YY"
             maxLength={5}
-            className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm font-mono text-center shadow-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] text-sm font-mono text-center shadow-sm"
             required
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             CVC / CVV
           </label>
           <div className="relative">
@@ -325,10 +333,10 @@ function SandboxStripeForm({
               onChange={(e) => setCardCvc(e.target.value)}
               placeholder="CVC"
               maxLength={4}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm font-mono text-center shadow-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] text-sm font-mono text-center shadow-sm"
               required
             />
-            <Lock className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+            <Lock className="w-3.5 h-3.5 text-[var(--text-muted)] absolute right-3 top-1/2 -translate-y-1/2" />
           </div>
         </div>
       </div>
@@ -337,11 +345,11 @@ function SandboxStripeForm({
         <button
           type="submit"
           disabled={processing}
-          className="w-full py-4 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-sm shadow-xl shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-2xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
         >
           {processing ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <StudioLoader compact label="Authorizing payment" />
               Authorizing Payment...
             </>
           ) : (
@@ -360,7 +368,7 @@ function PaymentContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const classId = searchParams.get("classId");
-  const { user, loading: authLoading, BACKEND_URL, apiFetch } = useApp();
+  const { user, loading: authLoading, theme, BACKEND_URL, apiFetch } = useApp();
 
   const [classData, setClassData] = useState(null);
   const [clientSecret, setClientSecret] = useState(null);
@@ -444,11 +452,7 @@ function PaymentContent() {
   }, [authLoading, user, classId, BACKEND_URL, apiFetch, router]);
 
   if (loading || authLoading) {
-    return (
-      <div className="flex-1 flex items-center justify-center py-24">
-        <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
+    return <StudioLoader className="flex-1" label="Preparing checkout" />;
   }
 
   const useLiveElements = Boolean(stripePromise && isRealStripe && clientSecret);
@@ -458,107 +462,107 @@ function PaymentContent() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href={`/classes/${classId}`}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-orange-500 transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" /> Cancel & Return to Class Details
         </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Left Column: Order Summary */}
-          <div className="md:col-span-5 p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-6">
+          <div className="md:col-span-5 p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl space-y-6">
             <div>
-              <span className="text-[10px] uppercase font-bold text-orange-600 dark:text-orange-400 tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-[var(--accent)] tracking-wider">
                 Order Summary
               </span>
-              <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">
+              <h2 className="text-xl font-black text-[var(--text-main)] mt-1">
                 {classData?.name}
               </h2>
             </div>
 
-            <div className="relative h-44 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/5">
+            <div className="relative h-44 rounded-2xl overflow-hidden border border-[var(--border-main)]">
               <img
                 src={classData?.image}
                 alt={classData?.name}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/90 dark:bg-[#0d0d0e]/80 text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
+              <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--bg-surface)]/92 text-[var(--accent)] border border-[var(--border-main)] shadow-sm">
                 {classData?.category}
               </span>
             </div>
 
-            <div className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
-              <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-white/5">
-                <span className="text-slate-500 dark:text-slate-400">Master Trainer</span>
-                <span className="font-semibold text-slate-900 dark:text-white">
+            <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+              <div className="flex items-center justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Master Trainer</span>
+                <span className="font-semibold text-[var(--text-main)]">
                   {classData?.trainerName}
                 </span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-white/5">
-                <span className="text-slate-500 dark:text-slate-400">Duration</span>
-                <span className="font-semibold text-slate-900 dark:text-white">
+              <div className="flex items-center justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Duration</span>
+                <span className="font-semibold text-[var(--text-main)]">
                   {classData?.duration}
                 </span>
               </div>
-              <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-white/5">
-                <span className="text-slate-500 dark:text-slate-400">Schedule</span>
-                <span className="font-semibold text-slate-900 dark:text-white">
+              <div className="flex items-center justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Schedule</span>
+                <span className="font-semibold text-[var(--text-main)]">
                   {classData?.schedule}
                 </span>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex items-baseline justify-between">
-              <span className="text-sm font-semibold text-slate-900 dark:text-white">Total Due</span>
-              <span className="text-3xl font-black text-orange-600 dark:text-orange-400">
+            <div className="pt-2 border-t border-[var(--border-main)] flex items-baseline justify-between">
+              <span className="text-sm font-semibold text-[var(--text-main)]">Total Due</span>
+              <span className="text-3xl font-black text-[var(--accent)] tabular-nums">
                 ${classData?.price}
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-xs text-orange-600 dark:text-orange-400 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 shrink-0 text-orange-500" />
+            <div className="p-3 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-xs text-[var(--accent)] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 shrink-0" />
               <span>Full locker amenities & sports recovery included.</span>
             </div>
           </div>
 
           {/* Right Column: Stripe Checkout Card Form */}
-          <div className="md:col-span-7 p-8 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
-            <div className="flex items-center justify-between">
+          <div className="md:col-span-7 p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg dark:shadow-2xl space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-orange-500" />
+                <h3 className="text-xl font-black text-[var(--text-main)] flex items-center gap-2">
+                  <CreditCard className="w-5 h-5 text-[var(--accent)]" />
                   Stripe Payment
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-muted)] mt-0.5">
                   Secure 256-bit SSL encrypted checkout
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-orange-600 dark:text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20 font-semibold">
+              <div className="flex items-center gap-1.5 text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full border border-[var(--accent)]/25 font-semibold">
                 <ShieldCheck className="w-4 h-4" /> PCI-DSS Compliant
               </div>
             </div>
 
             {/* Already Booked Status vs Real Stripe Elements Form vs Sandbox Form */}
             {alreadyBooked ? (
-              <div className="p-8 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-center space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-orange-500/20 text-orange-500 flex items-center justify-center mx-auto shadow-lg shadow-orange-500/10">
+              <div className="p-8 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--accent)]/20 text-[var(--accent)] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-black text-slate-900 dark:text-white">Class Already Booked!</h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 max-w-sm mx-auto">
+                  <h4 className="text-xl font-black text-[var(--text-main)]">Class Already Booked!</h4>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1.5 max-w-sm mx-auto">
                     You have already successfully paid and enrolled in this session. Your spot is secured.
                   </p>
                 </div>
                 <div className="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
                     href="/dashboard/booked-classes"
-                    className="py-3 px-6 rounded-xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-xs shadow-lg shadow-none  active:scale-95 transition-all"
+                    className="py-3 px-6 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-xs active:scale-95 transition-all"
                   >
                     View in Booked Classes
                   </Link>
                   <Link
                     href="/classes"
-                    className="py-3 px-6 rounded-xl bg-slate-100 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-xs hover:bg-slate-200 dark:hover:bg-white/[0.1] transition-all"
+                    className="py-3 px-6 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] font-bold text-xs hover:border-[var(--border-strong)] transition-all"
                   >
                     Browse Other Classes
                   </Link>
@@ -573,6 +577,7 @@ function PaymentContent() {
                   classData={classData}
                   clientSecret={clientSecret}
                   user={user}
+                  theme={theme}
                   apiFetch={apiFetch}
                   onSuccess={() => router.push("/dashboard/booked-classes")}
                 />
@@ -586,9 +591,9 @@ function PaymentContent() {
               />
             )}
 
-            <div className="pt-2 border-t border-slate-100 dark:border-white/5 space-y-2">
-              <p className="text-[11px] text-center text-slate-500 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-orange-500" />
+            <div className="pt-2 border-t border-[var(--border-main)] space-y-2">
+              <p className="text-[11px] text-center text-[var(--text-muted)] flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" />
                 Payments are securely processed via Stripe. Instant digital receipt generated.
               </p>
             </div>
@@ -601,15 +606,9 @@ function PaymentContent() {
 
 export default function PaymentPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
-      <Suspense
-        fallback={
-          <div className="flex-1 flex items-center justify-center py-24">
-            <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-          </div>
-        }
-      >
+      <Suspense fallback={<StudioLoader className="flex-1" label="Preparing checkout" />}>
         <PaymentContent />
       </Suspense>
       <Footer />

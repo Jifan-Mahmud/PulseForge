@@ -37,6 +37,14 @@ export default function RootLayout({ children }) {
       className={`dark h-full antialiased ${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('pulseforge_theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');}}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans bg-[var(--bg-main)] text-[var(--text-main)] selection:bg-[#e05a2b] selection:text-[#f2ede4]">
         <AppProvider>
           <Toaster
@@ -50,7 +58,7 @@ export default function RootLayout({ children }) {
                 borderRadius: "10px",
                 fontSize: "13px",
                 fontFamily: "var(--font-inter), sans-serif",
-                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
+                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.18)",
               },
             }}
           />

@@ -140,11 +140,11 @@ export default function MyClassesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white flex items-center gap-2">
+          <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
             <FolderKanban className="w-6 h-6 text-emerald-400" />
             My Created Classes
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             Manage your schedule, update course details, and view booked athlete attendees.
           </p>
         </div>
@@ -157,16 +157,16 @@ export default function MyClassesPage() {
         </Link>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : classes.length === 0 ? (
           <div className="p-16 text-center space-y-4">
-            <FolderKanban className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Classes Created Yet</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+            <FolderKanban className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Classes Created Yet</h3>
+            <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
               You haven't listed any classes yet. Click below to add your first training session!
             </p>
             <Link
@@ -179,7 +179,7 @@ export default function MyClassesPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
                 <tr>
                   <th className="py-4 px-6">Class Name</th>
                   <th className="py-4 px-6">Category</th>
@@ -189,19 +189,19 @@ export default function MyClassesPage() {
                   <th className="py-4 px-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {classes.map((item) => (
-                  <tr key={item._id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={item._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
                     <td className="py-4 px-6">
-                      <span className="font-bold text-white block text-sm">
+                      <span className="font-bold text-[var(--text-main)] block text-sm">
                         {item.name}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-[var(--text-muted)]">
                         {item.schedule}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-slate-300">
-                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 font-semibold text-[11px]">
+                    <td className="py-4 px-6 text-[var(--text-secondary)]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-main)] font-semibold text-[11px]">
                         {item.category}
                       </span>
                     </td>
@@ -233,7 +233,7 @@ export default function MyClassesPage() {
                     <td className="py-4 px-6 text-right space-x-2">
                       <button
                         onClick={() => openEditModal(item)}
-                        className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                        className="p-2 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-main)] border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
                         title="Update Class"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -257,12 +257,12 @@ export default function MyClassesPage() {
       {/* 1. UPDATE MODAL */}
       {editingClass && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white">Update Fitness Class</h3>
+          <div className="w-full max-w-lg rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-main)]">
+              <h3 className="text-lg font-bold text-[var(--text-main)]">Update Fitness Class</h3>
               <button
                 onClick={() => setEditingClass(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -270,7 +270,7 @@ export default function MyClassesPage() {
 
             <form onSubmit={handleSaveEdit} className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                   Class Name
                 </label>
                 <input
@@ -279,14 +279,14 @@ export default function MyClassesPage() {
                   onChange={(e) =>
                     setEditForm({ ...editForm, name: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)]"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                     Price ($)
                   </label>
                   <input
@@ -295,12 +295,12 @@ export default function MyClassesPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, price: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)]"
                     required
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-300 block mb-1">
+                  <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                     Duration
                   </label>
                   <input
@@ -309,14 +309,14 @@ export default function MyClassesPage() {
                     onChange={(e) =>
                       setEditForm({ ...editForm, duration: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)]"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                   Schedule (Days & Time)
                 </label>
                 <input
@@ -325,13 +325,13 @@ export default function MyClassesPage() {
                   onChange={(e) =>
                     setEditForm({ ...editForm, schedule: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)]"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-300 block mb-1">
+                <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1">
                   Description
                 </label>
                 <textarea
@@ -340,7 +340,7 @@ export default function MyClassesPage() {
                   onChange={(e) =>
                     setEditForm({ ...editForm, description: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-input)] border border-[var(--border-strong)] text-[var(--text-main)] text-xs focus:outline-none focus:border-[var(--accent)] resize-none"
                   required
                 />
               </div>
@@ -349,13 +349,13 @@ export default function MyClassesPage() {
                 <button
                   type="button"
                   onClick={() => setEditingClass(null)}
-                  className="px-4 py-2 rounded-xl border border-white/10 text-xs text-slate-300 hover:text-white"
+                  className="px-4 py-2 rounded-xl border border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-xs"
                 >
                   Save Changes
                 </button>
@@ -368,20 +368,20 @@ export default function MyClassesPage() {
       {/* 2. ATTENDEES / VIEW STUDENTS MODAL */}
       {viewingStudentsClass && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
+          <div className="w-full max-w-md rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-main)]">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-[var(--text-main)] flex items-center gap-2">
                   <Users className="w-4 h-4 text-cyan-400" />
                   Enrolled Students
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--text-muted)]">
                   {viewingStudentsClass.name}
                 </p>
               </div>
               <button
                 onClick={() => setViewingStudentsClass(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -390,17 +390,17 @@ export default function MyClassesPage() {
             <div className="max-h-72 overflow-y-auto space-y-2">
               {loadingAttendees ? (
                 <div className="py-8 text-center">
-                  <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
                 </div>
               ) : attendees.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-8">
+                <p className="text-xs text-[var(--text-muted)] text-center py-8">
                   No students have booked this session yet.
                 </p>
               ) : (
                 attendees.map((att) => (
                   <div
                     key={att._id}
-                    className="p-3 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between"
+                    className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-center justify-between"
                   >
                     <div className="flex items-center gap-3">
                       <img
@@ -414,15 +414,15 @@ export default function MyClassesPage() {
                         className="w-8 h-8 rounded-full border border-emerald-500/20 object-cover"
                       />
                       <div>
-                        <p className="text-xs font-bold text-white">
+                        <p className="text-xs font-bold text-[var(--text-main)]">
                           {att.userName}
                         </p>
-                        <p className="text-[10px] text-slate-400 font-mono">
+                        <p className="text-[10px] text-[var(--text-muted)] font-mono">
                           {att.userEmail}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] text-slate-500">
+                    <span className="text-[10px] text-[var(--text-muted)]">
                       {new Date(att.paidAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -433,7 +433,7 @@ export default function MyClassesPage() {
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setViewingStudentsClass(null)}
-                className="px-4 py-2 rounded-xl bg-white/[0.05] text-xs font-bold text-white hover:bg-white/10"
+                className="px-4 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs font-bold text-[var(--text-main)] hover:border-[var(--border-strong)]"
               >
                 Close
               </button>

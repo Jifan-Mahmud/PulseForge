@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import StudioLoader from "@/components/StudioLoader";
 import toast from "react-hot-toast";
 import { Users, ShieldAlert, MessageSquare } from "lucide-react";
 
@@ -99,9 +100,7 @@ export default function ManageUsersPage() {
 
       <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden">
         {loading ? (
-          <div className="p-16 text-center">
-            <div className="w-6 h-6 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
-          </div>
+          <StudioLoader label="Loading users" />
         ) : users.length === 0 ? (
           <div className="p-16 text-center text-sm text-[var(--text-muted)] space-y-2">
             <Users className="w-6 h-6 mx-auto" strokeWidth={1.5} />

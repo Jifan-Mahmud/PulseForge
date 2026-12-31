@@ -73,32 +73,32 @@ export default function AppliedTrainersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <CheckSquare className="w-6 h-6 text-emerald-400" />
           Pending Trainer Applications
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Review coach submissions, verify athletic credentials, and approve or reject with custom feedback.
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : applications.length === 0 ? (
           <div className="p-16 text-center space-y-2">
-            <Award className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Pending Applications</h3>
-            <p className="text-xs text-slate-400">
+            <Award className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Pending Applications</h3>
+            <p className="text-xs text-[var(--text-muted)]">
               All submitted trainer applications have been reviewed!
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)] text-[var(--text-muted)] uppercase font-bold tracking-wider border-b border-[var(--border-main)]">
                 <tr>
                   <th className="py-4 px-6">Applicant</th>
                   <th className="py-4 px-6">Email</th>
@@ -107,9 +107,9 @@ export default function AppliedTrainersPage() {
                   <th className="py-4 px-6 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {applications.map((app) => (
-                  <tr key={app._id} className="hover:bg-white/[0.02] transition-colors">
+                  <tr key={app._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
                         <img
@@ -120,20 +120,20 @@ export default function AppliedTrainersPage() {
                             )}&background=10b981&color=000`
                           }
                           alt={app.userName}
-                          className="w-8 h-8 rounded-full border border-white/10 object-cover"
+                          className="w-8 h-8 rounded-full border border-[var(--border-main)] object-cover"
                         />
-                        <span className="font-bold text-white block">
+                        <span className="font-bold text-[var(--text-main)] block">
                           {app.userName}
                         </span>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-slate-300 font-mono">
+                    <td className="py-4 px-6 text-[var(--text-secondary)] font-mono">
                       {app.userEmail}
                     </td>
                     <td className="py-4 px-6 text-emerald-400 font-semibold">
                       {app.specialty}
                     </td>
-                    <td className="py-4 px-6 text-slate-300">
+                    <td className="py-4 px-6 text-[var(--text-secondary)]">
                       {app.experience} years
                     </td>
                     <td className="py-4 px-6 text-right">
@@ -155,45 +155,45 @@ export default function AppliedTrainersPage() {
       {/* Details & Review Modal */}
       {selectedApp && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white">Review Trainer Candidate</h3>
+          <div className="w-full max-w-lg rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-main)]">
+              <h3 className="text-lg font-bold text-[var(--text-main)]">Review Trainer Candidate</h3>
               <button
                 onClick={() => setSelectedApp(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-3 p-4 rounded-2xl bg-white/[0.02] border border-white/5 text-xs text-slate-300">
-              <div className="flex justify-between py-1 border-b border-white/5">
-                <span className="text-slate-400">Candidate Name:</span>
-                <span className="font-bold text-white">{selectedApp.userName}</span>
+            <div className="space-y-3 p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-secondary)]">
+              <div className="flex justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Candidate Name:</span>
+                <span className="font-bold text-[var(--text-main)]">{selectedApp.userName}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/5">
-                <span className="text-slate-400">Candidate Email:</span>
-                <span className="font-mono text-white">{selectedApp.userEmail}</span>
+              <div className="flex justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Candidate Email:</span>
+                <span className="font-mono text-[var(--text-main)]">{selectedApp.userEmail}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/5">
-                <span className="text-slate-400">Experience:</span>
+              <div className="flex justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Experience:</span>
                 <span className="font-bold text-emerald-400">
                   {selectedApp.experience} Years Field Coaching
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-white/5">
-                <span className="text-slate-400">Primary Specialty:</span>
+              <div className="flex justify-between py-1 border-b border-[var(--border-main)]">
+                <span className="text-[var(--text-muted)]">Primary Specialty:</span>
                 <span className="font-bold text-cyan-400">{selectedApp.specialty}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-400">Availability / Schedule:</span>
-                <span className="font-medium text-white">{selectedApp.availableTime}</span>
+                <span className="text-[var(--text-muted)]">Availability / Schedule:</span>
+                <span className="font-medium text-[var(--text-main)]">{selectedApp.availableTime}</span>
               </div>
             </div>
 
             {/* Admin Feedback Input */}
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+              <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
                 Admin Review Feedback (Shown to Candidate upon rejection or update)
               </label>
               <textarea
@@ -201,7 +201,7 @@ export default function AppliedTrainersPage() {
                 value={feedback}
                 onChange={(e) => setFeedback(e.target.value)}
                 placeholder="Write specific feedback regarding credentials, certifications, or expectations..."
-                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-emerald-500 resize-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] text-xs focus:outline-none focus:border-emerald-500 resize-none"
               />
             </div>
 

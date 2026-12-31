@@ -48,25 +48,25 @@ export default function FavoritesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <Heart className="w-6 h-6 text-rose-500 fill-rose-500" />
           My Favorite Classes
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Saved training sessions for quick booking and future reference.
         </p>
       </div>
 
-      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
           </div>
         ) : favorites.length === 0 ? (
           <div className="p-16 text-center space-y-4">
-            <Heart className="w-12 h-12 text-slate-500 mx-auto" />
-            <h3 className="text-base font-bold text-white">No Favorite Classes Saved</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+            <Heart className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
+            <h3 className="text-base font-bold text-[var(--text-main)]">No Favorite Classes Saved</h3>
+            <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
               You haven't bookmarked any classes yet. Click "Add to Favorites" on any class page to save it here.
             </p>
             <Link
@@ -81,7 +81,7 @@ export default function FavoritesPage() {
             {favorites.map((fav) => (
               <div
                 key={fav._id}
-                className="rounded-2xl bg-white/[0.02] border border-white/5 overflow-hidden flex flex-col justify-between hover:border-white/10 transition-colors"
+                className="rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] overflow-hidden flex flex-col justify-between hover:border-[var(--border-main)] transition-colors"
               >
                 <div className="relative h-44 w-full">
                   <img
@@ -89,17 +89,17 @@ export default function FavoritesPage() {
                     alt={fav.className}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0d0d0e]/80 text-emerald-400 border border-white/10">
+                  <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--bg-main)]/80 text-emerald-400 border border-[var(--border-main)]">
                     {fav.category}
                   </span>
                 </div>
 
                 <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-bold text-white text-sm line-clamp-1">
+                    <h3 className="font-bold text-[var(--text-main)] text-sm line-clamp-1">
                       {fav.className}
                     </h3>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-[var(--text-muted)] mt-1">
                       Coach {fav.trainerName}
                     </p>
                     <span className="text-xs font-bold text-emerald-400 block mt-2">
@@ -107,7 +107,7 @@ export default function FavoritesPage() {
                     </span>
                   </div>
 
-                  <div className="pt-3 border-t border-white/5 mt-4 flex items-center justify-between">
+                  <div className="pt-3 border-t border-[var(--border-main)] mt-4 flex items-center justify-between">
                     <Link
                       href={`/classes/${fav.classId}`}
                       className="text-xs font-semibold text-emerald-400 hover:text-emerald-300"
@@ -117,7 +117,7 @@ export default function FavoritesPage() {
 
                     <button
                       onClick={() => handleRemoveFavorite(fav.classId)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                      className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                       title="Remove from favorites"
                     >
                       <Trash2 className="w-4 h-4" />

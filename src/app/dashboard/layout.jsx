@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import Navbar from "@/components/Navbar";
+import StudioLoader from "@/components/StudioLoader";
 import {
   LayoutDashboard,
   Utensils,
@@ -41,9 +42,7 @@ export default function DashboardLayout({ children }) {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin" />
-        </div>
+        <StudioLoader className="flex-1" label="Loading workspace" />
       </div>
     );
   }

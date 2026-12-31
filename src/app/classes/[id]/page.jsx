@@ -6,6 +6,7 @@ import ClassReviews from "@/components/ClassReviews";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StudioLoader from "@/components/StudioLoader";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import {
@@ -133,11 +134,9 @@ export default function ClassDetailsPage({ params }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
         <Navbar />
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-        </div>
+        <StudioLoader className="flex-1" label="Loading class details" />
         <Footer />
       </div>
     );
@@ -145,17 +144,17 @@ export default function ClassDetailsPage({ params }) {
 
   if (!classData) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center py-20 text-center">
           <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
           <h2 className="text-2xl font-bold">Class Not Found</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          <p className="text-[var(--text-muted)] text-sm mt-1">
             This training class might have been removed or is pending approval.
           </p>
           <Link
             href="/classes"
-            className="mt-6 px-6 py-2.5 rounded-xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-bold text-sm shadow-md shadow-none"
+            className="mt-6 px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
           >
             Back to All Classes
           </Link>
@@ -166,7 +165,7 @@ export default function ClassDetailsPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
 
       <main className="flex-1 py-10">
@@ -174,7 +173,7 @@ export default function ClassDetailsPage({ params }) {
           {/* Back link */}
           <Link
             href="/classes"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-orange-500 transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" /> Back to All Classes
           </Link>
@@ -182,56 +181,56 @@ export default function ClassDetailsPage({ params }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left Column: Image & Details */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="relative rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-2xl h-[380px] sm:h-[440px]">
+              <div className="relative rounded-xl overflow-hidden border border-[var(--border-main)] shadow-lg dark:shadow-2xl h-[380px] sm:h-[440px]">
                 <img
                   src={classData.image}
                   alt={classData.name}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#0d0d0e]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
+                <div className="absolute top-4 left-4 bg-[var(--bg-surface)]/92 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--accent)] border border-[var(--border-main)] shadow-sm">
                   {classData.category}
                 </div>
-                <div className="absolute top-4 right-4 bg-[#e05a2b] hover:bg-[#c94d22] text-white px-3 py-1 rounded-full text-xs font-black shadow-lg flex items-center gap-1.5">
+                <div className="absolute top-4 right-4 bg-[var(--accent)] text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 fill-white" />
                   {classData.bookingCount || 0} Total Bookings
                 </div>
               </div>
 
               {/* Class Description */}
-              <div className="p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-4">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Session Overview</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+              <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl space-y-4">
+                <h3 className="text-lg font-bold text-[var(--text-main)]">Session Overview</h3>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
                   {classData.description ||
                     "Experience comprehensive functional movement, high-energy conditioning, and expert coaching designed to help you break through plateaus and achieve athletic excellence."}
                 </p>
 
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100 dark:border-white/10 text-center">
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5">
-                    <Clock className="w-5 h-5 text-orange-500 mx-auto mb-1" />
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">
+                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-main)] text-center">
+                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
+                    <Clock className="w-5 h-5 text-[var(--accent)] mx-auto mb-1" />
+                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                       Duration
                     </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold text-[var(--text-main)]">
                       {classData.duration || "60 mins"}
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5">
+                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
                     <Activity className="w-5 h-5 text-rose-500 mx-auto mb-1" />
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">
+                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                       Difficulty
                     </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold text-[var(--text-main)]">
                       {classData.difficulty || "All Levels"}
                     </span>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5">
+                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
                     <Calendar className="w-5 h-5 text-amber-500 mx-auto mb-1" />
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">
+                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
                       Schedule
                     </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold text-[var(--text-main)]">
                       {classData.schedule || "Mon, Wed, Fri"}
                     </span>
                   </div>
@@ -239,36 +238,36 @@ export default function ClassDetailsPage({ params }) {
               </div>
 
               {/* Trainer Profile Card */}
-              <div className="p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl flex items-center justify-between">
+              <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <img
                     src={
                       classData.trainerImage ||
                       `https://ui-avatars.com/api/?name=${encodeURIComponent(
                         classData.trainerName || "Trainer"
-                      )}&background=f97316&color=fff`
+                      )}&background=e05a2b&color=fff`
                     }
                     alt={classData.trainerName}
-                    className="w-14 h-14 rounded-2xl object-cover border-2 border-orange-500/40"
+                    className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--accent)]/40"
                   />
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-orange-600 dark:text-orange-400 tracking-wider">
+                    <span className="text-[10px] uppercase font-bold text-[var(--accent)] tracking-wider">
                       Master Instructor
                     </span>
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    <h4 className="text-base font-bold text-[var(--text-main)]">
                       {classData.trainerName}
                     </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{classData.trainerEmail}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{classData.trainerEmail}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="hidden sm:flex items-center gap-1.5 text-xs text-orange-600 dark:text-orange-400 bg-orange-500/10 px-3 py-1.5 rounded-full border border-orange-500/20 font-semibold">
+                  <div className="hidden sm:flex items-center gap-1.5 text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1.5 rounded-full border border-[var(--accent)]/20 font-semibold">
                     <ShieldCheck className="w-4 h-4" /> Verified Coach
                   </div>
                   <Link
                     href={`/dashboard/chat?email=${encodeURIComponent(classData.trainerEmail)}&name=${encodeURIComponent(classData.trainerName)}`}
-                    className="flex items-center gap-1.5 text-xs text-white bg-[#e05a2b] hover:bg-[#c94d22] hover:opacity-95 px-3.5 py-2 rounded-xl font-bold shadow-md shadow-none  active:scale-95 transition-all"
+                    className="flex items-center gap-1.5 text-xs text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-2 rounded-xl font-semibold active:scale-95 transition-all"
                   >
                     <MessageCircle className="w-3.5 h-3.5" /> Chat with Coach
                   </Link>
@@ -285,52 +284,52 @@ export default function ClassDetailsPage({ params }) {
 
             {/* Right Column: Sticky Booking & Actions Card */}
             <div className="lg:col-span-5">
-              <div className="sticky top-28 p-8 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
+              <div className="sticky top-28 p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg dark:shadow-2xl space-y-6">
                 <div>
-                  <span className="text-xs uppercase font-bold text-orange-600 dark:text-orange-400 tracking-wider">
+                  <span className="text-xs uppercase font-bold text-[var(--accent)] tracking-wider">
                     Official PulseForge Session
                   </span>
-                  <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1">
+                  <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-main)] mt-1">
                     {classData.name}
                   </h1>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 flex items-baseline justify-between">
+                <div className="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-baseline justify-between">
                   <div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 block">Single Session Fee</span>
-                    <span className="text-3xl font-black text-orange-600 dark:text-orange-400">
+                    <span className="text-xs text-[var(--text-muted)] block">Single Session Fee</span>
+                    <span className="text-3xl font-black text-[var(--accent)] tabular-nums">
                       ${classData.price}
                     </span>
                   </div>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <span className="text-xs text-[var(--text-muted)] font-medium">
                     Includes Gym Access
                   </span>
                 </div>
 
                 <div className="space-y-3 pt-2">
-                  <div className="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" />
+                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
                     <span>Instant confirmation & digital calendar sync</span>
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" />
+                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
                     <span>Towel service and locker amenities included</span>
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-orange-500 shrink-0" />
+                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
                     <span>Free cancellation up to 12 hours before session</span>
                   </div>
                 </div>
 
                 {/* Primary Action: Book Now Button */}
-                <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-white/10">
+                <div className="space-y-3 pt-4 border-t border-[var(--border-main)]">
                   <button
                     onClick={handleBookNow}
                     disabled={isBooked}
-                    className={`w-full py-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl transition-all ${
+                    className={`w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
                       isBooked
-                        ? "bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-300 dark:border-white/5"
-                        : "bg-[#e05a2b] hover:bg-[#c94d22] text-white shadow-none hover:scale-[1.02] active:scale-95"
+                        ? "bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-not-allowed border border-[var(--border-main)]"
+                        : "bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shadow-md active:scale-95"
                     }`}
                   >
                     <CreditCard className="w-4 h-4" />
@@ -341,10 +340,10 @@ export default function ClassDetailsPage({ params }) {
                   {isBooked && (
                     <Link
                       href={`/live-class/${classId}`}
-                      className="w-full py-3.5 rounded-2xl font-black text-xs flex items-center justify-center gap-2 bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white shadow-lg shadow-red-500/25 hover:scale-[1.02] active:scale-95 transition-all"
+                      className="w-full py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white shadow-md active:scale-95 transition-all"
                     >
-                      <Video className="w-4 h-4 animate-pulse" />
-                      <span>Join Live Workout Studio 🔴</span>
+                      <Video className="w-4 h-4" />
+                      <span>Join Live Workout Studio</span>
                     </Link>
                   )}
 
@@ -354,8 +353,8 @@ export default function ClassDetailsPage({ params }) {
                     disabled={favLoading}
                     className={`w-full py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${
                       isFavorite
-                        ? "bg-rose-500/10 border-rose-500/30 text-rose-500 hover:bg-rose-500/20"
-                        : "bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08]"
+                        ? "bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20"
+                        : "bg-[var(--bg-elevated)] border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
                     }`}
                   >
                     <Heart
@@ -368,9 +367,9 @@ export default function ClassDetailsPage({ params }) {
                 </div>
 
                 {!user && (
-                  <p className="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-2">
+                  <p className="text-[11px] text-center text-[var(--text-muted)] pt-2">
                     Must be signed in to book or favorite.{" "}
-                    <Link href={`/login?redirect=/classes/${classId}`} className="text-orange-500 font-semibold underline">
+                    <Link href={`/login?redirect=/classes/${classId}`} className="text-[var(--accent)] font-semibold underline">
                       Log in here
                     </Link>
                   </p>

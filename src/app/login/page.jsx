@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StudioLoader from "@/components/StudioLoader";
 import { useApp } from "@/context/AppContext";
 import { signIn } from "@/lib/auth-client";
 import toast from "react-hot-toast";
@@ -139,7 +140,7 @@ function LoginContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="w-full h-11 pl-10 pr-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full h-11 pl-10 pr-4 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 required
               />
               <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
@@ -156,7 +157,7 @@ function LoginContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full h-11 pl-10 pr-11 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full h-11 pl-10 pr-11 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 required
               />
               <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
@@ -197,11 +198,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
       <Suspense
-        fallback={
-          <div className="flex-1 flex items-center justify-center">
-            <div className="w-8 h-8 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin" />
-          </div>
-        }
+        fallback={<StudioLoader className="flex-1" label="Loading sign in" />}
       >
         <LoginContent />
       </Suspense>

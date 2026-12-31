@@ -66,21 +66,21 @@ export default function AddForumPostPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
+        <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
           <FileText className="w-6 h-6 text-emerald-400" />
           Create Community Forum Post
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-muted)] mt-1">
           Share your professional workout knowledge, nutritional methodologies, and recovery science with the community.
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
+        className="p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl space-y-5"
       >
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Article Title
           </label>
           <input
@@ -88,13 +88,13 @@ export default function AddForumPostPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Optimal Carbohydrate Timing for High-Volume Hypertrophy"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             required
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Header Image URL (ImgBB or Web Link)
           </label>
           <div className="relative">
@@ -103,17 +103,17 @@ export default function AddForumPostPage() {
               value={image}
               onChange={(e) => setImage(e.target.value)}
               placeholder="https://i.ibb.co/... or https://images.unsplash.com/..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm"
             />
-            <ImageIcon className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <ImageIcon className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">
+          <p className="text-[10px] text-[var(--text-muted)] mt-1">
             Provide an ImgBB upload link or Unsplash image URL. A fitness stock image is used if left blank.
           </p>
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+          <label className="text-xs font-semibold text-[var(--text-secondary)] block mb-1.5">
             Article Body / Comprehensive Content
           </label>
           <textarea
@@ -121,7 +121,7 @@ export default function AddForumPostPage() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Write your in-depth guide, workout breakdowns, or scientific explanations..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm resize-none leading-relaxed"
+            className="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] text-[var(--text-main)] focus:outline-none focus:border-emerald-500 text-sm resize-none leading-relaxed"
             required
           />
         </div>

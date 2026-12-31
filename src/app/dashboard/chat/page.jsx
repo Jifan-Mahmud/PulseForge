@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useApp } from "@/context/AppContext";
+import StudioLoader from "@/components/StudioLoader";
 import Link from "next/link";
 import {
   MessageSquare,
@@ -372,9 +373,7 @@ function ChatContent() {
           {/* Conversations Scrollable List */}
           <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-main)]">
             {loading ? (
-              <div className="p-8 text-center">
-                <div className="w-5 h-5 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
-              </div>
+              <StudioLoader label="Loading threads" />
             ) : filteredConversations.length === 0 && matchedNewTrainers.length === 0 ? (
               <div className="p-8 text-center space-y-3">
                 <MessageSquare className="w-7 h-7 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
@@ -613,7 +612,7 @@ function ChatContent() {
                   value={newMsg}
                   onChange={(e) => setNewMsg(e.target.value)}
                   placeholder="Write a message"
-                  className="flex-1 h-11 px-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  className="flex-1 h-11 px-4 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 />
                 <button
                   type="submit"
@@ -734,7 +733,7 @@ function ChatContent() {
                 }
                 value={modalSearch}
                 onChange={(e) => setModalSearch(e.target.value)}
-                className="w-full h-10 pl-10 pr-9 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
+                className="w-full h-10 pl-10 pr-9 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
               />
               {modalSearch && (
                 <button
@@ -748,10 +747,7 @@ function ChatContent() {
 
             <div className="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[220px]">
               {loadingDirectory ? (
-                <div className="py-12 text-center space-y-2">
-                  <div className="w-5 h-5 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
-                  <p className="text-xs text-[var(--text-muted)]">Loading contacts</p>
-                </div>
+                <StudioLoader label="Loading contacts" />
               ) : availableContactsInModal.length === 0 ? (
                 <div className="py-10 text-center space-y-2">
                   <Users className="w-7 h-7 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
@@ -832,7 +828,7 @@ function ChatContent() {
                   }
                   value={manualEmail}
                   onChange={(e) => setManualEmail(e.target.value)}
-                  className="flex-1 h-9 px-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
+                  className="flex-1 h-9 px-3 rounded-lg bg-[var(--bg-input)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
                 <button
                   type="button"
@@ -862,13 +858,7 @@ function ChatContent() {
 
 export default function ChatPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="h-[600px] flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
-        </div>
-      }
-    >
+    <Suspense fallback={<StudioLoader label="Loading messages" />}>
       <ChatContent />
     </Suspense>
   );
