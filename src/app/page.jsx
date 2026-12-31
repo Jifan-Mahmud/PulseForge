@@ -96,7 +96,7 @@ export default function HomePage() {
         {/* ============================================================
             1. FULL-BLEED LOW-KEY HERO WITH TYPE IN THE SCENE
             ============================================================ */}
-        <section className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
+        <section className="relative min-h-[700px] lg:h-[100svh] lg:max-h-[960px] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
           {/* Edge-to-edge low-key chiaroscuro studio photograph */}
           <img
             src="/images/hero-lowkey.jpg"
@@ -110,10 +110,10 @@ export default function HomePage() {
 
           {/* Monumental atmospheric "Type in the Scene" behind subject depth */}
           <div
-            className="absolute inset-x-0 top-[11%] sm:top-[12%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
+            className="absolute inset-x-0 top-[10%] sm:top-[11%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
             aria-hidden="true"
           >
-            <p className="scene-display text-[clamp(5.5rem,21vw,21rem)] text-[#f2ede4]/[0.065] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
+            <p className="scene-display text-[clamp(5.2rem,20vw,19.5rem)] text-[#f2ede4]/[0.065] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
               PulseForge
             </p>
           </div>
@@ -122,19 +122,19 @@ export default function HomePage() {
           <div className="h-16 shrink-0" />
 
           {/* Main editorial headline living inside the calm low-key left negative space */}
-          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-14 sm:py-20 my-auto">
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-8 sm:py-10 my-auto">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-3xl space-y-6"
+              className="max-w-3xl space-y-5"
             >
               <div className="flex items-center gap-3 font-mono text-xs text-[#f2ede4]/70 tabular-nums">
                 <span className="w-8 h-px bg-[#e05a2b]" aria-hidden="true" />
                 <span>01 — Strength & conditioning studio</span>
               </div>
 
-              <h1 className="scene-display text-[clamp(4.6rem,12.5vw,11.5rem)] text-[#f2ede4] leading-[0.84] tracking-[0.005em]">
+              <h1 className="scene-display text-[clamp(4.4rem,10.5vw,9.8rem)] text-[#f2ede4] leading-[0.84] tracking-[0.005em]">
                 Forge your
                 <br />
                 <span className="text-[#f2ede4]/90">strongest</span>{" "}
@@ -462,16 +462,16 @@ export default function HomePage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(90deg, rgba(13,13,14,0.28) 0%, rgba(13,13,14,0.72) 50%, rgba(13,13,14,0.94) 100%), linear-gradient(180deg, #0d0d0e 0%, rgba(13,13,14,0.12) 22%, rgba(13,13,14,0.18) 78%, #0d0d0e 100%)",
+                "linear-gradient(90deg, rgba(13,13,14,0.82) 0%, rgba(13,13,14,0.48) 44%, rgba(13,13,14,0.78) 76%, rgba(13,13,14,0.94) 100%), linear-gradient(180deg, #0d0d0e 0%, rgba(13,13,14,0.16) 20%, rgba(13,13,14,0.22) 80%, #0d0d0e 100%)",
             }}
           />
 
-          {/* Subtle scene typography echoing the studio aesthetic */}
+          {/* Subtle scene typography anchored cleanly behind the right form margin */}
           <div
-            className="absolute bottom-2 left-4 sm:left-10 pointer-events-none select-none overflow-hidden"
+            className="absolute bottom-2 right-4 sm:right-10 pointer-events-none select-none overflow-hidden"
             aria-hidden="true"
           >
-            <p className="scene-display text-[clamp(4.5rem,14vw,12rem)] text-[#f2ede4]/[0.06] leading-[0.8]">
+            <p className="scene-display text-[clamp(4.5rem,13vw,11rem)] text-[#f2ede4]/[0.055] leading-[0.8]">
               Baseline
             </p>
           </div>

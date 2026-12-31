@@ -32,12 +32,12 @@
   --bg-main: #0d0d0e;
   --bg-surface: #131315;
   --bg-elevated: #1b1b1e;
-  --bg-nav: rgba(13, 13, 14, 0.84);
+  --bg-nav: rgba(13, 13, 14, 0.94);
   --border-main: rgba(242, 237, 228, 0.09);
   --border-strong: rgba(242, 237, 228, 0.18);
   --text-main: #f2ede4;
   --text-secondary: #a8a29a;
-  --text-muted: #7f7a73;
+  --text-muted: #8c867e;
   --accent: #e05a2b;
   --accent-hover: #c94d22;
   --accent-soft: rgba(224, 90, 43, 0.12);
