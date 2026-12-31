@@ -110,16 +110,14 @@ export function AppProvider({ children }) {
         return userData;
       }
 
-      // 2. If backend cookie missing but Better Auth session is present, sync JWT
-      const emailToSync = fallbackEmail || sessionData?.user?.email;
-      if (emailToSync) {
+      // 2. If backend cookie missing but verified Better Auth session token is present, exchange for backend JWT
+      const sessionToken = sessionData?.session?.token;
+      if (sessionToken) {
         const jwtRes = await apiFetch("/api/jwt", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            email: emailToSync,
-            name: fallbackName || sessionData?.user?.name || "Member",
-            image: fallbackImage || sessionData?.user?.image || "",
+            sessionToken,
           }),
         });
 

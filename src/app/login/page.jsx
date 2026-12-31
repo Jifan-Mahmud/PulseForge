@@ -64,6 +64,7 @@ function LoginContent() {
         redirectUrl &&
         redirectUrl.startsWith("/") &&
         !redirectUrl.startsWith("//") &&
+        !redirectUrl.includes("\\") &&
         !redirectUrl.includes(":");
       const targetDestination =
         isInternalPath && redirectUrl !== "/login" ? redirectUrl : "/dashboard";
@@ -82,6 +83,7 @@ function LoginContent() {
         redirectUrl &&
         redirectUrl.startsWith("/") &&
         !redirectUrl.startsWith("//") &&
+        !redirectUrl.includes("\\") &&
         !redirectUrl.includes(":");
       await signIn.social({
         provider: "google",
