@@ -7,14 +7,13 @@ import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 import {
   Search,
-  Filter,
   Clock,
   Activity,
   ChevronLeft,
   ChevronRight,
-  Flame,
   X,
   MessageSquare,
+  ArrowUpRight,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -75,108 +74,107 @@ export default function AllClassesPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
 
-      <main className="flex-1 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest block mb-2">
-              DISCOVER & TRAIN
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white">
-              All Fitness Classes
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-              Browse approved training sessions led by verified instructors. Filter by
-              specialty or search directly by class title.
-            </p>
-          </div>
-
-          {/* Search & Filter Bar */}
-          <div className="mb-10 space-y-4">
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-              {/* Search Form (Comprehensive $or search across name, trainer, and category) */}
-              <form
-                onSubmit={handleSearchSubmit}
-                className="relative w-full md:w-[420px] flex items-center gap-2"
-              >
-                <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    placeholder="Search classes by name, trainer, or topic..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm transition-colors"
-                  />
-                  {search && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearch("");
-                        setPage(1);
-                      }}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                      title="Clear search"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-                <button
-                  type="submit"
-                  className="px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-orange-500/20 active:scale-95 transition-all"
-                >
-                  Search
-                </button>
-              </form>
-
-              {/* Total count badge */}
-              <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                Showing {classes.length} of {totalClasses} approved classes
+      <main className="flex-1">
+        {/* Low-key Editorial Header */}
+        <section className="border-b border-[var(--border-main)] py-16 lg:py-24 bg-[var(--bg-deep)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  Catalog — {totalClasses} approved sessions
+                </p>
+                <h1 className="scene-display text-6xl sm:text-8xl text-[var(--text-main)]">
+                  All classes
+                </h1>
               </div>
+              <p className="text-sm text-[var(--text-secondary)] max-w-md leading-relaxed">
+                Coached training sessions across strength, conditioning, mobility, and endurance. Filter by discipline or search by class and coach name.
+              </p>
             </div>
+          </div>
+        </section>
 
-            {/* Category Filter Pills (MongoDB $in) */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 shrink-0 mr-1">
-                <Filter className="w-3.5 h-3.5" /> Category:
-              </span>
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize whitespace-nowrap transition-all ${
-                    selectedCategory === cat
-                      ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md shadow-orange-500/25"
-                      : "bg-white dark:bg-[#0f1422] text-slate-600 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white border border-slate-200 dark:border-white/5 hover:border-orange-500/40"
-                  }`}
-                >
-                  {cat === "all" ? "All Programs" : cat}
-                </button>
-              ))}
+        {/* Controls & Grid */}
+        <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16 space-y-10">
+          {/* Search & Filter Row */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-[var(--border-main)]">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="relative w-full lg:w-[400px] flex items-center gap-2"
+            >
+              <div className="relative flex-1">
+                <Search
+                  className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2"
+                  strokeWidth={1.5}
+                />
+                <input
+                  type="text"
+                  placeholder="Search class, coach, or topic"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full h-10 pl-10 pr-9 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearch("");
+                      setPage(1);
+                    }}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                )}
+              </div>
+              <button type="submit" className="btn-studio-primary h-10 px-4 text-sm shrink-0">
+                Search
+              </button>
+            </form>
+
+            {/* Category underline filters */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`h-9 px-3.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+                      active
+                        ? "bg-[var(--text-main)] text-[var(--bg-main)] border-transparent"
+                        : "bg-transparent border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
+                    }`}
+                  >
+                    {cat === "all" ? "All programs" : cat}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Classes Grid */}
+          {/* Grid */}
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="h-96 rounded-2xl bg-slate-200 dark:bg-white/[0.03] animate-pulse border border-slate-200 dark:border-white/5"
+                  className="h-[420px] rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)]"
                 />
               ))}
             </div>
           ) : classes.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-[#0f1422]/60 rounded-3xl border border-slate-200 dark:border-white/5">
-              <Activity className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">No classes matched your query</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
-                Try searching with different keywords or switch category filter to "All Programs".
+            <div className="text-center py-24 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+              <Activity className="w-8 h-8 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
+              <h3 className="text-base font-medium text-[var(--text-main)]">
+                No classes match that search
+              </h3>
+              <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto">
+                Try a different keyword or reset the discipline filter to view all sessions.
               </p>
               <button
                 onClick={() => {
@@ -184,119 +182,122 @@ export default function AllClassesPage() {
                   setSelectedCategory("all");
                   setPage(1);
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white text-xs font-bold shadow-md shadow-orange-500/25"
+                className="btn-studio-secondary h-9 px-4 text-xs"
               >
-                Reset Filters
+                Reset filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {classes.map((item) => (
-                <div
+              {classes.map((item, idx) => (
+                <article
                   key={item._id}
-                  className="group rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] hover:border-orange-500/40 transition-all flex flex-col overflow-hidden shadow-sm dark:shadow-xl hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1"
+                  className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
                 >
-                  <div className="relative h-52 w-full overflow-hidden">
+                  <div className="relative h-60 w-full overflow-hidden bg-[var(--bg-deep)]">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover brightness-[0.82] contrast-[1.08] group-hover:brightness-95 transition-[filter,transform] duration-500"
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 dark:bg-[#07090e]/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
-                      {item.category}
-                    </div>
-                    <div className="absolute top-3 right-3 bg-gradient-to-r from-rose-500 to-orange-500 text-white px-2.5 py-1 rounded-full text-xs font-black shadow-md flex items-center gap-1">
-                      <Flame className="w-3.5 h-3.5 fill-white" />
-                      {item.bookingCount || 0} Bookings
+                    <div className="absolute inset-0 plate-fade pointer-events-none" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
+                      <span className="font-mono text-[11px] tabular-nums opacity-85">
+                        {String((page - 1) * 6 + idx + 1).padStart(2, "0")} / {item.category}
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums opacity-85">
+                        {item.bookingCount || 0} booked
+                      </span>
                     </div>
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-orange-500 transition-colors line-clamp-1">
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                    <div className="space-y-3">
+                      <h3 className="text-lg font-medium text-[var(--text-main)] line-clamp-1">
                         {item.name}
                       </h3>
 
-                      <div className="flex items-center gap-2 mt-2">
+                      <div className="flex items-center gap-2.5">
                         <img
                           src={
                             item.trainerImage ||
                             `https://ui-avatars.com/api/?name=${encodeURIComponent(
                               item.trainerName || "Trainer"
-                            )}&background=f97316&color=fff`
+                            )}&background=1b1b1e&color=f2ede4`
                           }
                           alt={item.trainerName}
-                          className="w-6 h-6 rounded-full object-cover border border-orange-500/30"
+                          className="w-6 h-6 rounded-md object-cover grayscale"
                         />
-                        <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                        <span className="text-xs text-[var(--text-secondary)]">
                           Coach {item.trainerName}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.02] p-2.5 rounded-xl border border-slate-200/60 dark:border-white/5">
-                        <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-orange-500" />
-                          <span>{item.duration || "60 mins"}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <Activity className="w-3.5 h-3.5 text-rose-500" />
-                          <span>{item.difficulty || "All Levels"}</span>
-                        </div>
+                      <div className="flex items-center gap-5 text-xs text-[var(--text-muted)] pt-1">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          {item.duration || "60 mins"}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Activity className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          {item.difficulty || "All levels"}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-                      <div>
-                        <span className="text-xs text-slate-500 dark:text-slate-400 block">Class Fee</span>
-                        <span className="text-xl font-black text-orange-600 dark:text-orange-400">
-                          ${item.price}
-                        </span>
-                      </div>
+                    <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between gap-3">
+                      <span className="font-mono text-lg font-medium text-[var(--text-main)] tabular-nums">
+                        ${item.price}
+                      </span>
 
                       <div className="flex items-center gap-2">
                         {item.trainerEmail && (
                           <Link
-                            href={`/dashboard/chat?email=${encodeURIComponent(item.trainerEmail)}&name=${encodeURIComponent(item.trainerName || "Coach")}`}
-                            className="p-2 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500 hover:text-white transition-all border border-orange-500/20 shadow-sm"
-                            title={`Chat with Coach ${item.trainerName || "Coach"}`}
+                            href={`/dashboard/chat?email=${encodeURIComponent(
+                              item.trainerEmail
+                            )}&name=${encodeURIComponent(item.trainerName || "Coach")}`}
+                            className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                            title={`Message Coach ${item.trainerName || "Coach"}`}
+                            aria-label={`Message Coach ${item.trainerName || "Coach"}`}
                           >
-                            <MessageSquare className="w-4 h-4" />
+                            <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
                           </Link>
                         )}
                         <Link
                           href={`/classes/${item._id}`}
-                          className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white font-semibold text-xs tracking-wide transition-all border border-slate-200 dark:border-white/10 hover:border-transparent text-slate-800 dark:text-white"
+                          className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
                         >
-                          View Details
+                          Details
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           )}
 
-          {/* Server-Side Pagination Controls */}
+          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-12 flex items-center justify-center gap-2">
+            <div className="pt-6 flex items-center justify-center gap-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                aria-label="Previous Page"
+                className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                aria-label="Previous page"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
                 <button
                   key={num}
                   onClick={() => setPage(num)}
-                  className={`w-10 h-10 rounded-xl text-xs font-bold transition-all ${
+                  className={`h-9 w-9 rounded-lg font-mono text-xs tabular-nums transition-colors border ${
                     page === num
-                      ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md shadow-orange-500/25"
-                      : "border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                      ? "bg-[var(--text-main)] text-[var(--bg-main)] border-transparent"
+                      : "border-[var(--border-main)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
                   }`}
                 >
                   {num}
@@ -306,14 +307,14 @@ export default function AllClassesPage() {
               <button
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                aria-label="Next Page"
+                className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                aria-label="Next page"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
           )}
-        </div>
+        </section>
       </main>
 
       <Footer />

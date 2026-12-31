@@ -7,17 +7,15 @@ import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 import {
   MessageSquare,
-  ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Heart,
-  Clock,
-  Shield,
-  PlusCircle,
+  Plus,
 } from "lucide-react";
 
 export default function CommunityForumPage() {
-  const { user, isTrainer, isAdmin, BACKEND_URL } = useApp();
+  const { isTrainer, isAdmin, BACKEND_URL } = useApp();
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -46,127 +44,128 @@ export default function CommunityForumPage() {
   }, [fetchPosts]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
 
-      <main className="flex-1 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-slate-200/80 dark:border-white/5 pb-8">
-            <div>
-              <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest block mb-2">
-                PULSEFORGE FORUM
-              </span>
-              <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white">
-                Community Discussions
-              </h1>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-xl">
-                Explore expert advice, workout philosophies, and recovery tips written by
-                our certified Trainers and Admins. Join the conversation today.
-              </p>
+      <main className="flex-1">
+        {/* Editorial Header */}
+        <section className="border-b border-[var(--border-main)] py-16 lg:py-24 bg-[var(--bg-deep)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  Journal — {totalPosts} articles
+                </p>
+                <h1 className="scene-display text-6xl sm:text-8xl text-[var(--text-main)]">
+                  Community forum
+                </h1>
+              </div>
+
+              {(isTrainer || isAdmin) ? (
+                <Link
+                  href="/dashboard/add-forum-post"
+                  className="btn-studio-primary h-10 px-4 text-sm inline-flex items-center gap-2 self-start md:self-end"
+                >
+                  <Plus className="w-4 h-4" strokeWidth={1.5} />
+                  New post
+                </Link>
+              ) : (
+                <p className="text-sm text-[var(--text-secondary)] max-w-md leading-relaxed">
+                  Training notes, nutrition breakdowns, and recovery guides published by PulseForge coaches.
+                </p>
+              )}
             </div>
-
-            {(isTrainer || isAdmin) && (
-              <Link
-                href="/dashboard/add-forum-post"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-extrabold text-xs shadow-md shadow-orange-500/25 hover:scale-105 transition-all self-start md:self-end"
-              >
-                <PlusCircle className="w-4 h-4" /> Create New Post
-              </Link>
-            )}
           </div>
+        </section>
 
-          {/* Posts Feed */}
+        {/* Feed */}
+        <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="h-96 rounded-3xl bg-slate-200 dark:bg-white/[0.03] animate-pulse border border-slate-200 dark:border-white/5"
+                  className="h-96 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)]"
                 />
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-[#0f1422]/60 rounded-3xl border border-slate-200 dark:border-white/5">
-              <MessageSquare className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">No discussions posted yet</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Stay tuned for updates from coaches and athletic leaders!
+            <div className="text-center py-24 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-2">
+              <MessageSquare className="w-8 h-8 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
+              <h3 className="text-base font-medium text-[var(--text-main)]">No articles posted yet</h3>
+              <p className="text-sm text-[var(--text-secondary)]">
+                Coaches will share training notes and recovery protocols here.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {posts.map((post) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {posts.map((post, idx) => (
                 <article
                   key={post._id}
-                  className="group rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] hover:border-orange-500/40 transition-all flex flex-col overflow-hidden shadow-sm dark:shadow-xl hover:shadow-2xl hover:shadow-orange-500/10"
+                  className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
                 >
-                  {/* Post Image */}
-                  <div className="relative h-60 w-full overflow-hidden">
+                  <div className="relative h-64 w-full overflow-hidden bg-[var(--bg-deep)]">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover brightness-[0.82] contrast-[1.06] group-hover:brightness-95 transition-[filter] duration-500"
                     />
-                    <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#07090e]/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 capitalize flex items-center gap-1.5 shadow-sm">
-                      <Shield className="w-3 h-3" /> {post.authorRole || "Trainer"}
+                    <div className="absolute inset-0 plate-fade pointer-events-none" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
+                      <span className="font-mono text-[11px] tabular-nums opacity-85">
+                        {String((page - 1) * 4 + idx + 1).padStart(2, "0")} — {post.authorRole || "Coach"}
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums opacity-85">
+                        {new Date(post.createdAt).toLocaleDateString()}
+                      </span>
                     </div>
                   </div>
 
-                  {/* Post Body */}
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                      {/* Author Header */}
-                      <div className="flex items-center gap-2.5 mb-3">
+                  <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2.5">
                         <img
                           src={
                             post.authorImage ||
                             `https://ui-avatars.com/api/?name=${encodeURIComponent(
                               post.authorName || "Coach"
-                            )}&background=f97316&color=fff`
+                            )}&background=1b1b1e&color=f2ede4`
                           }
                           alt={post.authorName}
-                          className="w-7 h-7 rounded-full object-cover border border-orange-500/30"
+                          className="w-6 h-6 rounded-md object-cover grayscale"
                         />
-                        <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="text-xs text-[var(--text-secondary)]">
                           {post.authorName}
-                        </span>
-                        <span className="text-slate-400">•</span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {new Date(post.createdAt).toLocaleDateString()}
                         </span>
                       </div>
 
-                      <h2 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-orange-500 transition-colors line-clamp-2">
+                      <h2 className="text-xl font-medium text-[var(--text-main)] leading-snug line-clamp-2">
                         {post.title}
                       </h2>
 
-                      {/* Truncated description */}
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
+                      <p className="text-sm text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
                         {post.description}
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                        <span className="flex items-center gap-1">
-                          <Heart className="w-3.5 h-3.5 text-rose-500" />
+                    <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between">
+                      <div className="flex items-center gap-4 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Heart className="w-3.5 h-3.5" strokeWidth={1.5} />
                           {post.likes?.length || 0}
                         </span>
-                        <span className="flex items-center gap-1">
-                          <MessageSquare className="w-3.5 h-3.5 text-orange-500" />
-                          {post.comments?.length || 0} Comments
+                        <span className="inline-flex items-center gap-1.5">
+                          <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          {post.comments?.length || 0}
                         </span>
                       </div>
 
-                      {/* Read More button */}
                       <Link
                         href={`/forum/${post._id}`}
-                        className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white font-bold text-xs tracking-wide transition-all border border-slate-200 dark:border-white/10 hover:border-transparent text-slate-800 dark:text-white flex items-center gap-1.5"
+                        className="text-xs font-medium text-[var(--text-main)] hover:text-[var(--accent)] inline-flex items-center gap-1 transition-colors"
                       >
-                        Read More
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        Read article
+                        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                       </Link>
                     </div>
                   </div>
@@ -175,26 +174,26 @@ export default function CommunityForumPage() {
             </div>
           )}
 
-          {/* Server-Side Pagination Controls */}
+          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-12 flex items-center justify-center gap-2">
+            <div className="pt-10 flex items-center justify-center gap-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                aria-label="Previous"
+                className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                aria-label="Previous page"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
                 <button
                   key={num}
                   onClick={() => setPage(num)}
-                  className={`w-10 h-10 rounded-xl text-xs font-bold transition-all ${
+                  className={`h-9 w-9 rounded-lg font-mono text-xs tabular-nums transition-colors border ${
                     page === num
-                      ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-md shadow-orange-500/25"
-                      : "border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                      ? "bg-[var(--text-main)] text-[var(--bg-main)] border-transparent"
+                      : "border-[var(--border-main)] text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
                   }`}
                 >
                   {num}
@@ -204,14 +203,14 @@ export default function CommunityForumPage() {
               <button
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                aria-label="Next"
+                className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] disabled:opacity-35 hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                aria-label="Next page"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
           )}
-        </div>
+        </section>
       </main>
 
       <Footer />

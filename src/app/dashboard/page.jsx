@@ -4,19 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import {
-  CalendarCheck,
-  Heart,
-  Award,
-  Users,
-  FolderKanban,
-  CheckCircle2,
+  ArrowRight,
   AlertCircle,
   Clock,
-  ArrowRight,
-  TrendingUp,
-  Activity,
-  PlusCircle,
-  Sparkles,
+  Plus,
   MessageSquare,
 } from "lucide-react";
 import {
@@ -33,9 +24,7 @@ import {
 
 export default function DashboardOverviewPage() {
   const { user, role, apiFetch } = useApp();
-
   const [stats, setStats] = useState(null);
-  const [loadingStats, setLoadingStats] = useState(true);
 
   useEffect(() => {
     if (!user) return;
@@ -46,152 +35,125 @@ export default function DashboardOverviewPage() {
 
     apiFetch(path)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        setStats(data);
-        setLoadingStats(false);
-      })
-      .catch(() => setLoadingStats(false));
+      .then((data) => setStats(data))
+      .catch(() => {});
   }, [user, role, apiFetch]);
+
+  const roleLabel =
+    role === "admin"
+      ? "Platform administration"
+      : role === "trainer"
+      ? "Coaching workspace"
+      : "Member workspace";
 
   return (
     <div className="space-y-8">
-      {/* Welcome Banner */}
-      <div className="p-8 rounded-3xl bg-[#111827] border border-white/10 relative overflow-hidden shadow-xl">
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">
-              PORTAL DASHBOARD
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-white">
-              Welcome back, {user?.name || "Athlete"}!
-            </h1>
-            <p className="text-xs text-slate-400 max-w-lg">
-              {role === "admin"
-                ? "Oversee user permissions, trainer applications, classes, and revenue analytics."
-                : role === "trainer"
-                ? "Manage your training schedule, view enrolled students, and publish athletic insights."
-                : "Track your registered workout sessions, favorite classes, and coach applications."}
-            </p>
-          </div>
+      {/* Header */}
+      <div className="pb-6 border-b border-[var(--border-main)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <p className="font-mono text-xs text-[var(--text-muted)] capitalize">{roleLabel}</p>
+          <h1 className="scene-display text-5xl sm:text-6xl text-[var(--text-main)]">
+            Overview
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)] max-w-lg">
+            {role === "admin"
+              ? "Users, trainer applications, classes, and session revenue across the studio."
+              : role === "trainer"
+              ? "Classes, enrolled athletes, and articles published under your profile."
+              : "Booked sessions, saved classes, and coach application status."}
+          </p>
+        </div>
 
-          <div className="flex items-center gap-3">
-            <img
-              src={
-                user?.image ||
-                `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  user?.name || "Member"
-                )}&background=10b981&color=000`
-              }
-              alt={user?.name}
-              className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-500/40 shadow-lg"
-            />
-            <div>
-              <p className="text-sm font-bold text-white">{user?.name}</p>
-              <p className="text-xs text-slate-400">{user?.email}</p>
-              <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                {role}
-              </span>
-            </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <img
+            src={
+              user?.image ||
+              `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                user?.name || "Member"
+              )}&background=1b1b1e&color=f2ede4`
+            }
+            alt={user?.name}
+            className="w-11 h-11 rounded-lg object-cover grayscale contrast-110"
+          />
+          <div>
+            <p className="text-sm font-medium text-[var(--text-main)]">{user?.name}</p>
+            <p className="font-mono text-xs text-[var(--text-muted)]">{user?.email}</p>
           </div>
         </div>
       </div>
 
-      {/* ========================================================
-          1. USER DASHBOARD OVERVIEW
-          ======================================================== */}
+      {/* USER OVERVIEW */}
       {role === "user" && (
-        <div className="space-y-8">
-          {/* Visual Cards: Total Booked Classes, Total Favorites */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Booked Classes
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalBooked || 0}
-                </p>
-                <Link
-                  href="/dashboard/booked-classes"
-                  className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 font-bold mt-3"
-                >
-                  View Schedule <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <CalendarCheck className="w-6 h-6" />
-              </div>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+              <span className="text-xs text-[var(--text-muted)] block">Booked classes</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalBooked || 0}
+              </p>
+              <Link
+                href="/dashboard/booked-classes"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                View schedule <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Favorites
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalFavorites || 0}
-                </p>
-                <Link
-                  href="/dashboard/favorites"
-                  className="inline-flex items-center gap-1 text-xs text-rose-400 hover:text-rose-300 font-bold mt-3"
-                >
-                  View Bookmarks <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
-                <Heart className="w-6 h-6" />
-              </div>
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+              <span className="text-xs text-[var(--text-muted)] block">Saved favorites</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalFavorites || 0}
+              </p>
+              <Link
+                href="/dashboard/favorites"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                View saved classes <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
 
-          {/* Trainer Application Status & Admin Feedback */}
-          <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Award className="w-5 h-5 text-emerald-400" />
-                Trainer Application Status
+          {/* Trainer Application */}
+          <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-sm font-medium text-[var(--text-main)]">
+                Trainer application
               </h2>
 
               {!stats?.trainerApplication && (
                 <Link
                   href="/dashboard/apply-trainer"
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-black text-xs font-bold"
+                  className="btn-studio-secondary h-8 px-3 text-xs inline-flex items-center"
                 >
-                  Apply Now
+                  Apply now
                 </Link>
               )}
             </div>
 
             {stats?.trainerApplication ? (
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs text-slate-400">Application Submitted</span>
-                    <p className="text-xs font-semibold text-white">
-                      Specialty: {stats.trainerApplication.specialty} ({stats.trainerApplication.experience} yrs)
+              <div className="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] space-y-3">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="space-y-0.5">
+                    <span className="text-xs text-[var(--text-muted)]">Submitted specialty</span>
+                    <p className="text-sm font-medium text-[var(--text-main)]">
+                      {stats.trainerApplication.specialty}{" "}
+                      <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                        ({stats.trainerApplication.experience} yrs)
+                      </span>
                     </p>
                   </div>
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold capitalize ${
-                      stats.trainerApplication.status === "Approved"
-                        ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                        : stats.trainerApplication.status === "Rejected"
-                        ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                        : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
-                    }`}
-                  >
+                  <span className="font-mono text-xs text-[var(--accent)]">
                     {stats.trainerApplication.status}
                   </span>
                 </div>
 
-                {/* Display Admin Feedback Message if Rejected */}
                 {stats.trainerApplication.status === "Rejected" && (
-                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300 space-y-1">
-                    <div className="flex items-center gap-1.5 font-bold text-rose-400">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      Administrator Review Feedback:
+                  <div className="pt-3 border-t border-[var(--border-main)] text-xs text-[var(--negative)] space-y-1">
+                    <div className="flex items-center gap-1.5 font-medium">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                      Review feedback
                     </div>
-                    <p className="pl-5 leading-relaxed">
+                    <p className="text-[var(--text-secondary)] pl-5 leading-relaxed">
                       {stats.trainerApplication.feedback ||
                         "Your application did not meet our accreditation criteria at this time."}
                     </p>
@@ -199,259 +161,209 @@ export default function DashboardOverviewPage() {
                 )}
 
                 {stats.trainerApplication.status === "Pending" && (
-                  <p className="text-xs text-amber-300/80 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
-                    Under administrative review. You will receive an in-app notice upon decision.
+                  <p className="text-xs text-[var(--text-secondary)] flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                    Under administrative review
                   </p>
                 )}
               </div>
             ) : (
-              <p className="text-xs text-slate-400">
-                You have not applied to become a Trainer yet. Share your athletic expertise and earn by coaching classes!
+              <p className="text-sm text-[var(--text-secondary)]">
+                No application submitted yet. Apply to host classes and coach members directly.
               </p>
             )}
           </div>
 
-          {/* Direct Master Coach & Trainer Support Banner */}
-          <div className="p-6 rounded-3xl bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-rose-500/10 border border-orange-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Direct Support Row */}
+          <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-orange-400 tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> 1-on-1 Athlete Guidance
-              </span>
-              <h3 className="text-base font-bold text-white">
-                Have questions about your workouts or nutrition?
+              <h3 className="text-sm font-medium text-[var(--text-main)]">
+                Direct coaching messages
               </h3>
-              <p className="text-xs text-slate-400 max-w-xl">
-                Chat directly with our certified master coaches in a private, real-time 1-on-1 direct messaging channel.
+              <p className="text-xs text-[var(--text-secondary)] max-w-lg">
+                Start a 1-on-1 channel with any certified trainer for training or nutrition questions.
               </p>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href="/trainers"
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs border border-white/10 transition-colors"
-              >
-                Browse Coaches
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link href="/trainers" className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center">
+                Browse coaches
               </Link>
               <Link
                 href="/dashboard/chat"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-orange-500/20 active:scale-95 transition-all"
+                className="btn-studio-primary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
               >
-                <MessageSquare className="w-4 h-4" /> Open Live Chat
+                <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
+                Open chat
               </Link>
             </div>
           </div>
         </div>
       )}
 
-      {/* ========================================================
-          2. TRAINER DASHBOARD OVERVIEW
-          ======================================================== */}
+      {/* TRAINER OVERVIEW */}
       {role === "trainer" && (
-        <div className="space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Classes Created
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalClasses || 0}
-                </p>
-                <Link
-                  href="/dashboard/my-classes"
-                  className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 font-bold mt-3"
-                >
-                  Manage My Classes <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <FolderKanban className="w-6 h-6" />
-              </div>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+              <span className="text-xs text-[var(--text-muted)] block">Classes created</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalClasses || 0}
+              </p>
+              <Link
+                href="/dashboard/my-classes"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                Manage classes <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Students Enrolled
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalStudents || 0}
-                </p>
-                <Link
-                  href="/dashboard/my-classes"
-                  className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 font-bold mt-3"
-                >
-                  View Attendees <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                <Users className="w-6 h-6" />
-              </div>
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+              <span className="text-xs text-[var(--text-muted)] block">Enrolled students</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalStudents || 0}
+              </p>
+              <Link
+                href="/dashboard/my-classes"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                View attendees <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/dashboard/add-class"
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-xs shadow-md shadow-emerald-500/20 flex items-center gap-2 hover:scale-105 transition-all"
+              className="btn-studio-primary h-10 px-4 text-sm inline-flex items-center gap-2"
             >
-              <PlusCircle className="w-4 h-4" /> Add New Class
+              <Plus className="w-4 h-4" strokeWidth={1.5} />
+              Add class
             </Link>
             <Link
               href="/dashboard/add-forum-post"
-              className="px-5 py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-bold text-xs flex items-center gap-2 transition-all"
+              className="btn-studio-secondary h-10 px-4 text-sm inline-flex items-center"
             >
-              Share Forum Article
+              Write forum article
             </Link>
           </div>
         </div>
       )}
 
-      {/* ========================================================
-          3. ADMIN DASHBOARD OVERVIEW (with Recharts Analytics)
-          ======================================================== */}
+      {/* ADMIN OVERVIEW */}
       {role === "admin" && (
-        <div className="space-y-8">
-          {/* High-level platform stats cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Registered Users
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalUsers || 0}
-                </p>
-                <Link
-                  href="/dashboard/manage-users"
-                  className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 font-bold mt-3"
-                >
-                  Manage Users <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                <Users className="w-6 h-6" />
-              </div>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-3">
+              <span className="text-xs text-[var(--text-muted)] block">Registered users</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalUsers || 0}
+              </p>
+              <Link
+                href="/dashboard/manage-users"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                Manage users <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Platform Classes
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalClasses || 0}
-                </p>
-                <Link
-                  href="/dashboard/manage-classes"
-                  className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300 font-bold mt-3"
-                >
-                  Review Classes <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                <FolderKanban className="w-6 h-6" />
-              </div>
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-3">
+              <span className="text-xs text-[var(--text-muted)] block">Platform classes</span>
+              <p className="font-mono text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {stats?.totalClasses || 0}
+              </p>
+              <Link
+                href="/dashboard/manage-classes"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                Review classes <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 flex items-center justify-between">
-              <div>
-                <span className="text-xs text-slate-400 block font-medium">
-                  Total Booked Sessions
-                </span>
-                <p className="text-3xl font-black text-white mt-1">
-                  {stats?.totalBookedClasses || 0}
-                </p>
-                <Link
-                  href="/dashboard/transactions"
-                  className="inline-flex items-center gap-1 text-xs text-purple-400 hover:text-purple-300 font-bold mt-3"
-                >
-                  View Transactions <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
-                <CalendarCheck className="w-6 h-6" />
-              </div>
+            <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-3">
+              <span className="text-xs text-[var(--text-muted)] block">Booked sessions</span>
+              <p className="font-mono text-4xl font-medium text-[var(--accent)] tabular-nums">
+                {stats?.totalBookedClasses || 0}
+              </p>
+              <Link
+                href="/dashboard/transactions"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] transition-colors"
+              >
+                View transactions <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
 
-          {/* ADVANCED ANALYTICS CHARTS USING RECHARTS (Standout Requirement) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Chart 1: Classes & Bookings Distribution by Category */}
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-emerald-400" />
-                    Program Popularity by Category
-                  </h3>
-                  <p className="text-xs text-slate-400">Total sessions vs bookings</p>
-                </div>
+          {/* Asymmetric Chart Layout (primary revenue chart 7 cols, breakdown 5 cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-5">
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-medium text-[var(--text-main)]">
+                  Monthly revenue
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">Booking momentum in USD</p>
               </div>
 
-              <div className="h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={stats?.categoryData || []}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1f293d" />
-                    <XAxis dataKey="category" stroke="#64748b" fontSize={11} />
-                    <YAxis stroke="#64748b" fontSize={11} />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#0b101c",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        borderRadius: "12px",
-                        fontSize: "12px",
-                      }}
-                    />
-                    <Bar dataKey="classes" fill="#06b6d4" name="Classes" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="bookings" fill="#10b981" name="Bookings" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Chart 2: Monthly Bookings & Revenue Growth */}
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-cyan-400" />
-                    Booking Momentum ($ Revenue)
-                  </h3>
-                  <p className="text-xs text-slate-400">Platform monthly trajectory</p>
-                </div>
-              </div>
-
-              <div className="h-64 w-full">
+              <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={stats?.monthlyData || []}>
                     <defs>
-                      <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                      <linearGradient id="emberArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#e05a2b" stopOpacity={0.28} />
+                        <stop offset="100%" stopColor="#e05a2b" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1f293d" />
-                    <XAxis dataKey="month" stroke="#64748b" fontSize={11} />
-                    <YAxis stroke="#64748b" fontSize={11} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(242,237,228,0.06)" vertical={false} />
+                    <XAxis dataKey="month" stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#0b101c",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        borderRadius: "12px",
+                        backgroundColor: "#131315",
+                        border: "1px solid rgba(242,237,228,0.12)",
+                        borderRadius: "8px",
                         fontSize: "12px",
+                        color: "#f2ede4",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#10b981"
-                      strokeWidth={2}
+                      stroke="#e05a2b"
+                      strokeWidth={1.75}
                       fillOpacity={1}
-                      fill="url(#colorRev)"
+                      fill="url(#emberArea)"
                       name="Revenue ($)"
                     />
                   </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-5">
+              <div className="space-y-0.5">
+                <h3 className="text-sm font-medium text-[var(--text-main)]">
+                  Bookings by discipline
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">Classes vs enrolled sessions</p>
+              </div>
+
+              <div className="h-72 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={stats?.categoryData || []}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(242,237,228,0.06)" vertical={false} />
+                    <XAxis dataKey="category" stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis stroke="#7f7a73" fontSize={11} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#131315",
+                        border: "1px solid rgba(242,237,228,0.12)",
+                        borderRadius: "8px",
+                        fontSize: "12px",
+                        color: "#f2ede4",
+                      }}
+                    />
+                    <Bar dataKey="classes" fill="#3a3835" name="Classes" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="bookings" fill="#e05a2b" name="Bookings" radius={[4, 4, 0, 0]} />
+                  </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>

@@ -77,7 +77,7 @@ export default function MyForumPostsPage() {
         </Link>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -109,7 +109,7 @@ export default function MyForumPostsPage() {
                     alt={post.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] bg-[#090d16]/80 text-rose-400 px-2 py-0.5 rounded-full border border-white/10">
+                  <div className="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] bg-[#0d0d0e]/80 text-rose-400 px-2 py-0.5 rounded-full border border-white/10">
                     <Heart className="w-3 h-3 fill-rose-500 text-rose-500" />
                     {post.likes?.length || 0} Likes
                   </div>

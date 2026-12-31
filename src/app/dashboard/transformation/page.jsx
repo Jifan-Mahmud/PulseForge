@@ -145,7 +145,7 @@ export default function TransformationPage() {
 
         <button
           onClick={() => setShowLogModal(true)}
-          className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-xs shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
+          className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-bold text-xs shadow-lg shadow-none  active:scale-95 transition-all"
         >
           <Plus className="w-4 h-4" /> Log Measurement
         </button>
@@ -153,7 +153,7 @@ export default function TransformationPage() {
 
       {/* KPI Cards Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl bg-[#111827] border border-white/10 shadow-xl space-y-1">
+        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
           <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
             Starting Weight
           </span>
@@ -163,7 +163,7 @@ export default function TransformationPage() {
           <span className="text-[10px] text-slate-500 block">Baseline check-in</span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#111827] border border-white/10 shadow-xl space-y-1">
+        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
           <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
             Current Weight
           </span>
@@ -175,7 +175,7 @@ export default function TransformationPage() {
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#111827] border border-white/10 shadow-xl space-y-1">
+        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
           <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
             Net Change
           </span>
@@ -190,7 +190,7 @@ export default function TransformationPage() {
           <span className="text-[10px] text-slate-400 block">Since program start</span>
         </div>
 
-        <div className="p-5 rounded-3xl bg-[#111827] border border-white/10 shadow-xl space-y-1">
+        <div className="p-5 rounded-xl bg-[#131315] border border-white/10 shadow-xl space-y-1">
           <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
             Est. Body Fat
           </span>
@@ -202,7 +202,7 @@ export default function TransformationPage() {
       </div>
 
       {/* Main Graph Card */}
-      <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 shadow-2xl space-y-6">
+      <div className="p-6 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -269,7 +269,7 @@ export default function TransformationPage() {
       </div>
 
       {/* History Measurements Table */}
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         <div className="p-4 px-6 border-b border-white/10 flex items-center justify-between">
           <h3 className="text-xs font-bold uppercase tracking-wider text-white">
             Measurement Check-In History
@@ -322,7 +322,7 @@ export default function TransformationPage() {
       {/* Log Measurement Modal */}
       {showLogModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl bg-[#111827] border border-white/10 p-6 space-y-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl bg-[#131315] border border-white/10 p-6 space-y-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Scale className="w-5 h-5 text-orange-500" />
@@ -425,7 +425,7 @@ export default function TransformationPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-90 text-white font-black text-xs shadow-lg shadow-orange-500/20 active:scale-95 transition-all mt-4 disabled:opacity-50"
+                className="w-full py-3 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] hover:opacity-90 text-white font-black text-xs shadow-lg shadow-none active:scale-95 transition-all mt-4 disabled:opacity-50"
               >
                 {submitting ? "Saving..." : "Save Measurement"}
               </button>

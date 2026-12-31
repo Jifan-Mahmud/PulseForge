@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Star, Quote, CheckCircle, Award, Sparkles } from "lucide-react";
+import { Star, Check } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 
 export default function FeaturedReviews() {
@@ -13,7 +13,7 @@ export default function FeaturedReviews() {
     fetch(`${BACKEND_URL}/api/reviews/featured`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        setReviews(data);
+        setReviews(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -22,90 +22,83 @@ export default function FeaturedReviews() {
   if (!loading && reviews.length === 0) return null;
 
   return (
-    <section className="py-20 relative overflow-hidden bg-slate-50/50 dark:bg-black/20 border-y border-slate-200/60 dark:border-white/5">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-orange-500/10 blur-[140px] pointer-events-none rounded-full" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-600 dark:text-orange-400 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Real Athlete Results</span>
+    <section className="py-24 lg:py-32 bg-[var(--bg-deep)] border-t border-[var(--border-main)]">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[var(--border-main)]">
+          <div className="space-y-3">
+            <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+              05 — Member reports
+            </p>
+            <h2 className="scene-display text-5xl sm:text-7xl text-[var(--text-main)]">
+              From the training floor
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            What Our Athletes Say
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Unfiltered feedback and transformation experiences from members training daily with our certified coaches.
+          <p className="text-sm text-[var(--text-secondary)] max-w-md leading-relaxed">
+            Direct notes submitted after booked sessions by athletes training with PulseForge coaches.
           </p>
         </div>
 
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Hairline Editorial Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-b border-[var(--border-main)] divide-y md:divide-y-0 md:gap-px bg-[var(--border-main)]">
           {reviews.slice(0, 6).map((rev, idx) => (
-            <div
+            <article
               key={rev._id || idx}
-              className="p-6 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-4 group"
+              className="p-8 bg-[var(--bg-deep)] flex flex-col justify-between gap-8"
             >
-              <div className="space-y-3">
-                {/* Top Row: Stars + Quote Icon */}
+              <div className="space-y-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1">
+                  <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex items-center gap-0.5" aria-label={`${rev.rating || 5} out of 5 stars`}>
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
-                        className={`w-4 h-4 ${
+                        className={`w-3.5 h-3.5 ${
                           s <= (rev.rating || 5)
-                            ? "text-amber-400 fill-amber-400"
-                            : "text-slate-300 dark:text-slate-700"
+                            ? "text-[var(--accent)] fill-[var(--accent)]"
+                            : "text-[var(--border-strong)]"
                         }`}
+                        strokeWidth={1.5}
                       />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-orange-500/20 group-hover:text-orange-500/40 transition-colors" />
                 </div>
 
-                {/* Review Text */}
-                <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed italic">
-                  "{rev.comment}"
+                <p className="text-sm sm:text-base text-[var(--text-main)] leading-relaxed">
+                  “{rev.comment}”
                 </p>
               </div>
 
-              {/* Author & Class Footer */}
-              <div className="pt-3 border-t border-slate-100 dark:border-white/5 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <img
-                      src={
-                        rev.userImage ||
-                        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop"
-                      }
-                      alt={rev.userName}
-                      className="w-9 h-9 rounded-full object-cover ring-2 ring-orange-500/20"
-                    />
-                    <div>
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white">
-                        {rev.userName}
-                      </h4>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-[150px]">
-                        {rev.className || "Conditioning Session"}
-                      </span>
-                    </div>
+              <div className="pt-5 border-t border-[var(--border-main)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={
+                      rev.userImage ||
+                      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop"
+                    }
+                    alt={rev.userName || "Athlete"}
+                    className="w-9 h-9 rounded-lg object-cover grayscale contrast-110 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-medium text-[var(--text-main)] truncate">
+                      {rev.userName}
+                    </h4>
+                    <span className="text-xs text-[var(--text-muted)] block truncate">
+                      {rev.className || "Conditioning session"}
+                    </span>
                   </div>
-
-                  {rev.verifiedBooking && (
-                    <div
-                      className="flex items-center gap-1 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full"
-                      title="Verified Athlete Booking"
-                    >
-                      <CheckCircle className="w-3 h-3" />
-                      <span>Verified</span>
-                    </div>
-                  )}
                 </div>
+
+                {rev.verifiedBooking && (
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--positive)] shrink-0">
+                    <Check className="w-3 h-3" strokeWidth={2} />
+                    Verified
+                  </span>
+                )}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

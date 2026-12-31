@@ -77,7 +77,7 @@ export default function AddForumPostPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-8 rounded-3xl bg-[#111827] border border-white/10 shadow-2xl space-y-5"
+        className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
       >
         <div>
           <label className="text-xs font-semibold text-slate-300 block mb-1.5">
@@ -130,7 +130,7 @@ export default function AddForumPostPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-sm shadow-md shadow-emerald-500/20 hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-xl bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 text-black font-extrabold text-sm shadow-md shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
           >
             <Send className="w-4 h-4" />
             {loading ? "Publishing..." : "Publish Forum Article"}

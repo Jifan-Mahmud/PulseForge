@@ -321,14 +321,14 @@ function ChatContent() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <MessageSquare className="w-6 h-6 text-orange-500" />
-            Direct Messages & Coach Support
+      <div className="pb-6 border-b border-[var(--border-main)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1.5">
+          <p className="font-mono text-xs text-[var(--text-muted)]">Direct messaging</p>
+          <h1 className="scene-display text-5xl text-[var(--text-main)]">
+            Messages
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Real-time 1-on-1 communication channel between athletes and certified coaches.
+          <p className="text-sm text-[var(--text-secondary)]">
+            1-on-1 conversations between members, certified coaches, and support administrators.
           </p>
         </div>
 
@@ -338,54 +338,54 @@ function ChatContent() {
             setManualEmail("");
             setShowNewChatModal(true);
           }}
-          className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-orange-500/20 hover:scale-105 active:scale-95 transition-all"
+          className="btn-studio-primary self-start sm:self-end h-10 px-4 text-sm inline-flex items-center gap-2"
         >
-          <Plus className="w-4 h-4" /> Start New Chat
+          <Plus className="w-4 h-4" strokeWidth={1.5} /> Start new chat
         </button>
       </div>
 
       {/* Main Chat Interface */}
-      <div className="h-[680px] rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <div className="h-[680px] rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
         {/* Left Sidebar: Conversations List (4 cols) */}
-        <div className="md:col-span-4 border-r border-slate-200 dark:border-white/10 flex flex-col justify-between h-full bg-slate-50/50 dark:bg-[#0d121f]">
-          <div className="p-4 border-b border-slate-200 dark:border-white/10 space-y-3">
+        <div className="md:col-span-4 border-r border-[var(--border-main)] flex flex-col justify-between h-full bg-[var(--bg-deep)]">
+          <div className="p-4 border-b border-[var(--border-main)] space-y-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
               <input
                 type="text"
-                placeholder="Search chats or trainers..."
+                placeholder="Search chats or contacts"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-orange-500 transition-colors shadow-sm"
+                className="w-full h-9 pl-9 pr-8 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
               )}
             </div>
           </div>
 
           {/* Conversations Scrollable List */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-white/5">
+          <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-main)]">
             {loading ? (
               <div className="p-8 text-center">
-                <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="w-5 h-5 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
               </div>
             ) : filteredConversations.length === 0 && matchedNewTrainers.length === 0 ? (
               <div className="p-8 text-center space-y-3">
-                <MessageSquare className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto" />
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <MessageSquare className="w-7 h-7 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
+                <p className="text-xs text-[var(--text-secondary)]">
                   {searchQuery ? `No chats found matching "${searchQuery}"` : "No active conversations yet."}
                 </p>
                 <button
                   onClick={() => setShowNewChatModal(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 text-xs font-bold hover:bg-orange-500/20 transition-colors"
+                  className="btn-studio-secondary h-8 px-3 text-xs inline-flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-3.5 h-3.5" /> Start chat with a Coach
+                  <Plus className="w-3.5 h-3.5" strokeWidth={1.5} /> Start chat
                 </button>
               </div>
             ) : (
@@ -405,45 +405,47 @@ function ChatContent() {
                       onClick={() => setActiveConv(conv)}
                       className={`w-full p-4 flex items-center gap-3 text-left transition-colors ${
                         isSelected
-                          ? "bg-orange-500/10 border-l-4 border-orange-500"
-                          : "hover:bg-slate-100/60 dark:hover:bg-white/[0.02]"
+                          ? "bg-[var(--bg-elevated)] border-l-2 border-[var(--accent)]"
+                          : "hover:bg-[var(--bg-surface)]"
                       }`}
                     >
-                      <div className="relative">
+                      <div className="relative shrink-0">
                         <img
                           src={
                             other?.image ||
                             `https://ui-avatars.com/api/?name=${encodeURIComponent(
                               other?.name || "User"
-                            )}&background=f97316&color=fff`
+                            )}&background=1b1b1e&color=f2ede4`
                           }
                           alt={other?.name}
-                          className="w-11 h-11 rounded-2xl object-cover ring-2 ring-slate-200 dark:ring-white/10"
+                          className="w-10 h-10 rounded-lg object-cover grayscale"
                         />
-                        <span className="w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#111827] absolute -bottom-0.5 -right-0.5" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--positive)] border-2 border-[var(--bg-deep)] absolute -bottom-0.5 -right-0.5" />
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between mb-0.5">
+                        <div className="flex items-center justify-between mb-0.5 gap-2">
                           <div className="flex items-center gap-1.5 min-w-0">
-                            <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            <h4 className="text-xs font-medium text-[var(--text-main)] truncate">
                               {other?.name || "Participant"}
                             </h4>
-                            {other?.role === "admin" ? (
-                              <span className="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-bold border border-purple-500/20 text-[9px] shrink-0">
-                                Admin
-                              </span>
-                            ) : other?.role === "trainer" ? (
-                              <span className="px-1.5 py-0.5 rounded bg-orange-500/10 text-orange-400 font-bold border border-orange-500/20 text-[9px] shrink-0">
-                                Coach
-                              </span>
-                            ) : (
-                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20 text-[9px] shrink-0">
-                                Athlete
-                              </span>
-                            )}
+                            <span
+                              className={`font-mono text-[10px] shrink-0 capitalize ${
+                                other?.role === "admin"
+                                  ? "text-[var(--accent)]"
+                                  : other?.role === "trainer"
+                                  ? "text-[var(--text-secondary)]"
+                                  : "text-[var(--text-muted)]"
+                              }`}
+                            >
+                              {other?.role === "admin"
+                                ? "Admin"
+                                : other?.role === "trainer"
+                                ? "Coach"
+                                : "Member"}
+                            </span>
                           </div>
-                          <span className="text-[10px] text-slate-400 shrink-0 ml-1">
+                          <span className="font-mono text-[10px] text-[var(--text-muted)] shrink-0 tabular-nums">
                             {conv.lastMessageAt
                               ? new Date(conv.lastMessageAt).toLocaleTimeString([], {
                                   hour: "2-digit",
@@ -452,13 +454,13 @@ function ChatContent() {
                               : ""}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                          {conv.lastMessage || "Start conversation..."}
+                        <p className="text-xs text-[var(--text-muted)] truncate">
+                          {conv.lastMessage || "Start conversation"}
                         </p>
                       </div>
 
                       {unread > 0 && (
-                        <span className="w-5 h-5 rounded-full bg-orange-500 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[var(--accent)] text-[#f2ede4] font-mono font-medium text-[10px] flex items-center justify-center shrink-0 tabular-nums">
                           {unread}
                         </span>
                       )}
@@ -466,36 +468,36 @@ function ChatContent() {
                   );
                 })}
 
-                {/* Search Result: Found Trainers you haven't chatted with yet */}
+                {/* Search Result: Matching Contacts */}
                 {matchedNewTrainers.length > 0 && (
-                  <div className="p-3 bg-orange-500/5 border-t border-orange-500/20">
-                    <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-wider block mb-2 px-1">
-                      Certified Coaches Matching "{searchQuery}"
+                  <div className="p-3 bg-[var(--bg-surface)] border-t border-[var(--border-main)]">
+                    <span className="font-mono text-[11px] text-[var(--text-muted)] block mb-2 px-1">
+                      Matching contacts
                     </span>
                     <div className="space-y-1.5">
                       {matchedNewTrainers.map((coach) => (
                         <div
                           key={coach.email}
-                          className="p-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 flex items-center justify-between"
+                          className="p-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <img
                               src={coach.image}
                               alt={coach.name}
-                              className="w-8 h-8 rounded-xl object-cover"
+                              className="w-8 h-8 rounded-md object-cover grayscale"
                             />
                             <div className="min-w-0">
-                              <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                              <p className="text-xs font-medium text-[var(--text-main)] truncate">
                                 {coach.name}
                               </p>
-                              <p className="text-[10px] text-orange-500 truncate font-medium">
-                                {coach.specialty}
+                              <p className="text-[11px] text-[var(--text-muted)] truncate">
+                                {coach.specialty || coach.title}
                               </p>
                             </div>
                           </div>
                           <button
                             onClick={() => startConversation(coach)}
-                            className="px-2.5 py-1 rounded-lg bg-orange-500 text-white text-[10px] font-bold shrink-0 hover:bg-orange-600 transition-colors shadow-sm"
+                            className="btn-studio-primary h-7 px-2.5 text-[11px] shrink-0"
                           >
                             Chat
                           </button>
@@ -510,70 +512,60 @@ function ChatContent() {
         </div>
 
         {/* Right Area: Active Message Conversation (8 cols) */}
-        <div className="md:col-span-8 flex flex-col justify-between h-full bg-white dark:bg-[#111827]">
+        <div className="md:col-span-8 flex flex-col justify-between h-full bg-[var(--bg-surface)]">
           {activeConv ? (
             <>
               {/* Chat Header */}
-              <div className="p-4 px-6 border-b border-slate-200 dark:border-white/10 flex items-center justify-between bg-slate-50/50 dark:bg-white/[0.01]">
-                <div className="flex items-center gap-3">
-                  <div className="relative">
-                    <img
-                      src={
-                        activeOtherUser?.image ||
-                        `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                          activeOtherUser?.name || "User"
-                        )}&background=f97316&color=fff`
-                      }
-                      alt={activeOtherUser?.name}
-                      className="w-10 h-10 rounded-2xl object-cover ring-2 ring-orange-500/30"
-                    />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 absolute bottom-0 right-0" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      {activeOtherUser?.name || "Participant"}
-                      {activeOtherUser?.role === "admin" ? (
-                        <span className="px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-400 text-[10px] uppercase font-mono font-bold flex items-center gap-1">
-                          <Shield className="w-3 h-3 text-purple-400" /> Admin Support
-                        </span>
-                      ) : activeOtherUser?.role === "trainer" ? (
-                        <span className="px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] uppercase font-mono font-bold flex items-center gap-1">
-                          <Award className="w-3 h-3 text-orange-400" /> Certified Coach
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] uppercase font-mono font-bold flex items-center gap-1">
-                          <Users className="w-3 h-3 text-emerald-400" /> Athlete Member
-                        </span>
-                      )}
+              <div className="px-6 py-4 border-b border-[var(--border-main)] flex items-center justify-between bg-[var(--bg-surface)]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={
+                      activeOtherUser?.image ||
+                      `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                        activeOtherUser?.name || "User"
+                      )}&background=1b1b1e&color=f2ede4`
+                    }
+                    alt={activeOtherUser?.name}
+                    className="w-10 h-10 rounded-lg object-cover grayscale shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-medium text-[var(--text-main)] flex items-center gap-2">
+                      <span className="truncate">{activeOtherUser?.name || "Participant"}</span>
+                      <span className="font-mono text-[11px] px-2 py-0.5 rounded-md border border-[var(--border-main)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] shrink-0">
+                        {activeOtherUser?.role === "admin"
+                          ? "Admin support"
+                          : activeOtherUser?.role === "trainer"
+                          ? "Certified coach"
+                          : "Member"}
+                      </span>
                     </h3>
-                    <span className="text-[10px] text-emerald-500 dark:text-emerald-400 flex items-center gap-1 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      Live Direct Channel ({activeOtherUser?.email})
+                    <span className="font-mono text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--positive)]" />
+                      {activeOtherUser?.email}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <Link
-                    href="/classes"
-                    className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300 transition-colors"
-                    title="View Platform Classes"
-                  >
-                    <Info className="w-4 h-4" />
-                  </Link>
-                </div>
+                <Link
+                  href="/classes"
+                  className="h-9 w-9 rounded-lg border border-[var(--border-main)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] inline-flex items-center justify-center transition-colors shrink-0"
+                  title="View classes"
+                  aria-label="View classes"
+                >
+                  <Info className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
               </div>
 
               {/* Messages History Feed */}
               <div
                 ref={messagesContainerRef}
-                className="flex-1 p-6 overflow-y-auto space-y-4 bg-[#fafbfe] dark:bg-[#0c101a]"
+                className="flex-1 p-6 overflow-y-auto space-y-4 bg-[var(--bg-main)]"
               >
                 {messages.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center space-y-2">
-                    <Sparkles className="w-8 h-8 text-orange-500/40" />
-                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
-                      Say hello to {activeOtherUser?.name || "your coach"}! Inquire about workout routines, nutritional plans, or form corrections.
+                    <MessageSquare className="w-7 h-7 text-[var(--text-muted)]" strokeWidth={1.5} />
+                    <p className="text-xs text-[var(--text-secondary)] max-w-sm">
+                      Send a message to {activeOtherUser?.name || "your coach"} about training routines, nutrition plans, or session form.
                     </p>
                   </div>
                 ) : (
@@ -587,16 +579,16 @@ function ChatContent() {
                         }`}
                       >
                         <div
-                          className={`p-3.5 rounded-2xl text-xs space-y-1 ${
+                          className={`px-4 py-3 rounded-xl text-xs space-y-1.5 ${
                             isMe
-                              ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-tr-none shadow-md shadow-orange-500/20"
-                              : "bg-white dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-slate-200 rounded-tl-none shadow-sm"
+                              ? "bg-[var(--text-main)] text-[var(--bg-main)] rounded-tr-sm"
+                              : "bg-[var(--bg-surface)] border border-[var(--border-main)] text-[var(--text-main)] rounded-tl-sm"
                           }`}
                         >
                           <p className="leading-relaxed whitespace-pre-wrap">{m.text}</p>
                           <span
-                            className={`text-[9px] block text-right font-mono ${
-                              isMe ? "text-orange-100" : "text-slate-400"
+                            className={`text-[10px] block text-right font-mono tabular-nums ${
+                              isMe ? "opacity-60" : "text-[var(--text-muted)]"
                             }`}
                           >
                             {new Date(m.createdAt).toLocaleTimeString([], {
@@ -614,43 +606,41 @@ function ChatContent() {
               {/* Message Input Box */}
               <form
                 onSubmit={handleSendMessage}
-                className="p-4 border-t border-slate-200 dark:border-white/10 flex items-center gap-3 bg-white dark:bg-[#111827]"
+                className="p-4 border-t border-[var(--border-main)] flex items-center gap-3 bg-[var(--bg-surface)]"
               >
                 <input
                   type="text"
                   value={newMsg}
                   onChange={(e) => setNewMsg(e.target.value)}
-                  placeholder="Type a message or workout inquiry..."
-                  className="flex-1 px-4 py-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-orange-500 transition-colors shadow-sm"
+                  placeholder="Write a message"
+                  className="flex-1 h-11 px-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!newMsg.trim() || sending}
-                  className="p-3 px-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-orange-500/20 active:scale-95 transition-all"
+                  className="btn-studio-primary h-11 px-5 text-xs inline-flex items-center gap-2 disabled:opacity-40"
                 >
-                  <Send className="w-3.5 h-3.5" />
+                  <Send className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span className="hidden sm:inline">Send</span>
                 </button>
               </form>
             </>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
-              <div className="w-16 h-16 rounded-3xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500 mx-auto shadow-lg shadow-orange-500/10">
-                <MessageSquare className="w-8 h-8" />
-              </div>
+              <MessageSquare className="w-8 h-8 text-[var(--text-muted)]" strokeWidth={1.5} />
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  Select a Conversation
+                <h3 className="text-base font-medium text-[var(--text-main)]">
+                  Select a conversation
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
-                  Choose an active chat from the sidebar or click below to connect with any verified coach.
+                <p className="text-xs text-[var(--text-secondary)] max-w-sm">
+                  Choose a thread from the sidebar or start a new conversation.
                 </p>
               </div>
               <button
                 onClick={() => setShowNewChatModal(true)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-xs shadow-md shadow-orange-500/20 hover:scale-105 transition-all"
+                className="btn-studio-primary h-10 px-4 text-xs"
               >
-                Browse All Coaches
+                Start new chat
               </button>
             </div>
           )}
@@ -659,118 +649,114 @@ function ChatContent() {
 
       {/* Dynamic Role-Based Contact Selection Modal */}
       {showNewChatModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/10 p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-3">
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-orange-500" />
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-lg rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div className="flex items-start justify-between border-b border-[var(--border-main)] pb-4 gap-4">
+              <div className="space-y-1">
+                <h3 className="text-base font-medium text-[var(--text-main)]">
                   {directory.role === "admin"
-                    ? "Start New Conversation (Admin Portal)"
+                    ? "Start conversation"
                     : directory.role === "trainer"
-                    ? "Connect with Coaches, Athletes & Admins"
-                    : "Connect with a Master Coach"}
+                    ? "Connect with coaches, members, and admins"
+                    : "Message a coach"}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)]">
                   {directory.role === "admin"
-                    ? "Select any coach, athlete member, or platform admin to open a live direct channel:"
+                    ? "Select any coach, member, or administrator."
                     : directory.role === "trainer"
-                    ? "Message fellow coaches, student athletes, or reach out to platform administrators:"
-                    : "Select any active certified coach to start a private coaching & Q&A channel:"}
+                    ? "Message fellow coaches, student members, or administrators."
+                    : "Select a certified coach to open a direct channel."}
                 </p>
               </div>
               <button
                 onClick={() => setShowNewChatModal(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
+                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
+                aria-label="Close"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" strokeWidth={1.5} />
               </button>
             </div>
 
-            {/* Category Selector Tabs for Admins & Trainers */}
             {directory.allowedCategories && directory.allowedCategories.length > 1 && (
-              <div className="flex gap-1.5 p-1 bg-slate-100 dark:bg-white/5 rounded-2xl">
+              <div className="flex gap-1.5 p-1 bg-[var(--bg-elevated)] rounded-lg border border-[var(--border-main)]">
                 {directory.allowedCategories.includes("trainers") && (
                   <button
                     onClick={() => setModalCategory("trainers")}
-                    className={`flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 h-8 px-2.5 rounded-md text-xs font-medium transition-colors flex items-center justify-center gap-1.5 ${
                       modalCategory === "trainers"
-                        ? "bg-orange-500 text-white shadow-md shadow-orange-500/20"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-[var(--text-main)] text-[var(--bg-main)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <Award className="w-3.5 h-3.5" />
+                    <Award className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>Coaches ({directory.trainers?.length || 0})</span>
                   </button>
                 )}
                 {directory.allowedCategories.includes("users") && (
                   <button
                     onClick={() => setModalCategory("users")}
-                    className={`flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 h-8 px-2.5 rounded-md text-xs font-medium transition-colors flex items-center justify-center gap-1.5 ${
                       modalCategory === "users"
-                        ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/20"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-[var(--text-main)] text-[var(--bg-main)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <Users className="w-3.5 h-3.5" />
-                    <span>Athletes ({directory.users?.length || 0})</span>
+                    <Users className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <span>Members ({directory.users?.length || 0})</span>
                   </button>
                 )}
                 {directory.allowedCategories.includes("admins") && (
                   <button
                     onClick={() => setModalCategory("admins")}
-                    className={`flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 h-8 px-2.5 rounded-md text-xs font-medium transition-colors flex items-center justify-center gap-1.5 ${
                       modalCategory === "admins"
-                        ? "bg-purple-600 text-white shadow-md shadow-purple-600/20"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-[var(--text-main)] text-[var(--bg-main)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <Shield className="w-3.5 h-3.5" />
+                    <Shield className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>Admins ({directory.admins?.length || 0})</span>
                   </button>
                 )}
               </div>
             )}
 
-            {/* Modal Search Bar */}
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
               <input
                 type="text"
                 placeholder={
                   modalCategory === "trainers"
-                    ? "Search coaches by name, specialty, or email..."
+                    ? "Search coaches by name or specialty"
                     : modalCategory === "users"
-                    ? "Search athlete members by name or email..."
-                    : "Search administrators by name or email..."
+                    ? "Search members by name or email"
+                    : "Search administrators"
                 }
                 value={modalSearch}
                 onChange={(e) => setModalSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-orange-500 shadow-sm"
+                className="w-full h-10 pl-10 pr-9 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
               />
               {modalSearch && (
                 <button
                   onClick={() => setModalSearch("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)]"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </button>
               )}
             </div>
 
-            {/* Contacts Scrollable List */}
-            <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 min-h-[220px]">
+            <div className="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[220px]">
               {loadingDirectory ? (
                 <div className="py-12 text-center space-y-2">
-                  <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                  <p className="text-xs text-slate-400">Loading contacts directory...</p>
+                  <div className="w-5 h-5 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
+                  <p className="text-xs text-[var(--text-muted)]">Loading contacts</p>
                 </div>
               ) : availableContactsInModal.length === 0 ? (
-                <div className="py-8 text-center space-y-2">
-                  <Users className="w-8 h-8 text-slate-400 dark:text-slate-600 mx-auto" />
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    No contacts found matching "{modalSearch}".
+                <div className="py-10 text-center space-y-2">
+                  <Users className="w-7 h-7 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    No contacts found matching “{modalSearch}”.
                   </p>
                 </div>
               ) : (
@@ -781,42 +767,32 @@ function ChatContent() {
                   return (
                     <div
                       key={contact.email}
-                      className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/5 hover:border-orange-500/40 flex items-center justify-between transition-all group"
+                      className="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] hover:border-[var(--border-strong)] flex items-center justify-between gap-3 transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <img
                           src={contact.image}
                           alt={contact.name}
-                          className="w-10 h-10 rounded-2xl object-cover ring-2 ring-orange-500/20 shrink-0"
+                          className="w-10 h-10 rounded-lg object-cover grayscale shrink-0"
                         />
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          <div className="flex items-center gap-2">
+                            <h4 className="text-xs font-medium text-[var(--text-main)] truncate">
                               {contact.name}
                             </h4>
-                            {isAdmin ? (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold shrink-0">
-                                Admin Support
-                              </span>
-                            ) : isTrainer ? (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-orange-500/10 text-orange-400 border border-orange-500/20 font-bold shrink-0">
-                                Coach
-                              </span>
-                            ) : (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold shrink-0">
-                                Athlete
-                              </span>
-                            )}
+                            <span className="font-mono text-[10px] text-[var(--accent)] shrink-0">
+                              {isAdmin ? "Admin" : isTrainer ? "Coach" : "Member"}
+                            </span>
                             {contact.classesCount > 0 && (
-                              <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold shrink-0">
-                                {contact.classesCount} {contact.classesCount === 1 ? "Class" : "Classes"}
+                              <span className="font-mono text-[10px] text-[var(--text-muted)] shrink-0 tabular-nums">
+                                {contact.classesCount} {contact.classesCount === 1 ? "class" : "classes"}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-orange-600 dark:text-orange-400 font-medium truncate">
-                            {contact.specialty || contact.title || (isTrainer ? "Certified Coach" : isAdmin ? "Platform Administrator" : "Registered Member")}
+                          <p className="text-[11px] text-[var(--text-secondary)] truncate">
+                            {contact.specialty || contact.title || (isTrainer ? "Certified coach" : isAdmin ? "Administrator" : "Member")}
                           </p>
-                          <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate font-mono">
+                          <p className="text-[10px] text-[var(--text-muted)] truncate font-mono">
                             {contact.email}
                           </p>
                         </div>
@@ -824,7 +800,7 @@ function ChatContent() {
 
                       <button
                         onClick={() => startConversation(contact)}
-                        className="px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-500/20 active:scale-95 transition-all shrink-0 ml-3"
+                        className="btn-studio-primary h-8 px-3 text-xs shrink-0"
                       >
                         Chat
                       </button>
@@ -834,15 +810,15 @@ function ChatContent() {
               )}
             </div>
 
-            {/* Direct Email Connect Option */}
-            <div className="pt-3 border-t border-slate-100 dark:border-white/10 space-y-2">
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-orange-500" /> Or initiate by email:
+            <div className="pt-3 border-t border-[var(--border-main)] space-y-2">
+              <label className="text-xs text-[var(--text-secondary)] flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-[var(--text-muted)]" strokeWidth={1.5} />
+                  Connect by email
                 </span>
                 {directory.role === "user" && (
-                  <span className="text-[10px] text-amber-500 dark:text-amber-400 font-normal">
-                    (Coaches only)
+                  <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    Coaches only
                   </span>
                 )}
               </label>
@@ -852,11 +828,11 @@ function ChatContent() {
                   placeholder={
                     directory.role === "user"
                       ? "trainer@pulseforge.com"
-                      : "user@domain.com, trainer@pulseforge.com..."
+                      : "user@domain.com"
                   }
                   value={manualEmail}
                   onChange={(e) => setManualEmail(e.target.value)}
-                  className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-orange-500"
+                  className="flex-1 h-9 px-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
                 />
                 <button
                   type="button"
@@ -871,7 +847,7 @@ function ChatContent() {
                       role: directory.role === "user" ? "trainer" : "user",
                     });
                   }}
-                  className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-black font-bold text-xs hover:opacity-90 transition-all shrink-0"
+                  className="btn-studio-secondary h-9 px-4 text-xs shrink-0"
                 >
                   Connect
                 </button>

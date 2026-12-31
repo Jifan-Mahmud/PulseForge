@@ -157,7 +157,7 @@ export default function MyClassesPage() {
         </Link>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -257,7 +257,7 @@ export default function MyClassesPage() {
       {/* 1. UPDATE MODAL */}
       {editingClass && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-[#111827] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-lg rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <h3 className="text-lg font-bold text-white">Update Fitness Class</h3>
               <button
@@ -368,7 +368,7 @@ export default function MyClassesPage() {
       {/* 2. ATTENDEES / VIEW STUDENTS MODAL */}
       {viewingStudentsClass && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl bg-[#111827] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-md rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">

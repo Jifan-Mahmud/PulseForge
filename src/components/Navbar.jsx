@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import {
-  Flame,
   Menu,
   X,
   Sun,
@@ -13,25 +12,31 @@ import {
   LogOut,
   LayoutDashboard,
   Bell,
-  CheckCircle2,
   ChevronDown,
   MessageSquare,
 } from "lucide-react";
 
-export default function Navbar() {
+export default function Navbar({ overlay = false }) {
   const pathname = usePathname();
   const { user, role, logout, theme, toggleTheme, notifications } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "All Classes", href: "/classes" },
+    { name: "Classes", href: "/classes" },
     { name: "Trainers", href: "/trainers" },
-    { name: "Community Forum", href: "/forum" },
+    { name: "Forum", href: "/forum" },
   ];
 
   const isActive = (href) => {
@@ -39,87 +44,106 @@ export default function Navbar() {
     return pathname.startsWith(href);
   };
 
+  // Transparent quiet chrome directly over the full-bleed low-key hero
+  const isOverlayTop = overlay && !scrolled && !mobileMenuOpen;
+
+  const headerClass = isOverlayTop
+    ? "fixed top-0 inset-x-0 z-50 border-b border-[#f2ede4]/10 bg-transparent text-[#f2ede4] transition-colors duration-200"
+    : overlay
+    ? "fixed top-0 inset-x-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-colors duration-200"
+    : "sticky top-0 z-50 border-b border-[var(--border-main)] bg-[var(--bg-nav)] backdrop-blur-md text-[var(--text-main)] transition-colors duration-200";
+
+  const mutedText = isOverlayTop
+    ? "text-[#f2ede4]/70 hover:text-[#f2ede4]"
+    : "text-[var(--text-secondary)] hover:text-[var(--text-main)]";
+
+  const iconBtnClass = isOverlayTop
+    ? "h-9 w-9 rounded-lg border border-[#f2ede4]/12 text-[#f2ede4]/75 hover:text-[#f2ede4] hover:border-[#f2ede4]/25 flex items-center justify-center transition-colors"
+    : "h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] flex items-center justify-center transition-colors";
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-[#07090e]/85 backdrop-blur-md transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo & Brand Name */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-rose-500 via-orange-500 to-amber-400 flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:scale-105 transition-transform">
-              <Flame className="w-6 h-6 text-white" strokeWidth={2.5} />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-black tracking-wider text-slate-900 dark:text-white flex items-center gap-1">
-                PULSE<span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400">FORGE</span>
-              </span>
-              <span className="text-[10px] tracking-widest text-slate-500 dark:text-slate-400 uppercase -mt-1 font-semibold">
-                Fitness & Gym
-              </span>
-            </div>
+    <header className={headerClass}>
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+        <div className="flex items-center justify-between h-16">
+          {/* Flat editorial wordmark + minimal ember mark */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <span
+              className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-display text-2xl tracking-[0.06em] leading-none pt-0.5">
+              PulseForge
+            </span>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1.5 bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 px-3 py-1.5 rounded-full">
+          {/* Quiet center navigation */}
+          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  className={`text-sm font-medium transition-colors relative py-1 ${
                     active
-                      ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold shadow-md shadow-orange-500/25"
-                      : "text-slate-600 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/5"
+                      ? isOverlayTop
+                        ? "text-[#f2ede4]"
+                        : "text-[var(--text-main)]"
+                      : mutedText
                   }`}
                 >
                   {link.name}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-[19px] h-[2px] bg-[var(--accent)]" />
+                  )}
                 </Link>
               );
             })}
 
-            {/* Conditional Dashboard Link (Role-Based) */}
             {user && (
               <Link
                 href="/dashboard"
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-1.5 ${
+                className={`text-sm font-medium transition-colors relative py-1 ${
                   isActive("/dashboard")
-                    ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold shadow-md shadow-orange-500/25"
-                    : "text-orange-500 dark:text-orange-400 hover:text-orange-600 dark:hover:text-orange-300 hover:bg-orange-500/10"
+                    ? isOverlayTop
+                      ? "text-[#f2ede4]"
+                      : "text-[var(--text-main)]"
+                    : mutedText
                 }`}
               >
-                <LayoutDashboard className="w-4 h-4" />
                 Dashboard
+                {isActive("/dashboard") && (
+                  <span className="absolute left-0 right-0 -bottom-[19px] h-[2px] bg-[var(--accent)]" />
+                )}
               </Link>
             )}
           </nav>
 
-          {/* Right Controls */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Theme Toggle */}
+          {/* Right actions */}
+          <div className="hidden md:flex items-center gap-2.5">
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-              aria-label="Toggle theme"
+              className={iconBtnClass}
+              aria-label="Toggle color theme"
             >
               {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-4 h-4" strokeWidth={1.5} />
               ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
+                <Moon className="w-4 h-4" strokeWidth={1.5} />
               )}
             </button>
 
-            {/* Quick Direct Chat Shortcut */}
             {user && (
               <Link
                 href="/dashboard/chat"
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                title="Direct Messages & Coach Support"
+                className={iconBtnClass}
+                title="Direct messages"
+                aria-label="Direct messages"
               >
-                <MessageSquare className="w-4 h-4" />
+                <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             )}
 
-            {/* Notifications Bell */}
             {user && (
               <div className="relative">
                 <button
@@ -127,45 +151,40 @@ export default function Navbar() {
                     setNotifOpen(!notifOpen);
                     setUserMenuOpen(false);
                   }}
-                  className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors relative"
+                  className={`${iconBtnClass} relative`}
                   aria-label="Notifications"
                 >
-                  <Bell className="w-4 h-4" />
+                  <Bell className="w-4 h-4" strokeWidth={1.5} />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-pulse shadow-sm">
-                      {unreadCount}
-                    </span>
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--accent)]" />
                   )}
                 </button>
 
-                {/* Notifications Dropdown */}
                 {notifOpen && (
-                  <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200 dark:border-white/10 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
-                      <span className="font-semibold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                        <Bell className="w-4 h-4 text-orange-500" /> Notifications
-                      </span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <div className="absolute right-0 mt-2 w-80 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-4 z-50 text-[var(--text-main)]">
+                    <div className="flex items-center justify-between pb-3 border-b border-[var(--border-main)]">
+                      <span className="text-sm font-medium">Notifications</span>
+                      <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
                         {notifications.length} total
                       </span>
                     </div>
-                    <div className="mt-3 space-y-2 max-h-60 overflow-y-auto">
+                    <div className="mt-3 space-y-2 max-h-64 overflow-y-auto">
                       {notifications.length === 0 ? (
-                        <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-4">
-                          No notifications yet.
+                        <p className="text-xs text-[var(--text-muted)] text-center py-6">
+                          No notifications yet
                         </p>
                       ) : (
                         notifications.map((n) => (
                           <div
                             key={n._id}
-                            className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/5 text-xs space-y-1 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors"
+                            className="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-xs space-y-1"
                           >
-                            <div className="flex items-center gap-1.5 font-medium text-orange-600 dark:text-orange-400">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                            <div className="flex items-center gap-2 font-medium text-[var(--text-main)]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
                               {n.title}
                             </div>
-                            <p className="text-slate-600 dark:text-slate-300">{n.message}</p>
-                            <span className="text-[10px] text-slate-400 dark:text-slate-500 block">
+                            <p className="text-[var(--text-secondary)] leading-relaxed">{n.message}</p>
+                            <span className="font-mono text-[11px] text-[var(--text-muted)] block tabular-nums">
                               {new Date(n.createdAt).toLocaleDateString()}
                             </span>
                           </div>
@@ -177,58 +196,51 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* User Profile or Login/Register */}
             {user ? (
-              <div className="relative">
+              <div className="relative pl-1">
                 <button
                   onClick={() => {
                     setUserMenuOpen(!userMenuOpen);
                     setNotifOpen(false);
                   }}
-                  className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-slate-200 dark:border-white/10 hover:border-orange-500/50 bg-slate-50 dark:bg-white/[0.02] transition-colors"
+                  className={`flex items-center gap-2.5 h-9 pl-1 pr-2.5 rounded-lg border transition-colors ${
+                    isOverlayTop
+                      ? "border-[#f2ede4]/15 hover:border-[#f2ede4]/30 text-[#f2ede4]"
+                      : "border-[var(--border-main)] hover:bg-[var(--bg-elevated)] text-[var(--text-main)]"
+                  }`}
                 >
                   <img
                     src={
                       user.image ||
                       `https://ui-avatars.com/api/?name=${encodeURIComponent(
                         user.name || "Member"
-                      )}&background=f97316&color=fff`
+                      )}&background=1b1b1e&color=f2ede4`
                     }
                     alt={user.name || "User"}
-                    className="w-8 h-8 rounded-full object-cover border border-orange-500/40"
+                    className="w-7 h-7 rounded-md object-cover"
                   />
-                  <div className="text-left hidden lg:block">
-                    <span className="text-xs font-semibold text-slate-800 dark:text-white block truncate max-w-[100px]">
-                      {user.name}
-                    </span>
-                    <span className="text-[10px] uppercase font-bold text-orange-500 dark:text-orange-400 tracking-wider">
-                      {role}
-                    </span>
-                  </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                  <span className="text-xs font-medium hidden lg:block truncate max-w-[96px]">
+                    {user.name}
+                  </span>
+                  <ChevronDown className="w-3.5 h-3.5 opacity-60" strokeWidth={1.5} />
                 </button>
 
-                {/* Profile Dropdown */}
                 {userMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200 dark:border-white/10 shadow-2xl p-2 z-50">
-                    <div className="px-3 py-2 border-b border-slate-100 dark:border-white/5 mb-1">
-                      <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                        {user.name}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                        {user.email}
-                      </p>
-                      <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
+                  <div className="absolute right-0 mt-2 w-56 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-2xl p-2 z-50 text-[var(--text-main)]">
+                    <div className="px-3 py-2.5 border-b border-[var(--border-main)] mb-1">
+                      <p className="text-sm font-medium truncate">{user.name}</p>
+                      <p className="text-xs text-[var(--text-muted)] truncate">{user.email}</p>
+                      <span className="font-mono text-[11px] text-[var(--accent)] mt-1 inline-block capitalize">
                         {role} account
-                      </div>
+                      </span>
                     </div>
 
                     <Link
                       href="/dashboard"
                       onClick={() => setUserMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 hover:text-orange-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] transition-colors"
                     >
-                      <LayoutDashboard className="w-4 h-4 text-orange-500" />
+                      <LayoutDashboard className="w-4 h-4" strokeWidth={1.5} />
                       Dashboard
                     </Link>
 
@@ -237,49 +249,55 @@ export default function Navbar() {
                         setUserMenuOpen(false);
                         logout();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-500 hover:text-rose-600 dark:hover:text-rose-300 hover:bg-rose-500/10 transition-colors mt-1"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[var(--negative)] hover:bg-[var(--bg-elevated)] transition-colors mt-0.5"
                     >
-                      <LogOut className="w-4 h-4" />
-                      Logout
+                      <LogOut className="w-4 h-4" strokeWidth={1.5} />
+                      Log out
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4 pl-2">
                 <Link
                   href="/login"
-                  className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-orange-500 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+                  className={`text-sm font-medium transition-colors ${mutedText}`}
                 >
-                  Log In
+                  Log in
                 </Link>
                 <Link
                   href="/register"
-                  className="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white hover:opacity-95 shadow-md shadow-orange-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className={`h-9 px-4 rounded-lg text-sm font-medium inline-flex items-center transition-opacity hover:opacity-90 ${
+                    isOverlayTop
+                      ? "bg-[#f2ede4] text-[#0d0d0e]"
+                      : "bg-[var(--text-main)] text-[var(--bg-main)]"
+                  }`}
                 >
-                  Join Free
+                  Join studio
                 </Link>
               </div>
             )}
           </div>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile controls */}
           <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300"
-            >
+            <button onClick={toggleTheme} className={iconBtnClass} aria-label="Toggle color theme">
               {theme === "dark" ? (
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-4 h-4" strokeWidth={1.5} />
               ) : (
-                <Moon className="w-4 h-4 text-slate-600" />
+                <Moon className="w-4 h-4" strokeWidth={1.5} />
               )}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-orange-500 dark:hover:text-white"
+              className={iconBtnClass}
+              aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="w-5 h-5" strokeWidth={1.5} />
+              )}
             </button>
           </div>
         </div>
@@ -287,16 +305,16 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0b101c] px-4 pt-4 pb-6 space-y-3 shadow-xl">
+        <div className="md:hidden border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-6 py-5 space-y-2">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`block px-4 py-2.5 rounded-xl text-sm font-medium ${
+              className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive(link.href)
-                  ? "bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold"
-                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
+                  ? "bg-[var(--bg-elevated)] text-[var(--text-main)]"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               }`}
             >
               {link.name}
@@ -307,29 +325,29 @@ export default function Navbar() {
             <Link
               href="/dashboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-orange-500/10 text-orange-500 border border-orange-500/20"
+              className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--text-main)] bg-[var(--bg-elevated)]"
             >
-              Dashboard ({role})
+              Dashboard
             </Link>
           )}
 
-          <div className="pt-3 border-t border-slate-200 dark:border-white/10">
+          <div className="pt-4 mt-2 border-t border-[var(--border-main)]">
             {user ? (
-              <div className="space-y-2">
-                <div className="flex items-center gap-3 px-2 py-1">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 px-1">
                   <img
                     src={
                       user.image ||
                       `https://ui-avatars.com/api/?name=${encodeURIComponent(
                         user.name || "Member"
-                      )}&background=f97316&color=fff`
+                      )}&background=1b1b1e&color=f2ede4`
                     }
                     alt={user.name}
-                    className="w-10 h-10 rounded-full"
+                    className="w-9 h-9 rounded-lg object-cover"
                   />
-                  <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">{user.name}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-[var(--text-main)] truncate">{user.name}</p>
+                    <p className="text-xs text-[var(--text-muted)] truncate">{user.email}</p>
                   </div>
                 </div>
                 <button
@@ -337,26 +355,27 @@ export default function Navbar() {
                     setMobileMenuOpen(false);
                     logout();
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-500/10 text-rose-500 text-sm font-bold"
+                  className="w-full h-10 rounded-lg border border-[var(--border-main)] text-[var(--negative)] text-sm font-medium flex items-center justify-center gap-2"
                 >
-                  <LogOut className="w-4 h-4" /> Logout
+                  <LogOut className="w-4 h-4" strokeWidth={1.5} />
+                  Log out
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-center py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-sm font-semibold text-slate-800 dark:text-white"
+                  className="btn-studio-secondary h-10 text-sm inline-flex items-center justify-center"
                 >
-                  Log In
+                  Log in
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-center py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white text-sm font-bold shadow-md shadow-orange-500/25"
+                  className="btn-studio-primary h-10 text-sm inline-flex items-center justify-center"
                 >
-                  Join Free
+                  Join studio
                 </Link>
               </div>
             )}

@@ -86,7 +86,7 @@ export default function AddClassPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="p-8 rounded-3xl bg-[#111827] border border-white/10 shadow-2xl space-y-5"
+        className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
       >
         <div>
           <label className="text-xs font-semibold text-slate-300 block mb-1.5">
@@ -110,7 +110,7 @@ export default function AddClassPage() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="HIIT">HIIT</option>
               <option value="Yoga">Yoga</option>
@@ -128,7 +128,7 @@ export default function AddClassPage() {
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -214,7 +214,7 @@ export default function AddClassPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-sm shadow-md shadow-emerald-500/20 hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-xl bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 text-black font-extrabold text-sm shadow-md shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
           >
             <Send className="w-4 h-4" />
             {loading ? "Submitting Class..." : "Submit Class (Default: Pending)"}

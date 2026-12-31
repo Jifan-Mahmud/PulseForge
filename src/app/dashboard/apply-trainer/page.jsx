@@ -81,7 +81,7 @@ export default function ApplyTrainerPage() {
       </div>
 
       {isTrainer ? (
-        <div className="p-8 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
+        <div className="p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
           <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
           <h2 className="text-lg font-bold text-white">You are a Verified Trainer!</h2>
           <p className="text-xs text-slate-300">
@@ -89,7 +89,7 @@ export default function ApplyTrainerPage() {
           </p>
         </div>
       ) : existingApp && existingApp.status === "Pending" ? (
-        <div className="p-8 rounded-3xl bg-amber-500/10 border border-amber-500/30 text-center space-y-3">
+        <div className="p-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center space-y-3">
           <Clock className="w-12 h-12 text-amber-400 mx-auto" />
           <h2 className="text-lg font-bold text-white">Application Under Review</h2>
           <p className="text-xs text-slate-300 max-w-sm mx-auto">
@@ -99,7 +99,7 @@ export default function ApplyTrainerPage() {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="p-8 rounded-3xl bg-[#111827] border border-white/10 shadow-2xl space-y-5"
+          className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl space-y-5"
         >
           <div>
             <label className="text-xs font-semibold text-slate-300 block mb-1.5">
@@ -123,7 +123,7 @@ export default function ApplyTrainerPage() {
             <select
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0d0d0e] border border-white/10 text-white focus:outline-none focus:border-emerald-500 text-sm"
             >
               <option value="Yoga">Yoga & Mobility</option>
               <option value="Weights">Weights & Hypertrophy</option>
@@ -152,7 +152,7 @@ export default function ApplyTrainerPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-sm shadow-md shadow-emerald-500/20 hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 text-black font-extrabold text-sm shadow-md shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />
               {loading ? "Submitting Application..." : "Submit Trainer Application"}

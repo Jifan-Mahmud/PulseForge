@@ -194,12 +194,12 @@ export default function TrackerPage() {
 
         {/* Tab switchers if trainer/admin */}
         {isTrainerOrAdmin && (
-          <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#111827] border border-white/10">
+          <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#131315] border border-white/10">
             <button
               onClick={() => setActiveTab("my-tracker")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "my-tracker"
-                  ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md"
+                  ? "bg-[#e05a2b] hover:bg-[#c94d22] text-white shadow-md"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -209,7 +209,7 @@ export default function TrackerPage() {
               onClick={() => setActiveTab("trainer-assign")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 activeTab === "trainer-assign"
-                  ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-md"
+                  ? "bg-[#e05a2b] hover:bg-[#c94d22] text-white shadow-md"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -222,7 +222,7 @@ export default function TrackerPage() {
       {activeTab === "my-tracker" ? (
         <div className="space-y-6">
           {/* Top Banner: Plan Overview & Macro Targets */}
-          <div className="p-6 rounded-3xl bg-gradient-to-br from-[#111827] to-[#0b0e17] border border-white/10 shadow-2xl relative overflow-hidden">
+          <div className="p-6 rounded-xl bg-gradient-to-br from-[#111827] to-[#0b0e17] border border-white/10 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
@@ -255,7 +255,7 @@ export default function TrackerPage() {
                 <button
                   onClick={handleSaveLog}
                   disabled={savingLog}
-                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 active:scale-95 transition-all disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg shadow-none active:scale-95 transition-all disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>{savingLog ? "Saving..." : "Save Today"}</span>
@@ -309,7 +309,7 @@ export default function TrackerPage() {
           {/* Two-Column Grid: Left: Daily Meals | Right: Daily Workouts */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Left Card: Meals Plan & Check-Off */}
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 space-y-5 shadow-xl">
+            <div className="p-6 rounded-xl bg-[#131315] border border-white/10 space-y-5 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2">
                   <Utensils className="w-5 h-5 text-orange-400" />
@@ -396,7 +396,7 @@ export default function TrackerPage() {
             </div>
 
             {/* Right Card: Workout Routines & Sets Check-Off */}
-            <div className="p-6 rounded-3xl bg-[#111827] border border-white/10 space-y-5 shadow-xl">
+            <div className="p-6 rounded-xl bg-[#131315] border border-white/10 space-y-5 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2">
                   <Dumbbell className="w-5 h-5 text-rose-500" />
@@ -469,7 +469,7 @@ export default function TrackerPage() {
         </div>
       ) : (
         /* Trainer / Admin Assignment View */
-        <div className="p-8 rounded-3xl bg-[#111827] border border-white/10 shadow-2xl max-w-2xl mx-auto space-y-6">
+        <div className="p-8 rounded-xl bg-[#131315] border border-white/10 shadow-2xl max-w-2xl mx-auto space-y-6">
           <div className="border-b border-white/10 pb-4">
             <h3 className="text-lg font-black text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-orange-500" />
@@ -575,7 +575,7 @@ export default function TrackerPage() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-90 text-white font-black text-xs shadow-lg shadow-orange-500/20 active:scale-95 transition-all mt-4"
+              className="w-full py-3 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] hover:opacity-90 text-white font-black text-xs shadow-lg shadow-none active:scale-95 transition-all mt-4"
             >
               Confirm & Assign Plan
             </button>

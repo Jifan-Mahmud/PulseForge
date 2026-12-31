@@ -3,9 +3,7 @@
 import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
 import ClassReviews from "@/components/ClassReviews";
-import {
-  Video,
-  MessageCircle, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
@@ -21,6 +19,8 @@ import {
   ShieldCheck,
   AlertCircle,
   Flame,
+  Video,
+  MessageCircle,
 } from "lucide-react";
 
 export default function ClassDetailsPage({ params }) {
@@ -133,7 +133,7 @@ export default function ClassDetailsPage({ params }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="w-10 h-10 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
@@ -145,7 +145,7 @@ export default function ClassDetailsPage({ params }) {
 
   if (!classData) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center py-20 text-center">
           <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
@@ -155,7 +155,7 @@ export default function ClassDetailsPage({ params }) {
           </p>
           <Link
             href="/classes"
-            className="mt-6 px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-bold text-sm shadow-md shadow-orange-500/25"
+            className="mt-6 px-6 py-2.5 rounded-xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-bold text-sm shadow-md shadow-none"
           >
             Back to All Classes
           </Link>
@@ -166,7 +166,7 @@ export default function ClassDetailsPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
       <Navbar />
 
       <main className="flex-1 py-10">
@@ -182,23 +182,23 @@ export default function ClassDetailsPage({ params }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left Column: Image & Details */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="relative rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-2xl h-[380px] sm:h-[440px]">
+              <div className="relative rounded-xl overflow-hidden border border-slate-200/80 dark:border-white/10 shadow-2xl h-[380px] sm:h-[440px]">
                 <img
                   src={classData.image}
                   alt={classData.name}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#090d16]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
+                <div className="absolute top-4 left-4 bg-white/90 dark:bg-[#0d0d0e]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
                   {classData.category}
                 </div>
-                <div className="absolute top-4 right-4 bg-gradient-to-r from-rose-500 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-black shadow-lg flex items-center gap-1.5">
+                <div className="absolute top-4 right-4 bg-[#e05a2b] hover:bg-[#c94d22] text-white px-3 py-1 rounded-full text-xs font-black shadow-lg flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 fill-white" />
                   {classData.bookingCount || 0} Total Bookings
                 </div>
               </div>
 
               {/* Class Description */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-4">
+              <div className="p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Session Overview</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                   {classData.description ||
@@ -239,7 +239,7 @@ export default function ClassDetailsPage({ params }) {
               </div>
 
               {/* Trainer Profile Card */}
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl flex items-center justify-between">
+              <div className="p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <img
                     src={
@@ -262,8 +262,16 @@ export default function ClassDetailsPage({ params }) {
                   </div>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-1.5 text-xs text-orange-600 dark:text-orange-400 bg-orange-500/10 px-3 py-1.5 rounded-full border border-orange-500/20 font-semibold">
-                  <ShieldCheck className="w-4 h-4" /> Verified Coach
+                <div className="flex items-center gap-2">
+                  <div className="hidden sm:flex items-center gap-1.5 text-xs text-orange-600 dark:text-orange-400 bg-orange-500/10 px-3 py-1.5 rounded-full border border-orange-500/20 font-semibold">
+                    <ShieldCheck className="w-4 h-4" /> Verified Coach
+                  </div>
+                  <Link
+                    href={`/dashboard/chat?email=${encodeURIComponent(classData.trainerEmail)}&name=${encodeURIComponent(classData.trainerName)}`}
+                    className="flex items-center gap-1.5 text-xs text-white bg-[#e05a2b] hover:bg-[#c94d22] hover:opacity-95 px-3.5 py-2 rounded-xl font-bold shadow-md shadow-none  active:scale-95 transition-all"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" /> Chat with Coach
+                  </Link>
                 </div>
               </div>
 
@@ -277,7 +285,7 @@ export default function ClassDetailsPage({ params }) {
 
             {/* Right Column: Sticky Booking & Actions Card */}
             <div className="lg:col-span-5">
-              <div className="sticky top-28 p-8 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
+              <div className="sticky top-28 p-8 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
                 <div>
                   <span className="text-xs uppercase font-bold text-orange-600 dark:text-orange-400 tracking-wider">
                     Official PulseForge Session
@@ -322,7 +330,7 @@ export default function ClassDetailsPage({ params }) {
                     className={`w-full py-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl transition-all ${
                       isBooked
                         ? "bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-300 dark:border-white/5"
-                        : "bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white shadow-orange-500/25 hover:scale-[1.02] active:scale-95"
+                        : "bg-[#e05a2b] hover:bg-[#c94d22] text-white shadow-none hover:scale-[1.02] active:scale-95"
                     }`}
                   >
                     <CreditCard className="w-4 h-4" />

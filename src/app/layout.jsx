@@ -1,37 +1,56 @@
 import "./globals.css";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Bebas_Neue, JetBrains_Mono } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
 import { Toaster } from "react-hot-toast";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bebas",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata = {
-  title: "PulseForge — Elite Fitness & Gym Management Platform",
+  title: "PulseForge — Strength, Conditioning & Coaching Studio",
   description:
-    "Elevate your athletic potential with PulseForge. Discover world-class classes, certified trainers, vibrant community discussions, live video workouts, and seamless booking.",
+    "An athletic training studio built for strength, conditioning, live coached sessions, nutrition tracking, and direct coach access.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`h-full antialiased ${jakarta.variable}`} suppressHydrationWarning>
-      <body className={`min-h-full flex flex-col font-sans transition-colors duration-200 selection:bg-rose-500 selection:text-white ${jakarta.className}`}>
+    <html
+      lang="en"
+      className={`dark h-full antialiased ${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-full flex flex-col font-sans bg-[var(--bg-main)] text-[var(--text-main)] selection:bg-[#e05a2b] selection:text-[#f2ede4]">
         <AppProvider>
           <Toaster
             position="top-right"
             toastOptions={{
-              duration: 3500,
+              duration: 3200,
               style: {
-                background: "var(--bg-card, #111827)",
-                color: "var(--text-primary, #ffffff)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                borderRadius: "16px",
+                background: "var(--bg-surface)",
+                color: "var(--text-main)",
+                border: "1px solid var(--border-main)",
+                borderRadius: "10px",
                 fontSize: "13px",
-                boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+                fontFamily: "var(--font-inter), sans-serif",
+                boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
               },
             }}
           />

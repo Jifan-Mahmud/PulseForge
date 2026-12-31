@@ -59,7 +59,7 @@ export default function ManageForumPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />

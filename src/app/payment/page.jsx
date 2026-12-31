@@ -174,7 +174,7 @@ function RealStripeCardForm({
         <button
           type="submit"
           disabled={!stripe || processing || !cardComplete}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-sm shadow-xl shadow-orange-500/25 hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-sm shadow-xl shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
         >
           {processing ? (
             <>
@@ -337,7 +337,7 @@ function SandboxStripeForm({
         <button
           type="submit"
           disabled={processing}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-sm shadow-xl shadow-orange-500/25 hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+          className="w-full py-4 rounded-2xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-sm shadow-xl shadow-none hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
         >
           {processing ? (
             <>
@@ -465,7 +465,7 @@ function PaymentContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           {/* Left Column: Order Summary */}
-          <div className="md:col-span-5 p-6 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-6">
+          <div className="md:col-span-5 p-6 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-sm dark:shadow-xl space-y-6">
             <div>
               <span className="text-[10px] uppercase font-bold text-orange-600 dark:text-orange-400 tracking-wider">
                 Order Summary
@@ -481,7 +481,7 @@ function PaymentContent() {
                 alt={classData?.name}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/90 dark:bg-[#090d16]/80 text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
+              <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/90 dark:bg-[#0d0d0e]/80 text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
                 {classData?.category}
               </span>
             </div>
@@ -521,7 +521,7 @@ function PaymentContent() {
           </div>
 
           {/* Right Column: Stripe Checkout Card Form */}
-          <div className="md:col-span-7 p-8 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
+          <div className="md:col-span-7 p-8 rounded-xl bg-white dark:bg-[#131315] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -552,7 +552,7 @@ function PaymentContent() {
                 <div className="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
                   <Link
                     href="/dashboard/booked-classes"
-                    className="py-3 px-6 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white font-extrabold text-xs shadow-lg shadow-orange-500/25 hover:scale-105 active:scale-95 transition-all"
+                    className="py-3 px-6 rounded-xl bg-[#e05a2b] hover:bg-[#c94d22] text-white font-extrabold text-xs shadow-lg shadow-none  active:scale-95 transition-all"
                   >
                     View in Booked Classes
                   </Link>
@@ -601,7 +601,7 @@ function PaymentContent() {
 
 export default function PaymentPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#f4f1ec] dark:bg-[#0d0d0e] text-slate-900 dark:text-slate-100 transition-colors">
       <Navbar />
       <Suspense
         fallback={

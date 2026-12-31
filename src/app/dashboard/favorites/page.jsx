@@ -57,7 +57,7 @@ export default function FavoritesPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -89,7 +89,7 @@ export default function FavoritesPage() {
                     alt={fav.className}
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#090d16]/80 text-emerald-400 border border-white/10">
+                  <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0d0d0e]/80 text-emerald-400 border border-white/10">
                     {fav.category}
                   </span>
                 </div>

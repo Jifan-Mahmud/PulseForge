@@ -234,7 +234,7 @@ export default function ForumPostDetailsPage({ params }) {
 
   if (loading || authLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#090d16] text-white">
+      <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
         <Navbar />
         <div className="flex-1 flex items-center justify-center">
           <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
@@ -246,7 +246,7 @@ export default function ForumPostDetailsPage({ params }) {
 
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#090d16] text-white">
+      <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
         <Navbar />
         <div className="flex-1 flex flex-col items-center justify-center py-20 text-center">
           <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
@@ -267,7 +267,7 @@ export default function ForumPostDetailsPage({ params }) {
   const hasDisliked = post.dislikes?.includes(user?.email);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090d16] text-white">
+    <div className="min-h-screen flex flex-col bg-[#0d0d0e] text-white">
       <Navbar />
 
       <main className="flex-1 py-10">
@@ -280,7 +280,7 @@ export default function ForumPostDetailsPage({ params }) {
           </Link>
 
           {/* Article Container */}
-          <article className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-2xl">
+          <article className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-2xl">
             {/* Header Image */}
             <div className="relative h-72 sm:h-96 w-full overflow-hidden">
               <img
@@ -288,7 +288,7 @@ export default function ForumPostDetailsPage({ params }) {
                 alt={post.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4 bg-[#090d16]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-400 border border-white/10 capitalize flex items-center gap-1.5">
+              <div className="absolute top-4 left-4 bg-[#0d0d0e]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-400 border border-white/10 capitalize flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" /> {post.authorRole || "Trainer"} Verified
               </div>
             </div>
@@ -373,7 +373,7 @@ export default function ForumPostDetailsPage({ params }) {
           </article>
 
           {/* COMMENTS & REPLIES SECTION */}
-          <section className="mt-10 rounded-3xl bg-[#111827] border border-white/10 p-6 sm:p-10 space-y-8">
+          <section className="mt-10 rounded-xl bg-[#131315] border border-white/10 p-6 sm:p-10 space-y-8">
             <h3 className="text-xl font-black text-white flex items-center gap-2">
               <MessageSquare className="w-5 h-5 text-emerald-400" />
               Comments & Athlete Insights
@@ -405,7 +405,7 @@ export default function ForumPostDetailsPage({ params }) {
                     <button
                       type="submit"
                       disabled={submittingComment}
-                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-xs shadow-md shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-5 py-2 rounded-xl bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 text-black font-extrabold text-xs shadow-md shadow-none  active:scale-95 transition-all flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" /> Post Comment
                     </button>

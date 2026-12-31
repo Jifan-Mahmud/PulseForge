@@ -8,19 +8,34 @@ import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 import { motion } from "motion/react";
 import {
-  Flame,
   ArrowRight,
-  Sparkles,
-  Users,
-  Trophy,
-  ShieldCheck,
+  ArrowUpRight,
   Clock,
-  MessageSquare,
   Activity,
-  Calculator,
-  ChevronRight,
-  Zap,
 } from "lucide-react";
+
+const PILLARS = [
+  {
+    index: "01",
+    title: "Certified master coaches",
+    desc: "Every instructor holds verified CSCS, NASM, or ACE credentials with at least five years of floor coaching.",
+  },
+  {
+    index: "02",
+    title: "Heart-rate metrics sync",
+    desc: "Monitor real-time intervals, anaerobic output, and recovery trends across booked studio and live sessions.",
+  },
+  {
+    index: "03",
+    title: "Sanitized 24/7 studio",
+    desc: "Hospital-grade HEPA air filtration and dedicated recovery spaces kept clean and open around the clock.",
+  },
+  {
+    index: "04",
+    title: "Focused athlete network",
+    desc: "Trade strength notes, nutrition breakdowns, and training feedback with coaches and members in the forum.",
+  },
+];
 
 export default function HomePage() {
   const { BACKEND_URL } = useApp();
@@ -29,26 +44,23 @@ export default function HomePage() {
   const [loadingClasses, setLoadingClasses] = useState(true);
   const [loadingPosts, setLoadingPosts] = useState(true);
 
-  // BMI Calculator State
   const [weight, setWeight] = useState(70);
   const [height, setHeight] = useState(175);
   const [bmiResult, setBmiResult] = useState(null);
 
   useEffect(() => {
-    // Fetch featured classes
     fetch(`${BACKEND_URL}/api/classes/featured`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        setFeaturedClasses(data);
+        setFeaturedClasses(Array.isArray(data) ? data : []);
         setLoadingClasses(false);
       })
       .catch(() => setLoadingClasses(false));
 
-    // Fetch recent posts
     fetch(`${BACKEND_URL}/api/forum/recent`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        setRecentPosts(data);
+        setRecentPosts(Array.isArray(data) ? data : []);
         setLoadingPosts(false);
       })
       .catch(() => setLoadingPosts(false));
@@ -57,439 +69,445 @@ export default function HomePage() {
   const calculateBMI = (e) => {
     e.preventDefault();
     const hMeters = height / 100;
-    const bmi = (weight / (hMeters * hMeters)).toFixed(1);
-    let category = "Normal weight";
-    let color = "text-emerald-500 dark:text-emerald-400";
+    const bmi = Number((weight / (hMeters * hMeters)).toFixed(1));
+    let category = "Optimal weight";
+    let color = "text-[var(--positive)]";
 
     if (bmi < 18.5) {
       category = "Underweight";
-      color = "text-sky-500 dark:text-sky-400";
-    } else if (bmi >= 25 && bmi < 29.9) {
+      color = "text-[var(--text-secondary)]";
+    } else if (bmi >= 25 && bmi < 30) {
       category = "Overweight";
-      color = "text-amber-500 dark:text-amber-400";
+      color = "text-[var(--accent)]";
     } else if (bmi >= 30) {
       category = "Obese";
-      color = "text-rose-500 dark:text-rose-400";
+      color = "text-[var(--negative)]";
     }
 
-    setBmiResult({ bmi, category, color });
+    setBmiResult({ bmi: bmi.toFixed(1), category, color });
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
-      <Navbar />
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
+      {/* Transparent overlay header seamlessly merged into the full-bleed low-key hero */}
+      <Navbar overlay />
 
       <main className="flex-1">
-        {/* 1. HERO BANNER SECTION (with Motion Animation) */}
-        <section className="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32 border-b border-slate-200/80 dark:border-white/5">
-          {/* Subtle Ambient Gradients */}
-          <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-rose-500/15 blur-[140px] pointer-events-none rounded-full" />
-          <div className="absolute top-1/3 right-10 w-[400px] h-[300px] bg-orange-500/15 blur-[120px] pointer-events-none rounded-full" />
+        {/* ============================================================
+            1. FULL-BLEED LOW-KEY HERO WITH TYPE IN THE SCENE
+            ============================================================ */}
+        <section className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
+          {/* Edge-to-edge low-key chiaroscuro studio photograph */}
+          <img
+            src="/images/hero-lowkey.jpg"
+            alt="Solitary athlete resting chalked hands on a steel barbell under low-key tungsten light in a concrete studio"
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-[68%_center] select-none"
+            fetchPriority="high"
+          />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Heading & CTA */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                className="lg:col-span-7 space-y-6 text-center lg:text-left"
+          {/* Seamless obsidian vignette & light-falloff layers */}
+          <div className="absolute inset-0 hero-vignette pointer-events-none" />
+
+          {/* Monumental atmospheric "Type in the Scene" behind subject depth */}
+          <div
+            className="absolute inset-x-0 top-[11%] sm:top-[12%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
+            aria-hidden="true"
+          >
+            <p className="scene-display text-[clamp(5.5rem,21vw,21rem)] text-[#f2ede4]/[0.065] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
+              PulseForge
+            </p>
+          </div>
+
+          {/* Foreground spacer for fixed overlay navbar */}
+          <div className="h-16 shrink-0" />
+
+          {/* Main editorial headline living inside the calm low-key left negative space */}
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-14 sm:py-20 my-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-3xl space-y-6"
+            >
+              <div className="flex items-center gap-3 font-mono text-xs text-[#f2ede4]/70 tabular-nums">
+                <span className="w-8 h-px bg-[#e05a2b]" aria-hidden="true" />
+                <span>01 — Strength & conditioning studio</span>
+              </div>
+
+              <h1 className="scene-display text-[clamp(4.6rem,12.5vw,11.5rem)] text-[#f2ede4] leading-[0.84] tracking-[0.005em]">
+                Forge your
+                <br />
+                <span className="text-[#f2ede4]/90">strongest</span>{" "}
+                <span className="text-[#e05a2b]">form</span>
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#a8a29a] max-w-md leading-relaxed">
+                Train with certified coaches across live video sessions, strength programming, nutrition tracking, and direct 1-on-1 coaching.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <Link
+                  href="/classes"
+                  className="h-12 px-6 rounded-lg bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] text-sm font-medium inline-flex items-center gap-2"
+                >
+                  Explore classes
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+
+                <Link
+                  href="/trainers"
+                  className="text-sm font-medium text-[#f2ede4]/85 hover:text-[#f2ede4] underline underline-offset-8 decoration-[#f2ede4]/30 hover:decoration-[#e05a2b] transition-colors inline-flex items-center gap-1.5"
+                >
+                  Meet the coaches
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Quiet anchored horizon telemetry strip */}
+          <div className="relative z-10 w-full border-t border-[#f2ede4]/10 bg-[#0d0d0e]/50 backdrop-blur-[2px]">
+            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-8 sm:gap-14">
+                <div>
+                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
+                    50+
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Certified coaches</p>
+                </div>
+                <div>
+                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
+                    1,200+
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Sessions booked</p>
+                </div>
+                <div>
+                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#e05a2b] tabular-nums">
+                    99.8%
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Satisfaction</p>
+                </div>
+              </div>
+
+              <a
+                href="#featured-classes"
+                className="font-mono text-xs text-[#a8a29a] hover:text-[#f2ede4] transition-colors inline-flex items-center gap-2 self-start sm:self-auto"
               >
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-600 dark:text-orange-400 text-xs font-bold tracking-wide shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5 text-orange-500 animate-pulse" />
-                  NEXT-GEN ATHLETIC EVOLUTION
-                </div>
-
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] text-slate-900 dark:text-white">
-                  FORGE YOUR <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400">
-                    STRONGEST SELF
-                  </span>
-                </h1>
-
-                <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                  Join an elite ecosystem of fitness enthusiasts, verified master trainers,
-                  and data-driven conditioning classes. Elevate your stamina, power, and
-                  resilience with PulseForge.
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                  <Link
-                    href="/classes"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:scale-105 active:scale-95 transition-all"
-                  >
-                    Explore Classes
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-
-                  <Link
-                    href="/forum"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.09] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm transition-all"
-                  >
-                    <MessageSquare className="w-4 h-4 text-orange-500" />
-                    Community Forum
-                  </Link>
-                </div>
-
-                {/* Key Platform Stats Counter */}
-                <div className="pt-8 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-white/10 max-w-lg mx-auto lg:mx-0">
-                  <div>
-                    <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">50+</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Pro Trainers</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl sm:text-3xl font-black text-orange-500 dark:text-orange-400">1,200+</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Classes Booked</p>
-                  </div>
-                  <div>
-                    <p className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">99.8%</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Satisfaction</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Right Column: Dynamic Banner Media with Floating Badges */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="lg:col-span-5 relative"
-              >
-                <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl group">
-                  <img
-                    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&crop=entropy&fit=crop"
-                    alt="PulseForge Gym Athlete Training"
-                    className="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-                  {/* Floating Live Badge */}
-                  <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/90 dark:bg-[#111827]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/10 flex items-center justify-between shadow-xl">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-500 flex items-center justify-center">
-                        <Flame className="w-5 h-5 text-orange-500" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-bold text-slate-900 dark:text-white">Daily Calorie Target</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Cardio & Hypertrophy sync</p>
-                      </div>
-                    </div>
-                    <span className="text-xs font-bold text-orange-600 dark:text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full border border-orange-500/20">
-                      LIVE
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e05a2b]" aria-hidden="true" />
+                Scroll to schedule
+              </a>
             </div>
           </div>
         </section>
 
-        {/* 2. DYNAMIC SECTION 1: FEATURED CLASSES (Ranked by Booking Count) */}
-        <section className="py-20 bg-slate-50/50 dark:bg-white/[0.01]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-              <div>
-                <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-2">
-                  <Zap className="w-4 h-4" /> TRENDING SESSIONS
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-                  Featured Fitness Classes
-                </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-                  Curated sessions selected by popularity and highest attendee bookings.
-                  Discover your ideal workout regimen today.
+        {/* ============================================================
+            2. FEATURED CLASSES (Darkroom Photographic Plates)
+            ============================================================ */}
+        <section
+          id="featured-classes"
+          className="py-24 lg:py-32 bg-[var(--bg-main)] border-t border-[var(--border-main)]"
+        >
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[var(--border-main)]">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  01 — Trending sessions
                 </p>
+                <h2 className="scene-display text-5xl sm:text-7xl text-[var(--text-main)]">
+                  Featured classes
+                </h2>
               </div>
+
               <Link
                 href="/classes"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors self-start md:self-end"
               >
-                View All Classes <ChevronRight className="w-4 h-4" />
+                View all classes
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
 
             {loadingClasses ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-10">
                 {[1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="h-96 rounded-2xl bg-slate-200 dark:bg-white/[0.03] animate-pulse border border-slate-200 dark:border-white/5"
+                    className="h-[400px] rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)]"
                   />
                 ))}
               </div>
             ) : featuredClasses.length === 0 ? (
-              <div className="text-center py-12 text-slate-500 dark:text-slate-400 bg-white dark:bg-white/[0.02] rounded-2xl border border-slate-200 dark:border-white/5">
-                <p>No featured classes available at the moment.</p>
+              <div className="mt-10 py-20 text-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] text-sm text-[var(--text-secondary)]">
+                No featured classes available right now.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featuredClasses.slice(0, 6).map((item) => (
-                  <div
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-10">
+                {featuredClasses.slice(0, 6).map((item, idx) => (
+                  <article
                     key={item._id}
-                    className="group rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] hover:border-orange-500/40 transition-all flex flex-col overflow-hidden shadow-sm dark:shadow-xl hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1"
+                    className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
                   >
-                    {/* Class Image */}
-                    <div className="relative h-52 w-full overflow-hidden">
+                    <div className="relative h-60 w-full overflow-hidden bg-[var(--bg-deep)]">
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover brightness-[0.8] contrast-[1.08] group-hover:brightness-95 transition-[filter] duration-500"
                       />
-                      <div className="absolute top-3 left-3 bg-white/90 dark:bg-[#07090e]/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-orange-600 dark:text-orange-400 border border-slate-200 dark:border-white/10 shadow-sm">
-                        {item.category}
-                      </div>
-                      <div className="absolute top-3 right-3 bg-gradient-to-r from-rose-500 to-orange-500 text-white px-2.5 py-1 rounded-full text-xs font-black shadow-md">
-                        {item.bookingCount || 0} Bookings
+                      <div className="absolute inset-0 plate-fade pointer-events-none" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
+                        <span className="font-mono text-[11px] tabular-nums opacity-85">
+                          {String(idx + 1).padStart(2, "0")} / {item.category}
+                        </span>
+                        <span className="font-mono text-[11px] tabular-nums opacity-85">
+                          {item.bookingCount || 0} booked
+                        </span>
                       </div>
                     </div>
 
-                    {/* Class Content */}
-                    <div className="p-5 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-orange-500 transition-colors line-clamp-1">
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                      <div className="space-y-3">
+                        <h3 className="text-lg font-medium text-[var(--text-main)] line-clamp-1">
                           {item.name}
                         </h3>
 
-                        <div className="flex items-center gap-2 mt-2">
+                        <div className="flex items-center gap-2.5">
                           <img
                             src={
                               item.trainerImage ||
                               `https://ui-avatars.com/api/?name=${encodeURIComponent(
                                 item.trainerName || "Trainer"
-                              )}&background=f97316&color=fff`
+                              )}&background=1b1b1e&color=f2ede4`
                             }
                             alt={item.trainerName}
-                            className="w-6 h-6 rounded-full object-cover border border-orange-500/30"
+                            className="w-6 h-6 rounded-md object-cover grayscale"
                           />
-                          <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                          <span className="text-xs text-[var(--text-secondary)]">
                             Coach {item.trainerName}
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.02] p-2.5 rounded-xl border border-slate-200/60 dark:border-white/5">
-                          <div className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-orange-500" />
-                            <span>{item.duration || "60 mins"}</span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <Activity className="w-3.5 h-3.5 text-rose-500" />
-                            <span>{item.difficulty || "All Levels"}</span>
-                          </div>
+                        <div className="flex items-center gap-5 text-xs text-[var(--text-muted)] pt-1">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            {item.duration || "60 mins"}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <Activity className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            {item.difficulty || "All levels"}
+                          </span>
                         </div>
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-                        <div>
-                          <span className="text-xs text-slate-500 dark:text-slate-400 block">Enrollment</span>
-                          <span className="text-xl font-black text-orange-600 dark:text-orange-400">
-                            ${item.price}
-                          </span>
-                        </div>
+                      <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between">
+                        <span className="font-mono text-lg font-medium text-[var(--text-main)] tabular-nums">
+                          ${item.price}
+                        </span>
 
                         <Link
                           href={`/classes/${item._id}`}
-                          className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white font-semibold text-xs tracking-wide transition-all border border-slate-200 dark:border-white/10 hover:border-transparent text-slate-800 dark:text-white"
+                          className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
                         >
-                          View Details
+                          Details
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}
           </div>
         </section>
 
-        {/* 3. DYNAMIC SECTION 2: LATEST FORUM POSTS (3-4 Most Recent) */}
-        <section className="py-20 border-t border-slate-200/80 dark:border-white/5 bg-slate-100/50 dark:bg-[#0b0f1a]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-              <div>
-                <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-2">
-                  <MessageSquare className="w-4 h-4" /> ATHLETE DISCUSSIONS
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-                  Latest Community Forum Posts
-                </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-                  Knowledge drop from certified coaches, recovery protocols, and nutrition
-                  breakdowns written by PulseForge experts.
+        {/* ============================================================
+            3. LATEST FORUM ARTICLES (Editorial Journal Grid)
+            ============================================================ */}
+        <section className="py-24 lg:py-32 bg-[var(--bg-deep)] border-t border-[var(--border-main)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[var(--border-main)]">
+              <div className="space-y-3">
+                <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  02 — Athlete journal
                 </p>
+                <h2 className="scene-display text-5xl sm:text-7xl text-[var(--text-main)]">
+                  Latest discussions
+                </h2>
               </div>
+
               <Link
                 href="/forum"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-500 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
+                className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)] inline-flex items-center gap-1.5 transition-colors self-start md:self-end"
               >
-                Join Discussions <ChevronRight className="w-4 h-4" />
+                Open forum
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
 
             {loadingPosts ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
                 {[1, 2, 3, 4].map((i) => (
                   <div
                     key={i}
-                    className="h-80 rounded-2xl bg-slate-200 dark:bg-white/[0.03] animate-pulse border border-slate-200 dark:border-white/5"
+                    className="h-80 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)]"
                   />
                 ))}
               </div>
             ) : recentPosts.length === 0 ? (
-              <div className="text-center py-12 text-slate-500 dark:text-slate-400 bg-white dark:bg-white/[0.02] rounded-2xl border border-slate-200 dark:border-white/5">
-                <p>No community posts yet. Be the first to share insights!</p>
+              <div className="mt-10 py-16 text-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] text-sm text-[var(--text-secondary)]">
+                No community posts published yet.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {recentPosts.slice(0, 4).map((post) => (
-                  <div
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
+                {recentPosts.slice(0, 4).map((post, idx) => (
+                  <article
                     key={post._id}
-                    className="group rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] hover:border-orange-500/40 transition-all flex flex-col overflow-hidden shadow-sm dark:shadow-xl hover:-translate-y-1"
+                    className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
                   >
-                    <div className="relative h-44 w-full overflow-hidden">
+                    <div className="relative h-48 w-full overflow-hidden bg-[var(--bg-deep)]">
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover brightness-[0.8] contrast-[1.06] group-hover:brightness-95 transition-[filter] duration-500"
                       />
-                      <span className="absolute bottom-2 left-2 bg-white/90 dark:bg-[#07090e]/80 text-[10px] font-bold text-orange-600 dark:text-orange-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-white/10 shadow-sm">
-                        {post.authorRole || "Coach"}
+                      <div className="absolute inset-0 plate-fade pointer-events-none" />
+                      <span className="absolute bottom-3 left-3 font-mono text-[11px] text-[#f2ede4]/85 tabular-nums">
+                        {String(idx + 1).padStart(2, "0")} / {post.authorRole || "Coach"}
                       </span>
                     </div>
 
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">
-                          By {post.authorName}
-                        </p>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm line-clamp-2 group-hover:text-orange-500 transition-colors">
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                      <div className="space-y-2">
+                        <p className="text-xs text-[var(--text-muted)]">{post.authorName}</p>
+                        <h3 className="text-sm font-medium text-[var(--text-main)] leading-snug line-clamp-2">
                           {post.title}
-                        </h4>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
+                        </h3>
+                        <p className="text-xs text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
                           {post.description}
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between">
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                          {post.likes?.length || 0} Likes
+                      <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between">
+                        <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
+                          {post.likes?.length || 0} likes
                         </span>
                         <Link
                           href={`/forum/${post._id}`}
-                          className="text-xs font-bold text-orange-500 hover:text-orange-600 dark:hover:text-orange-400 flex items-center gap-1"
+                          className="text-xs font-medium text-[var(--text-main)] hover:text-[var(--accent)] inline-flex items-center gap-1 transition-colors"
                         >
-                          Read More <ArrowRight className="w-3.5 h-3.5" />
+                          Read
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                         </Link>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             )}
           </div>
         </section>
 
-        {/* 4. EXTRA STATIC SECTION 1: THE PULSEFORGE DIFFERENCE */}
-        <section className="py-20 border-t border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-[#07090e]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest mb-2 block">
-                WHY CHOOSE PULSEFORGE
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-                Engineered for Peak Athletic Output
-              </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                We combine scientific conditioning methodology, premium European gear,
-                and an inspiring community to deliver unmatched athletic progression.
-              </p>
-            </div>
+        {/* ============================================================
+            4. METHODOLOGY (Clean Editorial Hairline List)
+            ============================================================ */}
+        <section className="py-24 lg:py-32 bg-[var(--bg-main)] border-t border-[var(--border-main)]">
+          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-28">
+                <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                  03 — Methodology
+                </p>
+                <h2 className="scene-display text-5xl sm:text-7xl text-[var(--text-main)]">
+                  Built for measurable output
+                </h2>
+                <p className="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+                  Structured programming, accredited coaching, and disciplined recovery spaces without noise.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  icon: <Trophy className="w-6 h-6 text-orange-500" />,
-                  title: "Certified Master Coaches",
-                  desc: "Every trainer is vetted with certified accreditations (CSCS, NASM, ACE) with at least 5 years of verified field experience.",
-                },
-                {
-                  icon: <Flame className="w-6 h-6 text-rose-500" />,
-                  title: "Heart-Rate Metrix Sync",
-                  desc: "Track real-time heart-rate intervals, anaerobic threshold, and recovery efficiency with our built-in class telemetry.",
-                },
-                {
-                  icon: <ShieldCheck className="w-6 h-6 text-amber-500" />,
-                  title: "Safe & Sanitized Facilities",
-                  desc: "Hospital-grade HEPA air filtration and dedicated recovery zones ensure an immaculately clean, safe environment 24/7.",
-                },
-                {
-                  icon: <Users className="w-6 h-6 text-orange-600 dark:text-orange-400" />,
-                  title: "Thriving Athlete Network",
-                  desc: "Exchange workout routines, diet insights, and cheer each other to new personal records on our private community forum.",
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] hover:border-orange-500/30 transition-all hover:-translate-y-1 shadow-sm dark:shadow-xl"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-orange-500/10 dark:bg-white/[0.04] flex items-center justify-center mb-4">
-                    {item.icon}
+              <div className="lg:col-span-7 divide-y divide-[var(--border-main)] border-y border-[var(--border-main)]">
+                {PILLARS.map((item) => (
+                  <div
+                    key={item.index}
+                    className="py-8 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-10"
+                  >
+                    <span className="font-mono text-xs text-[var(--accent)] tabular-nums pt-1 shrink-0">
+                      {item.index}
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-medium text-[var(--text-main)]">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-xl">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">{item.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 5. EXTRA STATIC SECTION 2: INTERACTIVE FITNESS & BMI CALCULATOR */}
-        <section className="py-20 border-t border-slate-200/80 dark:border-white/5 bg-white dark:bg-[#0b101c]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* ============================================================
+            5. BASELINE BMI CALCULATOR (Full-Bleed Low-Key Still Life Plate)
+            ============================================================ */}
+        <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0d0d0e] text-[#f2ede4] border-t border-[var(--border-main)]">
+          {/* Low-key tungsten still life seamlessly blended into the section */}
+          <img
+            src="/images/studio-plates.jpg"
+            alt="Matte black cast-iron competition plates, steel barbell sleeve, and chalk bowl under tungsten light"
+            className="absolute inset-0 w-full h-full object-cover object-[24%_center] opacity-85 select-none"
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(13,13,14,0.28) 0%, rgba(13,13,14,0.72) 50%, rgba(13,13,14,0.94) 100%), linear-gradient(180deg, #0d0d0e 0%, rgba(13,13,14,0.12) 22%, rgba(13,13,14,0.18) 78%, #0d0d0e 100%)",
+            }}
+          />
+
+          {/* Subtle scene typography echoing the studio aesthetic */}
+          <div
+            className="absolute bottom-2 left-4 sm:left-10 pointer-events-none select-none overflow-hidden"
+            aria-hidden="true"
+          >
+            <p className="scene-display text-[clamp(4.5rem,14vw,12rem)] text-[#f2ede4]/[0.06] leading-[0.8]">
+              Baseline
+            </p>
+          </div>
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Explainer */}
-              <div className="lg:col-span-6 space-y-4">
-                <span className="text-orange-500 dark:text-orange-400 text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
-                  <Calculator className="w-4 h-4" /> INTERACTIVE TOOLS
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-                  Calculate Your Body Mass Index & Baseline
+              <div className="lg:col-span-6 space-y-5">
+                <p className="font-mono text-xs text-[#a8a29a] tabular-nums">
+                  04 — Assessment tool
+                </p>
+                <h2 className="scene-display text-5xl sm:text-7xl text-[#f2ede4]">
+                  Know your baseline
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  BMI is a reliable indicator of total body fatness for most people. Use this
-                  quick scientific tool to determine your baseline category before selecting
-                  your conditioning program.
+                <p className="text-sm text-[#a8a29a] max-w-md leading-relaxed">
+                  Calculate your Body Mass Index before selecting a hypertrophy, strength, or conditioning track.
                 </p>
 
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
-                    <span className="w-3 h-3 rounded-full bg-sky-500" />
-                    <span>Underweight: &lt; 18.5 BMI</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
-                    <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                    <span>Optimal Athletic Weight: 18.5 – 24.9 BMI</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-700 dark:text-slate-300">
-                    <span className="w-3 h-3 rounded-full bg-amber-500" />
-                    <span>Overweight: 25 – 29.9 BMI</span>
-                  </div>
+                <div className="space-y-2 pt-2 font-mono text-xs text-[#a8a29a] tabular-nums">
+                  <p>Underweight — below 18.5</p>
+                  <p className="text-[#f2ede4]">Optimal — 18.5 to 24.9</p>
+                  <p>Overweight — 25.0 to 29.9</p>
                 </div>
               </div>
 
-              {/* Right Column: Interactive Form */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-5 lg:col-start-8">
                 <form
                   onSubmit={calculateBMI}
-                  className="p-8 rounded-3xl bg-slate-50 dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-5"
+                  className="p-8 rounded-xl bg-[#131315]/90 backdrop-blur-md border border-[#f2ede4]/12 space-y-5"
                 >
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Activity className="w-5 h-5 text-orange-500" />
-                    Instant BMI Calculator
+                  <h3 className="text-base font-medium text-[#f2ede4]">
+                    BMI calculator
                   </h3>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                    <div className="space-y-1.5">
+                      <label className="text-xs text-[#a8a29a] block">
                         Weight (kg)
                       </label>
                       <input
@@ -498,12 +516,12 @@ export default function HomePage() {
                         max="250"
                         value={weight}
                         onChange={(e) => setWeight(Number(e.target.value))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#1b1b1e] border border-[#f2ede4]/10 text-[#f2ede4] font-mono text-sm tabular-nums focus:outline-none focus:border-[#e05a2b] transition-colors"
                         required
                       />
                     </div>
-                    <div>
-                      <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+                    <div className="space-y-1.5">
+                      <label className="text-xs text-[#a8a29a] block">
                         Height (cm)
                       </label>
                       <input
@@ -512,7 +530,7 @@ export default function HomePage() {
                         max="250"
                         value={height}
                         onChange={(e) => setHeight(Number(e.target.value))}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#1b1b1e] border border-[#f2ede4]/10 text-[#f2ede4] font-mono text-sm tabular-nums focus:outline-none focus:border-[#e05a2b] transition-colors"
                         required
                       />
                     </div>
@@ -520,24 +538,27 @@ export default function HomePage() {
 
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-sm shadow-md shadow-orange-500/25 hover:opacity-95 transition-all"
+                    className="w-full h-11 rounded-lg bg-[#f2ede4] text-[#0d0d0e] hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] text-sm font-medium"
                   >
-                    Calculate My BMI
+                    Calculate BMI
                   </button>
 
                   {bmiResult && (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-4 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 flex items-center justify-between shadow-sm"
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="pt-4 border-t border-[#f2ede4]/10 flex items-baseline justify-between"
                     >
                       <div>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">Calculated Score</span>
-                        <p className="text-2xl font-black text-slate-900 dark:text-white">{bmiResult.bmi}</p>
+                        <span className="text-xs text-[#a8a29a] block">Score</span>
+                        <p className="font-mono text-3xl font-medium text-[#f2ede4] tabular-nums">
+                          {bmiResult.bmi}
+                        </p>
                       </div>
                       <div className="text-right">
-                        <span className="text-xs text-slate-500 dark:text-slate-400">Classification</span>
-                        <p className={`text-sm font-extrabold ${bmiResult.color}`}>
+                        <span className="text-xs text-[#a8a29a] block">Classification</span>
+                        <p className={`text-sm font-medium ${bmiResult.color}`}>
                           {bmiResult.category}
                         </p>
                       </div>
@@ -549,7 +570,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Athlete Reviews & 5-Star Testimonials */}
+        {/* Member reports / Reviews */}
         <FeaturedReviews />
       </main>
 

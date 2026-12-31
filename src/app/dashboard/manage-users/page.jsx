@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
-import { Users, Shield, Ban, CheckCircle, ShieldAlert, Sparkles, MessageSquare } from "lucide-react";
+import { Users, ShieldAlert, MessageSquare } from "lucide-react";
 
 export default function ManageUsersPage() {
   const { user, isAdmin, BACKEND_URL } = useApp();
@@ -17,7 +17,7 @@ export default function ManageUsersPage() {
     })
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        setUsers(data);
+        setUsers(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -27,7 +27,6 @@ export default function ManageUsersPage() {
     if (user && isAdmin) fetchUsers();
   }, [user, isAdmin]);
 
-  // Toggle soft block
   const handleToggleStatus = async (userId, currentStatus) => {
     const newStatus = currentStatus === "blocked" ? "active" : "blocked";
     try {
@@ -51,7 +50,6 @@ export default function ManageUsersPage() {
     }
   };
 
-  // Promote to Admin
   const handleMakeAdmin = async (userId) => {
     if (!confirm("Are you sure you want to promote this user to Administrator?")) {
       return;
@@ -66,7 +64,7 @@ export default function ManageUsersPage() {
       });
 
       if (res.ok) {
-        toast.success("User promoted to Admin!");
+        toast.success("User promoted to Admin");
         setUsers((prev) =>
           prev.map((u) => (u._id === userId ? { ...u, role: "admin" } : u))
         );
@@ -80,129 +78,126 @@ export default function ManageUsersPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-black text-white flex items-center gap-2">
-          <Users className="w-6 h-6 text-emerald-400" />
-          Manage Platform Users
+      <div className="pb-6 border-b border-[var(--border-main)] space-y-1.5">
+        <p className="font-mono text-xs text-[var(--text-muted)]">Administration</p>
+        <h1 className="scene-display text-5xl text-[var(--text-main)] flex items-center gap-3">
+          Manage users
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
-          Oversee all registered members. Apply soft-block restrictions or promote trusted members to Administrator.
+        <p className="text-sm text-[var(--text-secondary)]">
+          Oversee registered members, restrict account writes, promote administrators, or open direct messages.
         </p>
       </div>
 
-      {/* Soft Block Policy Notice */}
-      <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-start gap-3">
-        <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <strong className="block text-amber-200">Soft Block Policy Active:</strong>
-          Blocked users retain login and read-only browsing privileges for classes and forums. The backend strictly rejects their state-changing mutations (booking, applying as trainer, commenting) with error: <em>"Action restricted by Admin"</em>.
-        </div>
+      {/* Soft Block Policy Note */}
+      <div className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] text-xs text-[var(--text-secondary)] flex items-start gap-3">
+        <ShieldAlert className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" strokeWidth={1.5} />
+        <p className="leading-relaxed">
+          <strong className="text-[var(--text-main)] font-medium">Soft block policy:</strong>{" "}
+          Blocked accounts keep read-only browsing access while bookings, trainer applications, and comments return “Action restricted by Admin”.
+        </p>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center">
-            <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="p-16 text-center">
+            <div className="w-6 h-6 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin mx-auto" />
           </div>
         ) : users.length === 0 ? (
-          <div className="p-16 text-center text-slate-400">
+          <div className="p-16 text-center text-sm text-[var(--text-muted)] space-y-2">
+            <Users className="w-6 h-6 mx-auto" strokeWidth={1.5} />
             <p>No registered users found.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-white/[0.03] text-slate-400 uppercase font-bold tracking-wider border-b border-white/5">
+              <thead className="bg-[var(--bg-elevated)]/60 text-[var(--text-muted)] border-b border-[var(--border-main)]">
                 <tr>
-                  <th className="py-4 px-6">User</th>
-                  <th className="py-4 px-6">Email</th>
-                  <th className="py-4 px-6">Role</th>
-                  <th className="py-4 px-6">Status</th>
-                  <th className="py-4 px-6 text-right">Actions</th>
+                  <th className="py-3.5 px-5 font-medium">User</th>
+                  <th className="py-3.5 px-5 font-medium">Email</th>
+                  <th className="py-3.5 px-5 font-medium">Role</th>
+                  <th className="py-3.5 px-5 font-medium">Status</th>
+                  <th className="py-3.5 px-5 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border-main)]">
                 {users.map((u) => {
                   const isBlocked = u.status === "blocked";
                   const isAdminRole = u.role === "admin";
 
                   return (
-                    <tr key={u._id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-4 px-6">
+                    <tr key={u._id} className="hover:bg-[var(--bg-elevated)]/40 transition-colors">
+                      <td className="py-3.5 px-5">
                         <div className="flex items-center gap-3">
                           <img
                             src={
                               u.image ||
                               `https://ui-avatars.com/api/?name=${encodeURIComponent(
                                 u.name || "User"
-                              )}&background=10b981&color=000`
+                              )}&background=1b1b1e&color=f2ede4`
                             }
                             alt={u.name}
-                            className="w-8 h-8 rounded-full border border-white/10 object-cover"
+                            className="w-8 h-8 rounded-lg object-cover grayscale"
                           />
-                          <span className="font-bold text-white block">
+                          <span className="font-medium text-[var(--text-main)]">
                             {u.name || "Member"}
                           </span>
                         </div>
                       </td>
-                      <td className="py-4 px-6 text-slate-300 font-mono">
+                      <td className="py-3.5 px-5 text-[var(--text-secondary)] font-mono">
                         {u.email}
                       </td>
-                      <td className="py-4 px-6">
+                      <td className="py-3.5 px-5">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          className={`font-mono text-[11px] capitalize ${
                             isAdminRole
-                              ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
+                              ? "text-[var(--accent)]"
                               : u.role === "trainer"
-                              ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
-                              : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                              ? "text-[var(--text-main)]"
+                              : "text-[var(--text-secondary)]"
                           }`}
                         >
                           {u.role || "user"}
                         </span>
                       </td>
-                      <td className="py-4 px-6">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                            isBlocked
-                              ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                              : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                          }`}
-                        >
+                      <td className="py-3.5 px-5">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] capitalize text-[var(--text-secondary)]">
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              isBlocked ? "bg-[var(--negative)]" : "bg-[var(--positive)]"
+                            }`}
+                          />
                           {u.status || "active"}
                         </span>
                       </td>
-                      <td className="py-4 px-6 text-right space-x-2">
-                        {/* Direct Chat with User */}
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap space-x-2">
                         {u.email?.toLowerCase().trim() !== user?.email?.toLowerCase().trim() && (
                           <Link
                             href={`/dashboard/chat?email=${encodeURIComponent(u.email)}&name=${encodeURIComponent(u.name || "Member")}`}
-                            className="px-3 py-1.5 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/20 font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+                            className="h-8 px-3 rounded-lg border border-[var(--border-main)] hover:bg-[var(--bg-elevated)] text-[var(--text-main)] font-medium text-xs transition-colors inline-flex items-center gap-1.5"
                             title={`Chat with ${u.name || u.email}`}
                           >
-                            <MessageSquare className="w-3.5 h-3.5" />
-                            <span>Chat</span>
+                            <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
+                            Chat
                           </Link>
                         )}
 
-                        {/* Conditionally render Block or Unblock button */}
                         <button
                           onClick={() => handleToggleStatus(u._id, u.status)}
-                          className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-colors ${
+                          className={`h-8 px-3 rounded-lg border text-xs font-medium transition-colors ${
                             isBlocked
-                              ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20"
-                              : "bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20"
+                              ? "border-[var(--positive)]/40 text-[var(--positive)] hover:bg-[var(--positive)]/10"
+                              : "border-[var(--negative)]/40 text-[var(--negative)] hover:bg-[var(--negative)]/10"
                           }`}
                         >
                           {isBlocked ? "Unblock" : "Block"}
                         </button>
 
-                        {/* Make Admin Button */}
                         {!isAdminRole && (
                           <button
                             onClick={() => handleMakeAdmin(u._id)}
-                            className="px-3 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border border-purple-500/20 font-bold text-xs transition-colors"
+                            className="h-8 px-3 rounded-lg border border-[var(--border-main)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-main)] text-xs font-medium transition-colors"
                           >
-                            Make Admin
+                            Make admin
                           </button>
                         )}
                       </td>

@@ -8,14 +8,7 @@ import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 import { signIn } from "@/lib/auth-client";
 import toast from "react-hot-toast";
-import {
-  Flame,
-  Mail,
-  Lock,
-  ArrowRight,
-  Eye,
-  EyeOff,
-} from "lucide-react";
+import { Mail, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
 
 function LoginContent() {
   const router = useRouter();
@@ -28,7 +21,6 @@ function LoginContent() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Direct backend login
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -57,7 +49,7 @@ function LoginContent() {
       }
 
       await refreshUser(email);
-      toast.success("Welcome back to PulseForge!");
+      toast.success("Signed in");
 
       // Security: Prevent Open Redirect vulnerabilities (allow only internal relative routes)
       const isInternalPath =
@@ -76,7 +68,6 @@ function LoginContent() {
     }
   };
 
-  // Google Social Login
   const handleGoogleLogin = async () => {
     try {
       const isInternalPath =
@@ -95,23 +86,20 @@ function LoginContent() {
   };
 
   return (
-    <main className="flex-1 flex items-center justify-center py-16 px-4">
-      <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-6">
-        <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-500 via-orange-500 to-amber-400 flex items-center justify-center mx-auto shadow-lg shadow-orange-500/25">
-            <Flame className="w-6 h-6 text-white" strokeWidth={2.5} />
-          </div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">Log in to PulseForge</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Access your classes, bookmarks, and coaching community
+    <main className="flex-1 flex items-center justify-center py-16 px-6">
+      <div className="w-full max-w-md p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-6">
+        <div className="space-y-2">
+          <p className="font-mono text-xs text-[var(--text-muted)]">Member access</p>
+          <h1 className="scene-display text-5xl text-[var(--text-main)]">Log in</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Access your booked sessions, training protocol, and messages.
           </p>
         </div>
 
-        {/* Google Social Button */}
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-slate-50 dark:bg-white/[0.04] text-xs font-bold text-slate-800 dark:text-white flex items-center justify-center gap-2.5 transition-colors shadow-sm"
+          className="btn-studio-secondary w-full h-11 px-4 text-sm flex items-center justify-center gap-2.5"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -135,18 +123,15 @@ function LoginContent() {
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="h-px bg-slate-200 dark:bg-white/10 flex-1" />
-          <span className="text-[10px] text-slate-500 uppercase font-semibold">
-            Or With Email
-          </span>
-          <div className="h-px bg-slate-200 dark:bg-white/10 flex-1" />
+          <div className="h-px bg-[var(--border-main)] flex-1" />
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">or email</span>
+          <div className="h-px bg-[var(--border-main)] flex-1" />
         </div>
 
-        {/* Credentials Form */}
         <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
-              Email Address
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-[var(--text-secondary)] block">
+              Email address
             </label>
             <div className="relative">
               <input
@@ -154,15 +139,15 @@ function LoginContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+                className="w-full h-11 pl-10 pr-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 required
               />
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
             </div>
           </div>
 
-          <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-[var(--text-secondary)] block">
               Password
             </label>
             <div className="relative">
@@ -170,17 +155,18 @@ function LoginContent() {
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm"
+                placeholder="Enter password"
+                className="w-full h-11 pl-10 pr-11 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-main)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 required
               />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" strokeWidth={1.5} />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+                aria-label={showPassword ? "Hide password" : "Show password"}
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.5} /> : <Eye className="w-4 h-4" strokeWidth={1.5} />}
               </button>
             </div>
           </div>
@@ -188,20 +174,17 @@ function LoginContent() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-extrabold text-sm shadow-md shadow-orange-500/25 hover:scale-[1.01] active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+            className="btn-studio-primary w-full h-11 text-sm flex items-center justify-center gap-2 disabled:opacity-50 mt-2"
           >
-            {loading ? "Authenticating..." : "Sign In to Account"}
-            <ArrowRight className="w-4 h-4" />
+            {loading ? "Signing in..." : "Log in"}
+            {!loading && <ArrowRight className="w-4 h-4" strokeWidth={1.5} />}
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-          Don't have an account?{" "}
-          <Link
-            href="/register"
-            className="text-orange-500 font-bold hover:underline"
-          >
-            Create Free Account
+        <p className="text-xs text-center text-[var(--text-secondary)] pt-2">
+          New to PulseForge?{" "}
+          <Link href="/register" className="text-[var(--text-main)] underline underline-offset-4 hover:text-[var(--accent)]">
+            Create an account
           </Link>
         </p>
       </div>
@@ -211,12 +194,12 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#07090e] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
       <Navbar />
       <Suspense
         fallback={
-          <div className="flex-1 flex items-center justify-center py-20">
-            <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="flex-1 flex items-center justify-center">
+            <div className="w-8 h-8 border-2 border-[var(--border-strong)] border-t-[var(--accent)] rounded-full animate-spin" />
           </div>
         }
       >

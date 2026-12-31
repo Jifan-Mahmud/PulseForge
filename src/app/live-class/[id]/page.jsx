@@ -225,7 +225,7 @@ export default function LiveClassRoomPage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-white flex flex-col">
+    <div className="min-h-screen bg-[#0d0d0e] text-white flex flex-col">
       {/* Top Bar */}
       <header className="h-16 border-b border-white/10 px-6 flex items-center justify-between bg-[#0b0e17] shrink-0">
         <div className="flex items-center gap-4">
@@ -265,7 +265,7 @@ export default function LiveClassRoomPage({ params }) {
         {/* Video Canvas & Controls (Left 8 or 9 cols) */}
         <div className="lg:col-span-8 xl:col-span-9 p-4 sm:p-6 flex flex-col justify-between space-y-4">
           {/* Main Video Stream Frame */}
-          <div className="relative flex-1 rounded-3xl bg-slate-900 border border-white/10 overflow-hidden min-h-[400px] flex items-center justify-center shadow-2xl">
+          <div className="relative flex-1 rounded-xl bg-slate-900 border border-white/10 overflow-hidden min-h-[400px] flex items-center justify-center shadow-2xl">
             {videoEnabled ? (
               <video
                 ref={videoRef}

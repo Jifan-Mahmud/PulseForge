@@ -82,7 +82,7 @@ export default function AppliedTrainersPage() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#111827] border border-white/10 overflow-hidden shadow-xl">
+      <div className="rounded-xl bg-[#131315] border border-white/10 overflow-hidden shadow-xl">
         {loading ? (
           <div className="p-12 text-center">
             <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -155,7 +155,7 @@ export default function AppliedTrainersPage() {
       {/* Details & Review Modal */}
       {selectedApp && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-3xl bg-[#111827] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
+          <div className="w-full max-w-lg rounded-xl bg-[#131315] border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <h3 className="text-lg font-bold text-white">Review Trainer Candidate</h3>
               <button
@@ -218,7 +218,7 @@ export default function AppliedTrainersPage() {
               <button
                 onClick={() => handleDecision("Approved")}
                 disabled={processing}
-                className="flex-1 py-3 rounded-xl bg-emerald-500 text-black hover:opacity-95 font-black text-xs transition-colors shadow-md shadow-emerald-500/20 disabled:opacity-50"
+                className="flex-1 py-3 rounded-xl bg-emerald-500 text-black hover:opacity-95 font-black text-xs transition-colors shadow-md shadow-none disabled:opacity-50"
               >
                 Approve (Promote to Trainer)
               </button>
