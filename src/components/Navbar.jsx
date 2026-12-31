@@ -15,6 +15,7 @@ import {
   Bell,
   CheckCircle2,
   ChevronDown,
+  MessageSquare,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -29,6 +30,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "All Classes", href: "/classes" },
+    { name: "Trainers", href: "/trainers" },
     { name: "Community Forum", href: "/forum" },
   ];
 

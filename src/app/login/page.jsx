@@ -58,7 +58,15 @@ function LoginContent() {
 
       await refreshUser(email);
       toast.success("Welcome back to PulseForge!");
-      const targetDestination = redirectUrl && redirectUrl !== "/login" ? redirectUrl : "/dashboard";
+
+      // Security: Prevent Open Redirect vulnerabilities (allow only internal relative routes)
+      const isInternalPath =
+        redirectUrl &&
+        redirectUrl.startsWith("/") &&
+        !redirectUrl.startsWith("//") &&
+        !redirectUrl.includes(":");
+      const targetDestination =
+        isInternalPath && redirectUrl !== "/login" ? redirectUrl : "/dashboard";
       router.push(targetDestination);
     } catch (err) {
       toast.error("Login encountered an error");
@@ -70,9 +78,14 @@ function LoginContent() {
   // Google Social Login
   const handleGoogleLogin = async () => {
     try {
+      const isInternalPath =
+        redirectUrl &&
+        redirectUrl.startsWith("/") &&
+        !redirectUrl.startsWith("//") &&
+        !redirectUrl.includes(":");
       await signIn.social({
         provider: "google",
-        callbackURL: redirectUrl,
+        callbackURL: isInternalPath ? redirectUrl : "/dashboard",
       });
     } catch (err) {
       toast.error("Google sign in failed");

@@ -13,6 +13,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Flame,
+  X,
+  MessageSquare,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -95,19 +97,40 @@ export default function AllClassesPage() {
           {/* Search & Filter Bar */}
           <div className="mb-10 space-y-4">
             <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-              {/* Search Form (MongoDB $regex) */}
+              {/* Search Form (Comprehensive $or search across name, trainer, and category) */}
               <form
                 onSubmit={handleSearchSubmit}
-                className="relative w-full md:w-96"
+                className="relative w-full md:w-[420px] flex items-center gap-2"
               >
-                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Search classes by name..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm transition-colors"
-                />
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Search classes by name, trainer, or topic..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full pl-11 pr-10 py-3 rounded-2xl bg-white dark:bg-[#0f1422] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-orange-500 text-sm shadow-sm transition-colors"
+                  />
+                  {search && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearch("");
+                        setPage(1);
+                      }}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                      title="Clear search"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="submit"
+                  className="px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-orange-500/20 active:scale-95 transition-all"
+                >
+                  Search
+                </button>
               </form>
 
               {/* Total count badge */}
@@ -230,12 +253,23 @@ export default function AllClassesPage() {
                         </span>
                       </div>
 
-                      <Link
-                        href={`/classes/${item._id}`}
-                        className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white font-semibold text-xs tracking-wide transition-all border border-slate-200 dark:border-white/10 hover:border-transparent text-slate-800 dark:text-white"
-                      >
-                        View Details
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        {item.trainerEmail && (
+                          <Link
+                            href={`/dashboard/chat?email=${encodeURIComponent(item.trainerEmail)}&name=${encodeURIComponent(item.trainerName || "Coach")}`}
+                            className="p-2 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 hover:bg-orange-500 hover:text-white transition-all border border-orange-500/20 shadow-sm"
+                            title={`Chat with Coach ${item.trainerName || "Coach"}`}
+                          >
+                            <MessageSquare className="w-4 h-4" />
+                          </Link>
+                        )}
+                        <Link
+                          href={`/classes/${item._id}`}
+                          className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-gradient-to-r hover:from-rose-500 hover:to-orange-500 hover:text-white font-semibold text-xs tracking-wide transition-all border border-slate-200 dark:border-white/10 hover:border-transparent text-slate-800 dark:text-white"
+                        >
+                          View Details
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

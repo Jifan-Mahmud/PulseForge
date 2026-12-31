@@ -16,6 +16,8 @@ import {
   TrendingUp,
   Activity,
   PlusCircle,
+  Sparkles,
+  MessageSquare,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -30,7 +32,7 @@ import {
 } from "recharts";
 
 export default function DashboardOverviewPage() {
-  const { user, role, BACKEND_URL } = useApp();
+  const { user, role, apiFetch } = useApp();
 
   const [stats, setStats] = useState(null);
   const [loadingStats, setLoadingStats] = useState(true);
@@ -38,18 +40,18 @@ export default function DashboardOverviewPage() {
   useEffect(() => {
     if (!user) return;
 
-    let endpoint = `${BACKEND_URL}/api/stats/user`;
-    if (role === "trainer") endpoint = `${BACKEND_URL}/api/stats/trainer`;
-    if (role === "admin") endpoint = `${BACKEND_URL}/api/stats/admin`;
+    let path = "/api/stats/user";
+    if (role === "trainer") path = "/api/stats/trainer";
+    if (role === "admin") path = "/api/stats/admin";
 
-    fetch(endpoint, { credentials: "include" })
+    apiFetch(path)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         setStats(data);
         setLoadingStats(false);
       })
       .catch(() => setLoadingStats(false));
-  }, [user, role, BACKEND_URL]);
+  }, [user, role, apiFetch]);
 
   return (
     <div className="space-y-8">
@@ -208,6 +210,35 @@ export default function DashboardOverviewPage() {
                 You have not applied to become a Trainer yet. Share your athletic expertise and earn by coaching classes!
               </p>
             )}
+          </div>
+
+          {/* Direct Master Coach & Trainer Support Banner */}
+          <div className="p-6 rounded-3xl bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-rose-500/10 border border-orange-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[10px] uppercase font-bold text-orange-400 tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" /> 1-on-1 Athlete Guidance
+              </span>
+              <h3 className="text-base font-bold text-white">
+                Have questions about your workouts or nutrition?
+              </h3>
+              <p className="text-xs text-slate-400 max-w-xl">
+                Chat directly with our certified master coaches in a private, real-time 1-on-1 direct messaging channel.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/trainers"
+                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs border border-white/10 transition-colors"
+              >
+                Browse Coaches
+              </Link>
+              <Link
+                href="/dashboard/chat"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-orange-500/20 active:scale-95 transition-all"
+              >
+                <MessageSquare className="w-4 h-4" /> Open Live Chat
+              </Link>
+            </div>
           </div>
         </div>
       )}

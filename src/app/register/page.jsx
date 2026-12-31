@@ -257,7 +257,7 @@ export default function RegisterPage() {
               </label>
               <div className="relative">
                 <input
-                  type="url"
+                  type="text"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   placeholder="https://... (or upload below)"

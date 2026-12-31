@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
-import { Users, Shield, Ban, CheckCircle, ShieldAlert, Sparkles } from "lucide-react";
+import { Users, Shield, Ban, CheckCircle, ShieldAlert, Sparkles, MessageSquare } from "lucide-react";
 
 export default function ManageUsersPage() {
   const { user, isAdmin, BACKEND_URL } = useApp();
@@ -171,6 +172,18 @@ export default function ManageUsersPage() {
                         </span>
                       </td>
                       <td className="py-4 px-6 text-right space-x-2">
+                        {/* Direct Chat with User */}
+                        {u.email?.toLowerCase().trim() !== user?.email?.toLowerCase().trim() && (
+                          <Link
+                            href={`/dashboard/chat?email=${encodeURIComponent(u.email)}&name=${encodeURIComponent(u.name || "Member")}`}
+                            className="px-3 py-1.5 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/20 font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+                            title={`Chat with ${u.name || u.email}`}
+                          >
+                            <MessageSquare className="w-3.5 h-3.5" />
+                            <span>Chat</span>
+                          </Link>
+                        )}
+
                         {/* Conditionally render Block or Unblock button */}
                         <button
                           onClick={() => handleToggleStatus(u._id, u.status)}
