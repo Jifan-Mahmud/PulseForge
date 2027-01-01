@@ -85,7 +85,7 @@ export default function ClassReviews({ classId }) {
       {/* Header */}
       <div className="space-y-2">
         <p className="font-mono text-xs text-[var(--text-muted)]">
-          03 — Member reports
+          04 — Member reports
         </p>
         <h2 className="scene-display text-4xl sm:text-5xl text-[var(--text-main)]">
           Reviews &amp; ratings

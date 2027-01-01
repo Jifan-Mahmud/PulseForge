@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StudioLoader from "@/components/StudioLoader";
+import { ScrollCameraHero, DepthSection } from "@/components/motion/ScrollCameraStage";
+import ExplodedView from "@/components/motion/ExplodedView";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import {
@@ -161,30 +163,47 @@ export default function ClassDetailsPage({ params }) {
 
       <main className="flex-1">
         {/* ============================================================
-            FULL-BLEED LOW-KEY SESSION HERO WITH TYPE IN THE SCENE
+            FULL-BLEED LOW-KEY SESSION HERO WITH SCROLL CAMERA + DEPTH OF FIELD
             ============================================================ */}
-        <section className="relative min-h-[500px] lg:h-[66svh] lg:max-h-[620px] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
-          <img
-            src={classData.image || "/images/studio-plates.jpg"}
-            alt={classData.name}
-            className="absolute inset-0 w-full h-full object-cover object-center select-none"
-          />
-          <div className="absolute inset-0 hero-vignette pointer-events-none" />
-
-          {/* Atmospheric monumental discipline word in the scene */}
-          <div
-            className="absolute inset-x-0 top-[18%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
-            aria-hidden="true"
-          >
-            <p className="scene-display text-[clamp(5rem,18vw,17rem)] text-[#f2ede4]/[0.06] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
-              {classData.category || "Session"}
-            </p>
-          </div>
-
-          <div className="h-16 shrink-0" />
-
-          {/* Title inside quiet dark negative space */}
-          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-10 my-auto space-y-5">
+        <ScrollCameraHero
+          imageSrc={classData.image || "/images/studio-plates.jpg"}
+          imageAlt={classData.name}
+          ghostWord={classData.category || "Session"}
+          className="min-h-[500px] lg:h-[66svh] lg:max-h-[620px]"
+          ghostClassName="top-[18%]"
+          footer={
+            <div className="w-full border-t border-[#f2ede4]/12 bg-[#0d0d0e]/55 backdrop-blur-[2px]">
+              <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-4 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                  <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                    ${usdPrice.toFixed(2)}
+                    <span className="text-xs text-[#a8a29a] font-normal"> / mo</span>
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Monthly track</p>
+                </div>
+                <div>
+                  <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                    {classData.duration || "60 mins"}
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Session length</p>
+                </div>
+                <div>
+                  <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4]">
+                    {classData.difficulty || "All levels"}
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Intensity tier</p>
+                </div>
+                <div>
+                  <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                    {classData.bookingCount || 0}
+                  </p>
+                  <p className="text-xs text-[#a8a29a]">Enrolled members</p>
+                </div>
+              </div>
+            </div>
+          }
+        >
+          <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-10 space-y-5">
             <Link
               href="/classes"
               className="inline-flex items-center gap-2 font-mono text-xs text-[#f2ede4]/70 hover:text-[#f2ede4] transition-colors"
@@ -206,38 +225,7 @@ export default function ClassDetailsPage({ params }) {
               Coached by <span className="text-[#f2ede4]">{classData.trainerName}</span> — live studio sessions, structured progression, and direct coach feedback.
             </p>
           </div>
-
-          {/* Anchored horizon telemetry strip */}
-          <div className="relative z-10 w-full border-t border-[#f2ede4]/12 bg-[#0d0d0e]/55 backdrop-blur-[2px]">
-            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-4 grid grid-cols-2 sm:grid-cols-4 gap-6">
-              <div>
-                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
-                  ${usdPrice.toFixed(2)}
-                  <span className="text-xs text-[#a8a29a] font-normal"> / mo</span>
-                </p>
-                <p className="text-xs text-[#a8a29a]">Monthly track</p>
-              </div>
-              <div>
-                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
-                  {classData.duration || "60 mins"}
-                </p>
-                <p className="text-xs text-[#a8a29a]">Session length</p>
-              </div>
-              <div>
-                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4]">
-                  {classData.difficulty || "All levels"}
-                </p>
-                <p className="text-xs text-[#a8a29a]">Intensity tier</p>
-              </div>
-              <div>
-                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
-                  {classData.bookingCount || 0}
-                </p>
-                <p className="text-xs text-[#a8a29a]">Enrolled members</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        </ScrollCameraHero>
 
         {/* ============================================================
             EDITORIAL 12-COLUMN SESSION LEDGER
@@ -339,12 +327,58 @@ export default function ClassDetailsPage({ params }) {
                 </div>
               </div>
 
-              {/* 03 — Athlete reviews */}
-              <ClassReviews
-                classId={classId}
-                className={classData?.title || classData?.name}
-                trainerName={classData?.trainerName}
-              />
+              {/* 03 — Exploded session stack */}
+              <DepthSection>
+                <ExplodedView
+                  compact
+                  indexLabel="03 — Session stack"
+                  heading="Inside this track"
+                  subheading="Scroll or click any plane to inspect what comes with your monthly subscription."
+                  layers={[
+                    {
+                      id: "01",
+                      label: "Live Workout Stream",
+                      tag: "WebRTC · HD",
+                      metric: classData.duration || "60 mins",
+                      detail: `Join ${classData.name} live with video and mic controls right in your browser.`,
+                      icon: Video,
+                    },
+                    {
+                      id: "02",
+                      label: `Coach ${classData.trainerName}`,
+                      tag: "1-on-1 Chat",
+                      metric: "Verified",
+                      detail: "Ask form cues, scheduling questions, and programming tweaks directly.",
+                      icon: MessageSquare,
+                    },
+                    {
+                      id: "03",
+                      label: "Structured Protocol",
+                      tag: classData.category || "Training",
+                      metric: classData.difficulty || "All levels",
+                      detail: `Scheduled on ${classData.schedule || "weekly slots"} with progressive overload tracking.`,
+                      icon: Activity,
+                    },
+                    {
+                      id: "04",
+                      label: "Stripe Subscription",
+                      tag: "USD · BDT",
+                      metric: `$${usdPrice.toFixed(2)}/mo`,
+                      detail: "Official Stripe Hosted Checkout with verified monthly pass and PDF receipt.",
+                      icon: ShieldCheck,
+                    },
+                  ]}
+                />
+              </DepthSection>
+
+              {/* 04 — Athlete reviews */}
+              <DepthSection>
+                <ClassReviews
+                  classId={classId}
+                  className={classData?.title || classData?.name}
+                  trainerName={classData?.trainerName}
+                />
+              </DepthSection>
             </div>
 
             {/* Right 5 columns: Calm matte sticky subscription ledger */}

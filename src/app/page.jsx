@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar";
 import FeaturedReviews from "@/components/FeaturedReviews";
 import ClassCard from "@/components/ClassCard";
 import Footer from "@/components/Footer";
+import { ScrollCameraHero, DepthSection, DepthPlateImage } from "@/components/motion/ScrollCameraStage";
+import ExplodedView from "@/components/motion/ExplodedView";
 import { useApp } from "@/context/AppContext";
 import { motion } from "motion/react";
 import {
@@ -93,35 +95,51 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* ============================================================
-            1. FULL-BLEED LOW-KEY HERO WITH TYPE IN THE SCENE
+            1. FULL-BLEED LOW-KEY HERO WITH SCROLL CAMERA + DEPTH OF FIELD
             ============================================================ */}
-        <section className="relative min-h-[700px] lg:h-[100svh] lg:max-h-[960px] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
-          {/* Edge-to-edge low-key chiaroscuro studio photograph */}
-          <img
-            src="/images/hero-lowkey.jpg"
-            alt="Solitary athlete resting chalked hands on a steel barbell under low-key tungsten light in a concrete studio"
-            className="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-[68%_center] select-none"
-            fetchPriority="high"
-          />
+        <ScrollCameraHero
+          imageSrc="/images/hero-lowkey.jpg"
+          imageAlt="Solitary athlete resting chalked hands on a steel barbell under low-key tungsten light in a concrete studio"
+          ghostWord="PulseForge"
+          className="min-h-[700px] lg:h-[100svh] lg:max-h-[960px]"
+          imageClassName="object-[72%_center] sm:object-[68%_center]"
+          footer={
+            <div className="w-full border-t border-[#f2ede4]/10 bg-[#0d0d0e]/50 backdrop-blur-[2px]">
+              <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-8 sm:gap-14">
+                  <div>
+                    <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
+                      50+
+                    </p>
+                    <p className="text-xs text-[#a8a29a]">Certified coaches</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
+                      1,200+
+                    </p>
+                    <p className="text-xs text-[#a8a29a]">Sessions booked</p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-xl sm:text-2xl font-medium text-[#e05a2b] tabular-nums">
+                      99.8%
+                    </p>
+                    <p className="text-xs text-[#a8a29a]">Satisfaction</p>
+                  </div>
+                </div>
 
-          {/* Seamless obsidian vignette & light-falloff layers */}
-          <div className="absolute inset-0 hero-vignette pointer-events-none" />
-
-          {/* Monumental atmospheric "Type in the Scene" behind subject depth */}
-          <div
-            className="absolute inset-x-0 top-[10%] sm:top-[11%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
-            aria-hidden="true"
-          >
-            <p className="scene-display text-[clamp(5.2rem,20vw,19.5rem)] text-[#f2ede4]/[0.065] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
-              PulseForge
-            </p>
-          </div>
-
-          {/* Foreground spacer for fixed overlay navbar */}
-          <div className="h-16 shrink-0" />
-
+                <a
+                  href="#featured-classes"
+                  className="font-mono text-xs text-[#a8a29a] hover:text-[#f2ede4] transition-colors inline-flex items-center gap-2 self-start sm:self-auto"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e05a2b]" aria-hidden="true" />
+                  Scroll to schedule
+                </a>
+              </div>
+            </div>
+          }
+        >
           {/* Main editorial headline living inside the calm low-key left negative space */}
-          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-8 sm:py-10 my-auto">
+          <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-8 sm:py-10">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -163,41 +181,7 @@ export default function HomePage() {
               </div>
             </motion.div>
           </div>
-
-          {/* Quiet anchored horizon telemetry strip */}
-          <div className="relative z-10 w-full border-t border-[#f2ede4]/10 bg-[#0d0d0e]/50 backdrop-blur-[2px]">
-            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-8 sm:gap-14">
-                <div>
-                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
-                    50+
-                  </p>
-                  <p className="text-xs text-[#a8a29a]">Certified coaches</p>
-                </div>
-                <div>
-                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#f2ede4] tabular-nums">
-                    1,200+
-                  </p>
-                  <p className="text-xs text-[#a8a29a]">Sessions booked</p>
-                </div>
-                <div>
-                  <p className="font-mono text-xl sm:text-2xl font-medium text-[#e05a2b] tabular-nums">
-                    99.8%
-                  </p>
-                  <p className="text-xs text-[#a8a29a]">Satisfaction</p>
-                </div>
-              </div>
-
-              <a
-                href="#featured-classes"
-                className="font-mono text-xs text-[#a8a29a] hover:text-[#f2ede4] transition-colors inline-flex items-center gap-2 self-start sm:self-auto"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e05a2b]" aria-hidden="true" />
-                Scroll to schedule
-              </a>
-            </div>
-          </div>
-        </section>
+        </ScrollCameraHero>
 
         {/* ============================================================
             2. FEATURED CLASSES (Darkroom Photographic Plates)
@@ -206,7 +190,7 @@ export default function HomePage() {
           id="featured-classes"
           className="py-24 lg:py-32 bg-[var(--bg-main)] border-t border-[var(--border-main)]"
         >
-          <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+          <DepthSection className="max-w-[1440px] mx-auto px-6 lg:px-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[var(--border-main)]">
               <div className="space-y-3">
                 <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
@@ -246,7 +230,7 @@ export default function HomePage() {
                 ))}
               </div>
             )}
-          </div>
+          </DepthSection>
         </section>
 
         {/* ============================================================
@@ -379,14 +363,19 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
+            4.5. EXPLODED VIEW — INTERACTIVE 4-LAYER STUDIO ARCHITECTURE
+            ============================================================ */}
+        <ExplodedView indexLabel="04 — System architecture" />
+
+        {/* ============================================================
             5. BASELINE BMI CALCULATOR (Full-Bleed Low-Key Still Life Plate)
             ============================================================ */}
         <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0d0d0e] text-[#f2ede4] border-t border-[var(--border-main)]">
-          {/* Low-key tungsten still life seamlessly blended into the section */}
-          <img
+          {/* Low-key tungsten still life with scroll camera parallax + rack-focus */}
+          <DepthPlateImage
             src="/images/studio-plates.jpg"
             alt="Matte black cast-iron competition plates, steel barbell sleeve, and chalk bowl under tungsten light"
-            className="absolute inset-0 w-full h-full object-cover object-[24%_center] opacity-85 select-none"
+            className="object-[24%_center] opacity-85"
           />
           <div
             className="absolute inset-0 pointer-events-none"
@@ -406,11 +395,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10">
+          <DepthSection className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6 space-y-5">
                 <p className="font-mono text-xs text-[#a8a29a] tabular-nums">
-                  04 — Assessment tool
+                  05 — Assessment tool
                 </p>
                 <h2 className="scene-display text-5xl sm:text-7xl text-[#f2ede4]">
                   Know your baseline
@@ -497,7 +486,7 @@ export default function HomePage() {
                 </form>
               </div>
             </div>
-          </div>
+          </DepthSection>
         </section>
 
         {/* Member reports / Reviews */}

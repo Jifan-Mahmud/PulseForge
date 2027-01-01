@@ -59,7 +59,7 @@ body {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   transition: background-color 220ms var(--ease-studio), color 220ms var(--ease-studio);
   min-height: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .tabular-nums {
@@ -197,4 +197,44 @@ body {
 
 .studio-loader-bar {
   animation: studioSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Precision hairline range slider for Exploded View control */
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-main);
+  transition: transform 150ms var(--ease-studio);
+}
+
+.studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.studio-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-main);
+  cursor: pointer;
+}
+
+/* Subtle Depth-of-Field photographic edge softening helper */
+.dof-card-img {
+  transition: transform 520ms var(--ease-studio), filter 520ms var(--ease-studio);
 }

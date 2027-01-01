@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClassCard from "@/components/ClassCard";
+import { DepthSection } from "@/components/motion/ScrollCameraStage";
 import { useApp } from "@/context/AppContext";
 import {
   Search,
@@ -186,7 +187,7 @@ export default function AllClassesPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <DepthSection className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {classes.map((item, idx) => (
                 <ClassCard
                   key={item._id}
@@ -194,7 +195,7 @@ export default function AllClassesPage() {
                   index={(page - 1) * 6 + idx}
                 />
               ))}
-            </div>
+            </DepthSection>
           )}
 
           {/* Pagination */}

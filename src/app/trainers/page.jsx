@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DepthSection } from "@/components/motion/ScrollCameraStage";
 import { useApp } from "@/context/AppContext";
 import {
   MessageSquare,
@@ -158,7 +159,7 @@ export default function TrainersPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <DepthSection className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredTrainers.map((coach, idx) => (
                 <article
                   key={coach._id || coach.email}
@@ -230,7 +231,7 @@ export default function TrainersPage() {
                   </div>
                 </article>
               ))}
-            </div>
+            </DepthSection>
           )}
         </section>
       </main>

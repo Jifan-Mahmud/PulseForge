@@ -1,22 +1,20 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Clock, Activity, MessageSquare, ArrowUpRight, Trash2 } from "lucide-react";
 
 /**
- * Unified PulseForge studio class card.
- * Matches the low-key editorial aesthetic across Dark and Light Mode:
- * - edge-to-edge photographic plate with subtle bottom fade
- * - monospace index / category & booking count overlay
- * - coach thumbnail + name, duration & difficulty metadata
- * - hairline footer with price, direct chat / remove action, and Details link
+ * Unified PulseForge studio class card with subtle 3D optical Depth of Field tilt.
+ * Preserves the exact clean editorial layout in both Dark and Light Mode.
  */
 export default function ClassCard({
   item,
   index = 0,
   onRemove = null,
 }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
+
   const id = item.classId || item._id;
   const title = item.name || item.className || "Training Session";
   const category = item.category || "Training";
@@ -33,17 +31,49 @@ export default function ClassCard({
     typeof item.bookingCount === "number" ? item.bookingCount : null;
   const price = item.price ?? 0;
 
+  const handleMove = (e) => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -py * 4.5, ry: px * 4.5, active: true });
+  };
+
+  const handleLeave = () => {
+    setTilt({ rx: 0, ry: 0, active: false });
+  };
+
   return (
-    <article className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden">
-      {/* Top photographic plate */}
+    <article
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        transform: tilt.active
+          ? `perspective(960px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(-2px)`
+          : "perspective(960px) rotateX(0deg) rotateY(0deg) translateY(0px)",
+        transition: tilt.active
+          ? "transform 110ms linear, border-color 180ms ease"
+          : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease",
+        transformStyle: "preserve-3d",
+      }}
+      className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] flex flex-col overflow-hidden"
+    >
+      {/* Top photographic plate with subtle depth push */}
       <div className="relative h-60 w-full overflow-hidden bg-[var(--bg-deep)]">
         <img
           src={item.image || "/images/studio-plates.jpg"}
           alt={title}
-          className="w-full h-full object-cover brightness-[0.82] contrast-[1.08] group-hover:brightness-95 transition-[filter] duration-500"
+          className="dof-card-img w-full h-full object-cover brightness-[0.82] contrast-[1.08] group-hover:scale-[1.05] group-hover:brightness-95"
         />
         <div className="absolute inset-0 plate-fade pointer-events-none" />
-        <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
+        <div
+          style={{
+            transform: tilt.active ? "translateZ(14px)" : "translateZ(0px)",
+            transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+          className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]"
+        >
           <span className="font-mono text-[11px] tabular-nums opacity-85">
             {String(index + 1).padStart(2, "0")} / {category}
           </span>

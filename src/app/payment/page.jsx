@@ -6,6 +6,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StudioLoader from "@/components/StudioLoader";
+import { ScrollCameraHero, DepthSection } from "@/components/motion/ScrollCameraStage";
 import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import {
@@ -140,28 +141,17 @@ function PaymentContent() {
       <Navbar overlay />
       <main className="flex-1">
       {/* ============================================================
-          LOW-KEY EDITORIAL CHECKOUT STAGE
+          LOW-KEY EDITORIAL CHECKOUT STAGE WITH SCROLL CAMERA + DOF
           ============================================================ */}
-      <section className="relative overflow-hidden bg-[#0d0d0e] text-[#f2ede4] border-b border-[var(--border-main)]">
-        <img
-          src={classData?.image || "/images/studio-plates.jpg"}
-          alt={classData?.name || "PulseForge Checkout"}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50 select-none"
-        />
-        <div className="absolute inset-0 hero-vignette pointer-events-none" />
-
-        <div
-          className="absolute inset-x-0 bottom-[-14%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
-          aria-hidden="true"
-        >
-          <p className="scene-display text-[clamp(5rem,17vw,15rem)] text-[#f2ede4]/[0.055] whitespace-nowrap leading-[0.8]">
-            Checkout
-          </p>
-        </div>
-
-        <div className="h-16 shrink-0" />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16 space-y-4">
+      <ScrollCameraHero
+        imageSrc={classData?.image || "/images/studio-plates.jpg"}
+        imageAlt={classData?.name || "PulseForge Checkout"}
+        ghostWord="Checkout"
+        className="border-b border-[var(--border-main)]"
+        imageClassName="object-center opacity-50"
+        ghostClassName="bottom-[-14%]"
+      >
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16 space-y-4">
           <Link
             href={`/classes/${classId}`}
             className="inline-flex items-center gap-2 font-mono text-xs text-[#f2ede4]/70 hover:text-[#f2ede4] transition-colors"
@@ -187,12 +177,12 @@ function PaymentContent() {
             </div>
           </div>
         </div>
-      </section>
+      </ScrollCameraHero>
 
       {/* ============================================================
           ARCHITECTURAL 12-COLUMN CHECKOUT LEDGER
           ============================================================ */}
-      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
+      <DepthSection as="section" className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left 5 columns: Subscription Order Ledger */}
           <aside className="lg:col-span-5 space-y-6">
@@ -432,7 +422,7 @@ function PaymentContent() {
             )}
           </div>
         </div>
-      </section>
+      </DepthSection>
     </main>
     </>
   );

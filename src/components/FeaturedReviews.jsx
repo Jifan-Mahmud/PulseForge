@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Star, Check } from "lucide-react";
+import { DepthSection } from "@/components/motion/ScrollCameraStage";
 import { useApp } from "@/context/AppContext";
 
 export default function FeaturedReviews() {
@@ -23,12 +24,12 @@ export default function FeaturedReviews() {
 
   return (
     <section className="py-24 lg:py-32 bg-[var(--bg-deep)] border-t border-[var(--border-main)]">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <DepthSection className="max-w-[1440px] mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[var(--border-main)]">
           <div className="space-y-3">
             <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
-              05 — Member reports
+              06 — Member reports
             </p>
             <h2 className="scene-display text-5xl sm:text-7xl text-[var(--text-main)]">
               From the training floor
@@ -101,7 +102,7 @@ export default function FeaturedReviews() {
             </article>
           ))}
         </div>
-      </div>
+      </DepthSection>
     </section>
   );
 }

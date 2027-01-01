@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Inter, Bebas_Neue, JetBrains_Mono } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
+import ScrollCameraRail from "@/components/motion/ScrollCameraRail";
 import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col font-sans bg-[var(--bg-main)] text-[var(--text-main)] selection:bg-[#e05a2b] selection:text-[#f2ede4]">
         <AppProvider>
+          <ScrollCameraRail />
           <Toaster
             position="top-right"
             toastOptions={{

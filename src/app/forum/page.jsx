@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { DepthSection } from "@/components/motion/ScrollCameraStage";
 import { useApp } from "@/context/AppContext";
 import {
   MessageSquare,
@@ -98,7 +99,7 @@ export default function CommunityForumPage() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <DepthSection className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {posts.map((post, idx) => (
                 <article
                   key={post._id}
@@ -171,7 +172,7 @@ export default function CommunityForumPage() {
                   </div>
                 </article>
               ))}
-            </div>
+            </DepthSection>
           )}
 
           {/* Pagination */}
