@@ -69,9 +69,10 @@ export function AppProvider({ children }) {
   // Better auth session
   const { data: sessionData, isPending: sessionPending } = useSession();
 
-  // Load theme from localStorage
+  // Load theme from localStorage (defaults strictly to dark mode)
   useEffect(() => {
-    const savedTheme = localStorage.getItem("pulseforge_theme") || "dark";
+    const raw = localStorage.getItem("pulseforge_theme_v2");
+    const savedTheme = raw === "light" ? "light" : "dark";
     setTheme(savedTheme);
     const root = document.documentElement;
     if (savedTheme === "dark") {
@@ -86,7 +87,7 @@ export function AppProvider({ children }) {
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
-    localStorage.setItem("pulseforge_theme", nextTheme);
+    localStorage.setItem("pulseforge_theme_v2", nextTheme);
     const root = document.documentElement;
     if (nextTheme === "dark") {
       root.classList.add("dark");
