@@ -4,16 +4,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClassCard from "@/components/ClassCard";
 import { useApp } from "@/context/AppContext";
 import {
   Search,
-  Clock,
   Activity,
   ChevronLeft,
   ChevronRight,
   X,
-  MessageSquare,
-  ArrowUpRight,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -190,90 +188,11 @@ export default function AllClassesPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {classes.map((item, idx) => (
-                <article
+                <ClassCard
                   key={item._id}
-                  className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
-                >
-                  <div className="relative h-60 w-full overflow-hidden bg-[var(--bg-deep)]">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover brightness-[0.82] contrast-[1.08] group-hover:brightness-95 transition-[filter,transform] duration-500"
-                    />
-                    <div className="absolute inset-0 plate-fade pointer-events-none" />
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
-                      <span className="font-mono text-[11px] tabular-nums opacity-85">
-                        {String((page - 1) * 6 + idx + 1).padStart(2, "0")} / {item.category}
-                      </span>
-                      <span className="font-mono text-[11px] tabular-nums opacity-85">
-                        {item.bookingCount || 0} booked
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-5">
-                    <div className="space-y-3">
-                      <h3 className="text-lg font-medium text-[var(--text-main)] line-clamp-1">
-                        {item.name}
-                      </h3>
-
-                      <div className="flex items-center gap-2.5">
-                        <img
-                          src={
-                            item.trainerImage ||
-                            `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                              item.trainerName || "Trainer"
-                            )}&background=1b1b1e&color=f2ede4`
-                          }
-                          alt={item.trainerName}
-                          className="w-6 h-6 rounded-md object-cover grayscale"
-                        />
-                        <span className="text-xs text-[var(--text-secondary)]">
-                          Coach {item.trainerName}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-5 text-xs text-[var(--text-muted)] pt-1">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          {item.duration || "60 mins"}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Activity className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          {item.difficulty || "All levels"}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between gap-3">
-                      <span className="font-mono text-lg font-medium text-[var(--text-main)] tabular-nums">
-                        ${item.price}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        {item.trainerEmail && (
-                          <Link
-                            href={`/dashboard/chat?email=${encodeURIComponent(
-                              item.trainerEmail
-                            )}&name=${encodeURIComponent(item.trainerName || "Coach")}`}
-                            className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
-                            title={`Message Coach ${item.trainerName || "Coach"}`}
-                            aria-label={`Message Coach ${item.trainerName || "Coach"}`}
-                          >
-                            <MessageSquare className="w-4 h-4" strokeWidth={1.5} />
-                          </Link>
-                        )}
-                        <Link
-                          href={`/classes/${item._id}`}
-                          className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
-                        >
-                          Details
-                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                  item={item}
+                  index={(page - 1) * 6 + idx}
+                />
               ))}
             </div>
           )}

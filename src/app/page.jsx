@@ -4,14 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import FeaturedReviews from "@/components/FeaturedReviews";
+import ClassCard from "@/components/ClassCard";
 import Footer from "@/components/Footer";
 import { useApp } from "@/context/AppContext";
 import { motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Clock,
-  Activity,
 } from "lucide-react";
 
 const PILLARS = [
@@ -243,76 +242,7 @@ export default function HomePage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-10">
                 {featuredClasses.slice(0, 6).map((item, idx) => (
-                  <article
-                    key={item._id}
-                    className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
-                  >
-                    <div className="relative h-60 w-full overflow-hidden bg-[var(--bg-deep)]">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover brightness-[0.8] contrast-[1.08] group-hover:brightness-95 transition-[filter] duration-500"
-                      />
-                      <div className="absolute inset-0 plate-fade pointer-events-none" />
-                      <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
-                        <span className="font-mono text-[11px] tabular-nums opacity-85">
-                          {String(idx + 1).padStart(2, "0")} / {item.category}
-                        </span>
-                        <span className="font-mono text-[11px] tabular-nums opacity-85">
-                          {item.bookingCount || 0} booked
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-5 flex-1 flex flex-col justify-between gap-5">
-                      <div className="space-y-3">
-                        <h3 className="text-lg font-medium text-[var(--text-main)] line-clamp-1">
-                          {item.name}
-                        </h3>
-
-                        <div className="flex items-center gap-2.5">
-                          <img
-                            src={
-                              item.trainerImage ||
-                              `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                item.trainerName || "Trainer"
-                              )}&background=1b1b1e&color=f2ede4`
-                            }
-                            alt={item.trainerName}
-                            className="w-6 h-6 rounded-md object-cover grayscale"
-                          />
-                          <span className="text-xs text-[var(--text-secondary)]">
-                            Coach {item.trainerName}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-5 text-xs text-[var(--text-muted)] pt-1">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
-                            {item.duration || "60 mins"}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <Activity className="w-3.5 h-3.5" strokeWidth={1.5} />
-                            {item.difficulty || "All levels"}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between">
-                        <span className="font-mono text-lg font-medium text-[var(--text-main)] tabular-nums">
-                          ${item.price}
-                        </span>
-
-                        <Link
-                          href={`/classes/${item._id}`}
-                          className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
-                        >
-                          Details
-                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
+                  <ClassCard key={item._id} item={item} index={idx} />
                 ))}
               </div>
             )}

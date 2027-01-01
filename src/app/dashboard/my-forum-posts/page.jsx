@@ -3,14 +3,14 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import StudioLoader from "@/components/StudioLoader";
 import toast from "react-hot-toast";
 import {
   MessageSquare,
   Trash2,
   Heart,
-  PlusCircle,
-  Clock,
-  ArrowRight,
+  Plus,
+  ArrowUpRight,
 } from "lucide-react";
 
 export default function MyForumPostsPage() {
@@ -24,7 +24,7 @@ export default function MyForumPostsPage() {
     })
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        setPosts(data);
+        setPosts(Array.isArray(data) ? data : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -51,106 +51,115 @@ export default function MyForumPostsPage() {
       } else {
         toast.error("Failed to delete post");
       }
-    } catch (err) {
+    } catch {
       toast.error("Error deleting post");
     }
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-[var(--text-main)] flex items-center gap-2">
-            <MessageSquare className="w-6 h-6 text-emerald-400" />
-            My Forum Articles
-          </h1>
-          <p className="text-xs text-[var(--text-muted)] mt-1">
-            Articles and coaching insights published by you on the Community Forum.
+      <div className="border-b border-[var(--border-main)] pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1">
+          <p className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+            Journal archive — {posts.length} articles
           </p>
+          <h1 className="scene-display text-4xl sm:text-5xl text-[var(--text-main)] leading-none">
+            My forum articles
+          </h1>
         </div>
 
         <Link
           href="/dashboard/add-forum-post"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 text-black font-extrabold text-xs self-start"
+          className="btn-studio-primary h-10 px-4 text-xs inline-flex items-center gap-1.5 self-start sm:self-end"
         >
-          <PlusCircle className="w-4 h-4" /> Create Article
+          <Plus className="w-4 h-4" strokeWidth={1.5} />
+          Create article
         </Link>
       </div>
 
-      <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] overflow-hidden shadow-xl">
-        {loading ? (
-          <div className="p-12 text-center">
-            <div className="flex flex-col items-center gap-3 py-8" role="status" aria-label="Loading"><div className="relative w-36 h-[2px] bg-[var(--border-strong)] overflow-hidden rounded-full"><div className="studio-loader-bar absolute inset-y-0 left-0 w-2/5 bg-[var(--accent)] rounded-full" /></div><span className="font-mono text-[11px] text-[var(--text-muted)]">Loading</span></div>
-          </div>
-        ) : posts.length === 0 ? (
-          <div className="p-16 text-center space-y-4">
-            <MessageSquare className="w-12 h-12 text-[var(--text-muted)] mx-auto" />
-            <h3 className="text-base font-bold text-[var(--text-main)]">No Articles Published</h3>
-            <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
-              You haven't written any community articles yet. Share your workout guidance with our athlete base!
-            </p>
-            <Link
-              href="/dashboard/add-forum-post"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs"
+      {loading ? (
+        <StudioLoader label="Loading articles" />
+      ) : posts.length === 0 ? (
+        <div className="py-20 text-center rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] space-y-4">
+          <MessageSquare className="w-8 h-8 text-[var(--text-muted)] mx-auto" strokeWidth={1.5} />
+          <h3 className="text-base font-medium text-[var(--text-main)]">
+            No articles published
+          </h3>
+          <p className="text-xs text-[var(--text-secondary)] max-w-sm mx-auto">
+            Share coaching notes, recovery protocols, and training breakdowns with members.
+          </p>
+          <Link
+            href="/dashboard/add-forum-post"
+            className="btn-studio-primary h-10 px-5 text-xs inline-flex items-center gap-1.5"
+          >
+            Write first post
+          </Link>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((post, idx) => (
+            <article
+              key={post._id}
+              className="group rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-strong)] transition-colors flex flex-col overflow-hidden"
             >
-              Write First Post
-            </Link>
-          </div>
-        ) : (
-          <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <div
-                key={post._id}
-                className="rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] overflow-hidden flex flex-col justify-between hover:border-[var(--border-main)] transition-colors"
-              >
-                <div className="relative h-44 w-full">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-2 left-2 flex items-center gap-1 text-[10px] bg-[var(--bg-main)]/80 text-rose-400 px-2 py-0.5 rounded-full border border-[var(--border-main)]">
-                    <Heart className="w-3 h-3 fill-rose-500 text-rose-500" />
-                    {post.likes?.length || 0} Likes
-                  </div>
+              <div className="relative h-56 w-full overflow-hidden bg-[var(--bg-deep)]">
+                <img
+                  src={post.image || "/images/studio-plates.jpg"}
+                  alt={post.title}
+                  className="w-full h-full object-cover brightness-[0.82] contrast-[1.06] group-hover:brightness-95 transition-[filter] duration-500"
+                />
+                <div className="absolute inset-0 plate-fade pointer-events-none" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[#f2ede4]">
+                  <span className="font-mono text-[11px] tabular-nums opacity-85">
+                    {String(idx + 1).padStart(2, "0")} / {post.authorRole || "Coach"}
+                  </span>
+                  <span className="font-mono text-[11px] tabular-nums opacity-85">
+                    {new Date(post.createdAt).toLocaleDateString()}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                <div className="space-y-2.5">
+                  <h3 className="text-lg font-medium text-[var(--text-main)] leading-snug line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
+                    {post.description}
+                  </p>
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[10px] text-[var(--text-muted)] flex items-center gap-1 mb-1">
-                      <Clock className="w-3 h-3" />
-                      {new Date(post.createdAt).toLocaleDateString()}
-                    </span>
-                    <h3 className="font-bold text-[var(--text-main)] text-sm line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">
-                      {post.description}
-                    </p>
-                  </div>
+                <div className="pt-4 border-t border-[var(--border-main)] flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    <Heart className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    {post.likes?.length || 0} likes
+                  </span>
 
-                  <div className="pt-3 border-t border-[var(--border-main)] mt-4 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(post._id)}
+                      className="h-9 w-9 rounded-lg border border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--negative)] hover:border-[var(--negative)]/40 hover:bg-[var(--bg-elevated)] inline-flex items-center justify-center transition-colors"
+                      title="Delete post"
+                      aria-label="Delete post"
+                    >
+                      <Trash2 className="w-4 h-4" strokeWidth={1.5} />
+                    </button>
+
                     <Link
                       href={`/forum/${post._id}`}
-                      className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1"
+                      className="btn-studio-secondary h-9 px-3.5 text-xs inline-flex items-center gap-1.5"
                     >
-                      Read Post <ArrowRight className="w-3 h-3" />
+                      Read
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                     </Link>
-
-                    <button
-                      onClick={() => handleDelete(post._id)}
-                      className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
-                      title="Delete Post"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
