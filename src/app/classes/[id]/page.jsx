@@ -13,15 +13,15 @@ import {
   Clock,
   Activity,
   Calendar,
-  CheckCircle2,
   Heart,
-  CreditCard,
   ArrowLeft,
-  ShieldCheck,
+  ArrowRight,
+  ArrowUpRight,
   AlertCircle,
-  Flame,
   Video,
-  MessageCircle,
+  MessageSquare,
+  Check,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function ClassDetailsPage({ params }) {
@@ -36,7 +36,6 @@ export default function ClassDetailsPage({ params }) {
   const [isFavorite, setIsFavorite] = useState(false);
   const [favLoading, setFavLoading] = useState(false);
 
-  // Load class info
   useEffect(() => {
     fetch(`${BACKEND_URL}/api/classes/${classId}`)
       .then((res) => {
@@ -53,16 +52,13 @@ export default function ClassDetailsPage({ params }) {
       });
   }, [BACKEND_URL, classId]);
 
-  // Check booking & favorite status for logged-in user
   useEffect(() => {
     if (user && classId) {
-      // 1. Check if already booked
       apiFetch(`/api/bookings/check/${classId}`)
         .then((res) => (res.ok ? res.json() : { booked: false }))
         .then((data) => setIsBooked(Boolean(data.booked)))
         .catch(() => {});
 
-      // 2. Check if in favorites
       apiFetch(`/api/favorites/check/${classId}`)
         .then((res) => (res.ok ? res.json() : { isFavorite: false }))
         .then((data) => setIsFavorite(Boolean(data.isFavorite)))
@@ -70,24 +66,21 @@ export default function ClassDetailsPage({ params }) {
     }
   }, [user, classId, apiFetch]);
 
-  // Handle Book Now Action
   const handleBookNow = () => {
     if (!user) {
-      toast.error("Please login to book a class");
+      toast.error("Please login to subscribe to a class");
       router.push(`/login?redirect=/classes/${classId}`);
       return;
     }
 
     if (isBooked) {
-      toast.error("You have already booked this class");
+      toast.error("You are already enrolled in this class");
       return;
     }
 
-    // Redirect to Payment Page
     router.push(`/payment?classId=${classId}`);
   };
 
-  // Handle Favorite Action
   const handleToggleFavorite = async () => {
     if (!user) {
       toast.error("Please login to save favorites");
@@ -98,10 +91,8 @@ export default function ClassDetailsPage({ params }) {
     setFavLoading(true);
     try {
       if (isFavorite) {
-        // Remove favorite
-        const res = await fetch(`${BACKEND_URL}/api/favorites/${classId}`, {
+        const res = await apiFetch(`/api/favorites/${classId}`, {
           method: "DELETE",
-          credentials: "include",
         });
         if (res.ok) {
           setIsFavorite(false);
@@ -110,22 +101,20 @@ export default function ClassDetailsPage({ params }) {
           toast.error("Failed to remove favorite");
         }
       } else {
-        // Add favorite
-        const res = await fetch(`${BACKEND_URL}/api/favorites`, {
+        const res = await apiFetch("/api/favorites", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          credentials: "include",
           body: JSON.stringify({ classId }),
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (res.ok) {
           setIsFavorite(true);
-          toast.success("Successfully added to your favorites!");
+          toast.success("Saved to your favorites");
         } else {
-          toast.error(data.message || "Failed to add favorite");
+          toast.error(data.message || "Failed to save favorite");
         }
       }
-    } catch (err) {
+    } catch {
       toast.error("Error updating favorite");
     } finally {
       setFavLoading(false);
@@ -136,7 +125,7 @@ export default function ClassDetailsPage({ params }) {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
         <Navbar />
-        <StudioLoader className="flex-1" label="Loading class details" />
+        <StudioLoader className="flex-1" label="Loading session" />
         <Footer />
       </div>
     );
@@ -146,17 +135,17 @@ export default function ClassDetailsPage({ params }) {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
         <Navbar />
-        <div className="flex-1 flex flex-col items-center justify-center py-20 text-center">
-          <AlertCircle className="w-16 h-16 text-rose-500 mb-4" />
-          <h2 className="text-2xl font-bold">Class Not Found</h2>
-          <p className="text-[var(--text-muted)] text-sm mt-1">
-            This training class might have been removed or is pending approval.
+        <div className="flex-1 flex flex-col items-center justify-center py-24 px-6 text-center space-y-4">
+          <AlertCircle className="w-10 h-10 text-[var(--negative)]" strokeWidth={1.5} />
+          <h1 className="scene-display text-5xl text-[var(--text-main)]">
+            Class not found
+          </h1>
+          <p className="text-sm text-[var(--text-secondary)] max-w-sm">
+            This training session may have been removed or is awaiting approval.
           </p>
-          <Link
-            href="/classes"
-            className="mt-6 px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition-colors"
-          >
-            Back to All Classes
+          <Link href="/classes" className="btn-studio-primary h-11 px-6 text-sm inline-flex items-center gap-2 mt-2">
+            <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
+            Back to all classes
           </Link>
         </div>
         <Footer />
@@ -164,117 +153,193 @@ export default function ClassDetailsPage({ params }) {
     );
   }
 
+  const usdPrice = Math.max(0.5, Number(classData.price || 0));
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
-      <Navbar />
+      <Navbar overlay />
 
-      <main className="flex-1 py-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Back link */}
-          <Link
-            href="/classes"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-6"
+      <main className="flex-1">
+        {/* ============================================================
+            FULL-BLEED LOW-KEY SESSION HERO WITH TYPE IN THE SCENE
+            ============================================================ */}
+        <section className="relative min-h-[500px] lg:h-[66svh] lg:max-h-[620px] w-full flex flex-col justify-between overflow-hidden bg-[#0d0d0e] text-[#f2ede4]">
+          <img
+            src={classData.image || "/images/studio-plates.jpg"}
+            alt={classData.name}
+            className="absolute inset-0 w-full h-full object-cover object-center select-none"
+          />
+          <div className="absolute inset-0 hero-vignette pointer-events-none" />
+
+          {/* Atmospheric monumental discipline word in the scene */}
+          <div
+            className="absolute inset-x-0 top-[18%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
+            aria-hidden="true"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to All Classes
-          </Link>
+            <p className="scene-display text-[clamp(5rem,18vw,17rem)] text-[#f2ede4]/[0.06] whitespace-nowrap leading-[0.8] tracking-[0.02em]">
+              {classData.category || "Session"}
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Left Column: Image & Details */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="relative rounded-xl overflow-hidden border border-[var(--border-main)] shadow-lg dark:shadow-2xl h-[380px] sm:h-[440px]">
-                <img
-                  src={classData.image}
-                  alt={classData.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute top-4 left-4 bg-[var(--bg-surface)]/92 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-[var(--accent)] border border-[var(--border-main)] shadow-sm">
-                  {classData.category}
-                </div>
-                <div className="absolute top-4 right-4 bg-[var(--accent)] text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 fill-white" />
-                  {classData.bookingCount || 0} Total Bookings
-                </div>
+          <div className="h-16 shrink-0" />
+
+          {/* Title inside quiet dark negative space */}
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 lg:px-10 py-10 my-auto space-y-5">
+            <Link
+              href="/classes"
+              className="inline-flex items-center gap-2 font-mono text-xs text-[#f2ede4]/70 hover:text-[#f2ede4] transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+              All classes
+            </Link>
+
+            <div className="flex items-center gap-3 font-mono text-xs text-[#f2ede4]/70">
+              <span className="w-8 h-px bg-[#e05a2b]" aria-hidden="true" />
+              <span>01 — {classData.category || "Training session"}</span>
+            </div>
+
+            <h1 className="scene-display text-[clamp(3.6rem,8.5vw,7.6rem)] text-[#f2ede4] leading-[0.86] max-w-4xl">
+              {classData.name}
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#a8a29a] max-w-xl leading-relaxed">
+              Coached by <span className="text-[#f2ede4]">{classData.trainerName}</span> — live studio sessions, structured progression, and direct coach feedback.
+            </p>
+          </div>
+
+          {/* Anchored horizon telemetry strip */}
+          <div className="relative z-10 w-full border-t border-[#f2ede4]/12 bg-[#0d0d0e]/55 backdrop-blur-[2px]">
+            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-4 grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <div>
+                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                  ${usdPrice.toFixed(2)}
+                  <span className="text-xs text-[#a8a29a] font-normal"> / mo</span>
+                </p>
+                <p className="text-xs text-[#a8a29a]">Monthly track</p>
               </div>
+              <div>
+                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                  {classData.duration || "60 mins"}
+                </p>
+                <p className="text-xs text-[#a8a29a]">Session length</p>
+              </div>
+              <div>
+                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4]">
+                  {classData.difficulty || "All levels"}
+                </p>
+                <p className="text-xs text-[#a8a29a]">Intensity tier</p>
+              </div>
+              <div>
+                <p className="font-mono text-lg sm:text-xl font-medium text-[#f2ede4] tabular-nums">
+                  {classData.bookingCount || 0}
+                </p>
+                <p className="text-xs text-[#a8a29a]">Enrolled members</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              {/* Class Description */}
-              <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl space-y-4">
-                <h3 className="text-lg font-bold text-[var(--text-main)]">Session Overview</h3>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+        {/* ============================================================
+            EDITORIAL 12-COLUMN SESSION LEDGER
+            ============================================================ */}
+        <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-14 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left 7 columns: open hairline-structured narrative */}
+            <div className="lg:col-span-7 space-y-14">
+              {/* 01 — Overview */}
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <p className="font-mono text-xs text-[var(--text-muted)]">
+                    01 — Session overview
+                  </p>
+                  <h2 className="scene-display text-4xl sm:text-5xl text-[var(--text-main)]">
+                    About the track
+                  </h2>
+                </div>
+
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line max-w-2xl">
                   {classData.description ||
-                    "Experience comprehensive functional movement, high-energy conditioning, and expert coaching designed to help you break through plateaus and achieve athletic excellence."}
+                    "Structured coaching built around disciplined movement mechanics, progressive overload, and conditioning blocks tailored for measurable athletic improvement."}
                 </p>
 
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[var(--border-main)] text-center">
-                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
-                    <Clock className="w-5 h-5 text-[var(--accent)] mx-auto mb-1" />
-                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
+                {/* Crisp hairline metadata table */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-b border-[var(--border-main)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-main)]">
+                  <div className="py-5 sm:pr-6 space-y-1">
+                    <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono">
+                      <Clock className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
                       Duration
-                    </span>
-                    <span className="text-xs font-bold text-[var(--text-main)]">
+                    </div>
+                    <p className="text-sm font-medium text-[var(--text-main)] tabular-nums">
                       {classData.duration || "60 mins"}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
-                    <Activity className="w-5 h-5 text-rose-500 mx-auto mb-1" />
-                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
+                  <div className="py-5 sm:px-6 space-y-1">
+                    <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono">
+                      <Activity className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
                       Difficulty
-                    </span>
-                    <span className="text-xs font-bold text-[var(--text-main)]">
+                    </div>
+                    <p className="text-sm font-medium text-[var(--text-main)]">
                       {classData.difficulty || "All Levels"}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)]">
-                    <Calendar className="w-5 h-5 text-amber-500 mx-auto mb-1" />
-                    <span className="text-[10px] text-[var(--text-muted)] uppercase font-semibold block">
+                  <div className="py-5 sm:pl-6 space-y-1">
+                    <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-mono">
+                      <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
                       Schedule
-                    </span>
-                    <span className="text-xs font-bold text-[var(--text-main)]">
+                    </div>
+                    <p className="text-sm font-medium text-[var(--text-main)]">
                       {classData.schedule || "Mon, Wed, Fri"}
-                    </span>
+                    </p>
                   </div>
                 </div>
               </div>
 
-              {/* Trainer Profile Card */}
-              <div className="p-6 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <img
-                    src={
-                      classData.trainerImage ||
-                      `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        classData.trainerName || "Trainer"
-                      )}&background=e05a2b&color=fff`
-                    }
-                    alt={classData.trainerName}
-                    className="w-14 h-14 rounded-2xl object-cover border-2 border-[var(--accent)]/40"
-                  />
-                  <div>
-                    <span className="text-[10px] uppercase font-bold text-[var(--accent)] tracking-wider">
-                      Master Instructor
-                    </span>
-                    <h4 className="text-base font-bold text-[var(--text-main)]">
-                      {classData.trainerName}
-                    </h4>
-                    <p className="text-xs text-[var(--text-muted)]">{classData.trainerEmail}</p>
-                  </div>
-                </div>
+              {/* 02 — Lead instructor */}
+              <div className="space-y-5">
+                <p className="font-mono text-xs text-[var(--text-muted)]">
+                  02 — Lead instructor
+                </p>
 
-                <div className="flex items-center gap-2">
-                  <div className="hidden sm:flex items-center gap-1.5 text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1.5 rounded-full border border-[var(--accent)]/20 font-semibold">
-                    <ShieldCheck className="w-4 h-4" /> Verified Coach
+                <div className="border-t border-b border-[var(--border-main)] py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                  <div className="flex items-center gap-5">
+                    <img
+                      src={
+                        classData.trainerImage ||
+                        `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                          classData.trainerName || "Coach"
+                        )}&background=1b1b1e&color=f2ede4`
+                      }
+                      alt={classData.trainerName}
+                      className="w-16 h-16 rounded-lg object-cover border border-[var(--border-main)] shrink-0"
+                    />
+                    <div className="space-y-1 min-w-0">
+                      <div className="flex items-center gap-2 text-xs text-[var(--accent)] font-mono">
+                        <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        Verified coach
+                      </div>
+                      <h3 className="scene-display text-3xl text-[var(--text-main)] leading-none">
+                        {classData.trainerName}
+                      </h3>
+                      <p className="text-xs font-mono text-[var(--text-muted)] truncate">
+                        {classData.trainerEmail}
+                      </p>
+                    </div>
                   </div>
+
                   <Link
                     href={`/dashboard/chat?email=${encodeURIComponent(classData.trainerEmail)}&name=${encodeURIComponent(classData.trainerName)}`}
-                    className="flex items-center gap-1.5 text-xs text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-2 rounded-xl font-semibold active:scale-95 transition-all"
+                    className="btn-studio-secondary h-10 px-4 text-xs inline-flex items-center justify-center gap-2 shrink-0"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" /> Chat with Coach
+                    <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Message coach
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60" strokeWidth={1.5} />
                   </Link>
                 </div>
               </div>
 
-              {/* Athlete Reviews & 5-Star Ratings */}
+              {/* 03 — Athlete reviews */}
               <ClassReviews
                 classId={classId}
                 className={classData?.title || classData?.name}
@@ -282,102 +347,119 @@ export default function ClassDetailsPage({ params }) {
               />
             </div>
 
-            {/* Right Column: Sticky Booking & Actions Card */}
-            <div className="lg:col-span-5">
-              <div className="sticky top-28 p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg dark:shadow-2xl space-y-6">
-                <div>
-                  <span className="text-xs uppercase font-bold text-[var(--accent)] tracking-wider">
-                    Official PulseForge Session
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-main)] mt-1">
+            {/* Right 5 columns: Calm matte sticky subscription ledger */}
+            <aside className="lg:col-span-5">
+              <div className="lg:sticky lg:top-24 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-main)] p-7 sm:p-8 space-y-6">
+                <div className="space-y-1.5 border-b border-[var(--border-main)] pb-6">
+                  <p className="font-mono text-xs text-[var(--accent)]">
+                    Monthly subscription
+                  </p>
+                  <h2 className="scene-display text-4xl sm:text-5xl text-[var(--text-main)] leading-[0.88]">
                     {classData.name}
-                  </h1>
+                  </h2>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-baseline justify-between">
+                {/* Price readout */}
+                <div className="flex items-end justify-between gap-4">
                   <div>
-                    <span className="text-xs text-[var(--text-muted)] block">Single Session Fee</span>
-                    <span className="text-3xl font-black text-[var(--accent)] tabular-nums">
-                      ${classData.price}
-                    </span>
+                    <p className="text-xs text-[var(--text-muted)]">Starting rate</p>
+                    <p className="font-mono text-3xl sm:text-4xl font-medium text-[var(--text-main)] tabular-nums mt-0.5">
+                      ${usdPrice.toFixed(2)}
+                      <span className="text-xs text-[var(--text-muted)] font-normal ml-1.5">
+                        / month
+                      </span>
+                    </p>
                   </div>
-                  <span className="text-xs text-[var(--text-muted)] font-medium">
-                    Includes Gym Access
-                  </span>
+                  <p className="font-mono text-[11px] text-[var(--text-muted)] text-right">
+                    USD &amp; BDT
+                    <br />
+                    via Stripe
+                  </p>
                 </div>
 
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                    <span>Instant confirmation & digital calendar sync</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                    <span>Towel service and locker amenities included</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                    <span>Free cancellation up to 12 hours before session</span>
-                  </div>
-                </div>
+                {/* Inclusion ledger */}
+                <ul className="border-t border-b border-[var(--border-main)] divide-y divide-[var(--border-main)] text-xs text-[var(--text-secondary)]">
+                  <li className="py-3 flex items-center gap-3">
+                    <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.75} />
+                    <span>Live WebRTC workout studio access included</span>
+                  </li>
+                  <li className="py-3 flex items-center gap-3">
+                    <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.75} />
+                    <span>Direct 1-on-1 messaging with Coach {classData.trainerName}</span>
+                  </li>
+                  <li className="py-3 flex items-center gap-3">
+                    <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.75} />
+                    <span>Official Stripe-hosted checkout — cancel anytime</span>
+                  </li>
+                  <li className="py-3 flex items-center gap-3">
+                    <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.75} />
+                    <span>Branded PDF receipt generated immediately</span>
+                  </li>
+                </ul>
 
-                {/* Primary Action: Book Now Button */}
-                <div className="space-y-3 pt-4 border-t border-[var(--border-main)]">
+                {/* Primary & secondary actions */}
+                <div className="space-y-3">
                   <button
                     onClick={handleBookNow}
                     disabled={isBooked}
-                    className={`w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
+                    className={`w-full h-12 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition-colors ${
                       isBooked
-                        ? "bg-[var(--bg-elevated)] text-[var(--text-muted)] cursor-not-allowed border border-[var(--border-main)]"
-                        : "bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shadow-md active:scale-95"
+                        ? "bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-main)] cursor-not-allowed"
+                        : "bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
                     }`}
                   >
-                    <CreditCard className="w-4 h-4" />
-                    {isBooked ? "Already Booked" : "Book Now & Checkout"}
+                    {isBooked ? (
+                      "Subscription active"
+                    ) : (
+                      <>
+                        Subscribe &amp; checkout
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                      </>
+                    )}
                   </button>
 
-                  {/* Join Live Workout Studio CTA */}
                   {isBooked && (
                     <Link
                       href={`/live-class/${classId}`}
-                      className="w-full py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white shadow-md active:scale-95 transition-all"
+                      className="btn-studio-primary w-full h-11 text-xs inline-flex items-center justify-center gap-2"
                     >
-                      <Video className="w-4 h-4" />
-                      <span>Join Live Workout Studio</span>
+                      <Video className="w-4 h-4" strokeWidth={1.5} />
+                      Join live workout studio
                     </Link>
                   )}
 
-                  {/* Secondary Action: Add to Favorites Button */}
                   <button
                     onClick={handleToggleFavorite}
                     disabled={favLoading}
-                    className={`w-full py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 border transition-all ${
+                    className={`w-full h-11 rounded-lg text-xs font-medium border flex items-center justify-center gap-2 transition-colors ${
                       isFavorite
-                        ? "bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20"
-                        : "bg-[var(--bg-elevated)] border-[var(--border-main)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]"
+                        ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-soft)]"
+                        : "border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-main)] hover:bg-[var(--bg-elevated)]"
                     }`}
                   >
                     <Heart
-                      className={`w-4 h-4 ${
-                        isFavorite ? "fill-rose-500 text-rose-500" : ""
-                      }`}
+                      className={`w-3.5 h-3.5 ${isFavorite ? "fill-[var(--accent)]" : ""}`}
+                      strokeWidth={1.5}
                     />
-                    {isFavorite ? "Saved to Favorites (Remove)" : "Add to Favorites"}
+                    {isFavorite ? "Saved in favorites" : "Save to favorites"}
                   </button>
                 </div>
 
                 {!user && (
-                  <p className="text-[11px] text-center text-[var(--text-muted)] pt-2">
-                    Must be signed in to book or favorite.{" "}
-                    <Link href={`/login?redirect=/classes/${classId}`} className="text-[var(--accent)] font-semibold underline">
-                      Log in here
+                  <p className="text-[11px] font-mono text-center text-[var(--text-muted)]">
+                    Sign in required to subscribe.{" "}
+                    <Link
+                      href={`/login?redirect=/classes/${classId}`}
+                      className="text-[var(--text-main)] underline underline-offset-4 hover:text-[var(--accent)]"
+                    >
+                      Log in
                     </Link>
                   </p>
                 )}
               </div>
-            </div>
+            </aside>
           </div>
-        </div>
+        </section>
       </main>
 
       <Footer />

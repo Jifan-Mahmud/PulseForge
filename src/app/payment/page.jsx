@@ -10,15 +10,15 @@ import { useApp } from "@/context/AppContext";
 import toast from "react-hot-toast";
 import {
   ShieldCheck,
-  CheckCircle2,
+  Check,
   Lock,
   ArrowLeft,
   ArrowRight,
-  CreditCard,
   RefreshCw,
   Tag,
   Globe,
   ExternalLink,
+  Video,
 } from "lucide-react";
 
 function PaymentContent() {
@@ -73,7 +73,7 @@ function PaymentContent() {
         if (typeof cfg?.isRealStripe === "boolean") setIsRealStripe(cfg.isRealStripe);
         if (bookingCheck?.booked) setAlreadyBooked(true);
         setLoading(false);
-      } catch (err) {
+      } catch {
         if (cancelled) return;
         toast.error("Failed to load class information");
         router.push("/classes");
@@ -117,7 +117,6 @@ function PaymentContent() {
         return;
       }
 
-      // Official Stripe Checkout Quickstart redirect to checkout.stripe.com
       window.location.assign(data.url);
     } catch (err) {
       const msg = err.message || "Network error starting Stripe Checkout";
@@ -128,168 +127,196 @@ function PaymentContent() {
   };
 
   if (loading || authLoading) {
-    return <StudioLoader className="flex-1" label="Preparing Stripe Checkout" />;
+    return (
+      <>
+        <Navbar />
+        <StudioLoader className="flex-1" label="Preparing Stripe Checkout" />
+      </>
+    );
   }
 
   return (
-    <main className="flex-1 py-12">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link
-          href={`/classes/${classId}`}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" /> Cancel & Return to Class Details
-        </Link>
+    <>
+      <Navbar overlay />
+      <main className="flex-1">
+      {/* ============================================================
+          LOW-KEY EDITORIAL CHECKOUT STAGE
+          ============================================================ */}
+      <section className="relative overflow-hidden bg-[#0d0d0e] text-[#f2ede4] border-b border-[var(--border-main)]">
+        <img
+          src={classData?.image || "/images/studio-plates.jpg"}
+          alt={classData?.name || "PulseForge Checkout"}
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-50 select-none"
+        />
+        <div className="absolute inset-0 hero-vignette pointer-events-none" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Subscription Summary */}
-          <div className="lg:col-span-5 p-6 sm:p-7 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-sm dark:shadow-xl space-y-6">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--accent)] font-medium">
-                  Monthly Subscription
-                </span>
-                <h2 className="text-xl font-black text-[var(--text-main)] mt-1">
-                  {classData?.name}
-                </h2>
+        <div
+          className="absolute inset-x-0 bottom-[-14%] pointer-events-none select-none overflow-hidden px-4 sm:px-8"
+          aria-hidden="true"
+        >
+          <p className="scene-display text-[clamp(5rem,17vw,15rem)] text-[#f2ede4]/[0.055] whitespace-nowrap leading-[0.8]">
+            Checkout
+          </p>
+        </div>
+
+        <div className="h-16 shrink-0" />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16 space-y-4">
+          <Link
+            href={`/classes/${classId}`}
+            className="inline-flex items-center gap-2 font-mono text-xs text-[#f2ede4]/70 hover:text-[#f2ede4] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Back to {classData?.name || "class"}
+          </Link>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-3 font-mono text-xs text-[#f2ede4]/70">
+                <span className="w-8 h-px bg-[#e05a2b]" aria-hidden="true" />
+                <span>Stripe hosted checkout · Monthly subscription</span>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/25 shrink-0">
-                Recurring
-              </span>
+              <h1 className="scene-display text-[clamp(3.2rem,7vw,6.2rem)] text-[#f2ede4] leading-[0.86]">
+                Complete enrollment
+              </h1>
             </div>
 
-            <div className="relative h-44 rounded-xl overflow-hidden border border-[var(--border-main)]">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#f2ede4]/75">
+              <ShieldCheck className="w-4 h-4 text-[#e05a2b]" strokeWidth={1.5} />
+              <span>PCI-DSS Level 1 · Hosted by Stripe</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          ARCHITECTURAL 12-COLUMN CHECKOUT LEDGER
+          ============================================================ */}
+      <section className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 5 columns: Subscription Order Ledger */}
+          <aside className="lg:col-span-5 space-y-6">
+            <div className="space-y-2">
+              <p className="font-mono text-xs text-[var(--text-muted)]">
+                01 — Order summary
+              </p>
+              <h2 className="scene-display text-4xl text-[var(--text-main)] leading-[0.9]">
+                {classData?.name}
+              </h2>
+            </div>
+
+            <div className="aspect-[16/10] w-full rounded-lg overflow-hidden border border-[var(--border-main)] bg-[#0d0d0e]">
               <img
-                src={classData?.image}
+                src={classData?.image || "/images/studio-plates.jpg"}
                 alt={classData?.name}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--bg-surface)]/92 text-[var(--text-main)] border border-[var(--border-main)] shadow-sm">
-                {classData?.category}
-              </span>
             </div>
 
-            <div className="space-y-2.5 text-xs text-[var(--text-secondary)]">
-              <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-main)]">
-                <span className="text-[var(--text-muted)]">Master Coach</span>
-                <span className="font-semibold text-[var(--text-main)]">
-                  {classData?.trainerName}
-                </span>
+            <dl className="border-t border-b border-[var(--border-main)] divide-y divide-[var(--border-main)] text-xs">
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[var(--text-muted)]">Discipline</dt>
+                <dd className="font-medium text-[var(--text-main)]">{classData?.category}</dd>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-main)]">
-                <span className="text-[var(--text-muted)]">Duration</span>
-                <span className="font-semibold text-[var(--text-main)]">
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[var(--text-muted)]">Lead coach</dt>
+                <dd className="font-medium text-[var(--text-main)]">{classData?.trainerName}</dd>
+              </div>
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[var(--text-muted)]">Duration</dt>
+                <dd className="font-medium text-[var(--text-main)] tabular-nums">
                   {classData?.duration || "60 mins"}
-                </span>
+                </dd>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-main)]">
-                <span className="text-[var(--text-muted)]">Schedule</span>
-                <span className="font-semibold text-[var(--text-main)]">
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[var(--text-muted)]">Schedule</dt>
+                <dd className="font-medium text-[var(--text-main)]">
                   {classData?.schedule || "Weekly sessions"}
-                </span>
+                </dd>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-main)]">
-                <span className="text-[var(--text-muted)]">Billing Cycle</span>
-                <span className="font-semibold text-[var(--text-main)]">
-                  Billed Monthly (Cancel Anytime)
-                </span>
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[var(--text-muted)]">Billing cycle</dt>
+                <dd className="font-medium text-[var(--text-main)]">Monthly · Cancel anytime</dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="pt-2 flex items-baseline justify-between">
+            <div className="flex items-end justify-between gap-4 pt-1">
               <div>
-                <span className="text-xs font-medium text-[var(--text-muted)] block">
-                  Due today
-                </span>
-                <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                  {currency.toUpperCase()} subscription
-                </span>
-              </div>
-              <div className="text-right">
-                <span className="text-3xl font-black text-[var(--text-main)] tabular-nums">
-                  {formattedPrice}
-                </span>
-                <span className="text-xs text-[var(--text-muted)] font-medium ml-1">
-                  / month
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Official Stripe Hosted Checkout Launcher */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg dark:shadow-2xl space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h1 className="text-xl sm:text-2xl font-black text-[var(--text-main)] flex items-center gap-2.5">
-                  <CreditCard className="w-5 h-5 text-[var(--accent)]" />
-                  Stripe Hosted Checkout
-                </h1>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
-                  Official Stripe-hosted subscription checkout page with encrypted payment handling.
+                <p className="font-mono text-xs text-[var(--text-muted)]">Due today</p>
+                <p className="font-mono text-[11px] text-[var(--text-muted)] uppercase mt-0.5">
+                  {currency} recurring plan
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full border border-[var(--accent)]/25 font-semibold">
-                <ShieldCheck className="w-4 h-4" /> PCI-DSS Level 1
-              </div>
+              <p className="font-mono text-3xl sm:text-4xl font-medium text-[var(--text-main)] tabular-nums">
+                {formattedPrice}
+                <span className="text-xs text-[var(--text-muted)] font-normal ml-1">/mo</span>
+              </p>
             </div>
+          </aside>
 
+          {/* Right 7 columns: Currency & Hosted Redirect Control */}
+          <div className="lg:col-span-7 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-main)] p-7 sm:p-10 space-y-8">
             {alreadyBooked ? (
-              <div className="p-8 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-center space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-7 h-7" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-[var(--text-main)]">
-                    Subscription Already Active
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)] mt-1.5 max-w-sm mx-auto">
-                    You already have an active enrollment for this class. Manage your sessions or join live streams from your dashboard.
+              <div className="py-6 space-y-6">
+                <div className="space-y-2">
+                  <p className="inline-flex items-center gap-2 font-mono text-xs text-[var(--positive)]">
+                    <Check className="w-3.5 h-3.5" strokeWidth={2} />
+                    Active enrollment
+                  </p>
+                  <h2 className="scene-display text-4xl sm:text-5xl text-[var(--text-main)]">
+                    Subscription active
+                  </h2>
+                  <p className="text-sm text-[var(--text-secondary)] max-w-md leading-relaxed">
+                    You already hold an active enrollment for {classData?.name}. Open your booked classes to download your PDF receipt or join the live studio.
                   </p>
                 </div>
-                <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+
+                <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/dashboard/booked-classes"
-                    className="btn-studio-primary py-2.5 px-5 text-xs inline-flex items-center justify-center gap-1.5"
+                    className="btn-studio-primary h-11 px-5 text-xs inline-flex items-center gap-2"
                   >
-                    View Booked Classes <ArrowRight className="w-3.5 h-3.5" />
+                    Booked classes
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </Link>
                   <Link
                     href={`/live-class/${classId}`}
-                    className="btn-studio-secondary py-2.5 px-5 text-xs inline-flex items-center justify-center"
+                    className="btn-studio-secondary h-11 px-5 text-xs inline-flex items-center gap-2"
                   >
-                    Join Live Studio
+                    <Video className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Join live studio
                   </Link>
                 </div>
               </div>
             ) : (
               <>
-                {/* Currency Switcher: USD + BDT */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <label className="text-xs font-semibold text-[var(--text-main)] flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[var(--accent)]" />
-                      Select Billing Currency
-                    </label>
+                {/* 02 — Billing currency */}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-mono text-xs text-[var(--text-muted)] flex items-center gap-2">
+                      <Globe className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={1.5} />
+                      02 — Select billing currency
+                    </p>
                     <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
                       1 USD ≈ {exchangeRateBdt} BDT
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <button
                       type="button"
                       onClick={() => {
                         setCurrency("usd");
                         setCheckoutError("");
                       }}
-                      className={`p-4 rounded-xl border text-left transition-all ${
+                      className={`p-5 rounded-lg border text-left transition-colors ${
                         currency === "usd"
-                          ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--text-main)]"
-                          : "bg-[var(--bg-input)] border-[var(--border-main)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                          ? "bg-[var(--accent-soft)] border-[var(--accent)]"
+                          : "bg-[var(--bg-input)] border-[var(--border-main)] hover:border-[var(--border-strong)]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold text-[var(--text-main)]">
+                        <span className="font-mono text-xs font-medium text-[var(--text-main)]">
                           USD ($)
                         </span>
                         <span
@@ -300,11 +327,11 @@ function PaymentContent() {
                           }`}
                         />
                       </div>
-                      <p className="text-xl font-black text-[var(--text-main)] mt-2 tabular-nums">
+                      <p className="font-mono text-2xl font-medium text-[var(--text-main)] mt-3 tabular-nums">
                         ${usdPrice.toFixed(2)}
-                        <span className="text-xs font-normal text-[var(--text-muted)]"> / month</span>
+                        <span className="text-xs font-normal text-[var(--text-muted)] ml-1">/ mo</span>
                       </p>
-                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                      <p className="text-xs text-[var(--text-muted)] mt-1">
                         US Dollar · International cards
                       </p>
                     </button>
@@ -315,14 +342,14 @@ function PaymentContent() {
                         setCurrency("bdt");
                         setCheckoutError("");
                       }}
-                      className={`p-4 rounded-xl border text-left transition-all ${
+                      className={`p-5 rounded-lg border text-left transition-colors ${
                         currency === "bdt"
-                          ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--text-main)]"
-                          : "bg-[var(--bg-input)] border-[var(--border-main)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
+                          ? "bg-[var(--accent-soft)] border-[var(--accent)]"
+                          : "bg-[var(--bg-input)] border-[var(--border-main)] hover:border-[var(--border-strong)]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold text-[var(--text-main)]">
+                        <span className="font-mono text-xs font-medium text-[var(--text-main)]">
                           BDT (৳)
                         </span>
                         <span
@@ -333,87 +360,95 @@ function PaymentContent() {
                           }`}
                         />
                       </div>
-                      <p className="text-xl font-black text-[var(--text-main)] mt-2 tabular-nums">
+                      <p className="font-mono text-2xl font-medium text-[var(--text-main)] mt-3 tabular-nums">
                         ৳{bdtPrice.toLocaleString("en-US")}
-                        <span className="text-xs font-normal text-[var(--text-muted)]"> / month</span>
+                        <span className="text-xs font-normal text-[var(--text-muted)] ml-1">/ mo</span>
                       </p>
-                      <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                        Bangladeshi Taka · Charged via Stripe
+                      <p className="text-xs text-[var(--text-muted)] mt-1">
+                        Bangladeshi Taka · Stripe hosted
                       </p>
                     </button>
                   </div>
                 </div>
 
-                {/* What's included on Stripe's Hosted Page */}
-                <div className="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-                    <RefreshCw className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                {/* 03 — Hosted Checkout Details */}
+                <div className="border-t border-b border-[var(--border-main)] divide-y divide-[var(--border-main)] text-xs text-[var(--text-secondary)]">
+                  <div className="py-3.5 flex items-center gap-3">
+                    <RefreshCw className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                     <span>Recurring monthly subscription verified server-side via Stripe</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-                    <Tag className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                  <div className="py-3.5 flex items-center gap-3">
+                    <Tag className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                     <span>Promotion and coupon codes supported directly on Stripe Checkout</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-                    <Lock className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                  <div className="py-3.5 flex items-center gap-3">
+                    <Lock className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
                     <span>
-                      Card details stay strictly on Stripe (<span className="font-mono">checkout.stripe.com</span>) — never on our servers
+                      Card details stay strictly on{" "}
+                      <span className="font-mono text-[var(--text-main)]">checkout.stripe.com</span>{" "}
+                      — never on our servers
                     </span>
                   </div>
                 </div>
 
                 {!isRealStripe && (
-                  <div className="p-3 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-xs text-[var(--accent)]">
-                    Demo mode is active locally because <code className="font-mono">STRIPE_SECRET_KEY</code> is not set in <code className="font-mono">backend/.env</code>. Production uses the live Stripe Hosted Checkout page.
-                  </div>
+                  <p className="p-3.5 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent)]/25 text-xs text-[var(--accent)]">
+                    Local demo mode is active because <code className="font-mono">STRIPE_SECRET_KEY</code> is not set in <code className="font-mono">backend/.env</code>. Production redirects to Stripe Checkout.
+                  </p>
                 )}
 
                 {checkoutError && (
-                  <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-[var(--negative)]">
+                  <p className="p-3.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-[var(--negative)]">
                     {checkoutError}
-                  </div>
+                  </p>
                 )}
 
-                {/* Primary Redirect CTA */}
-                <button
-                  type="button"
-                  onClick={handleHostedCheckout}
-                  disabled={redirecting}
-                  className="w-full py-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-bold text-sm shadow-md active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
-                >
-                  {redirecting ? (
-                    <>
-                      <StudioLoader compact label="Redirecting to Stripe" />
-                      Redirecting to Stripe Checkout...
-                    </>
-                  ) : (
-                    <>
-                      <Lock className="w-4 h-4" />
-                      Subscribe {formattedPrice}/month via Stripe
-                      <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                    </>
-                  )}
-                </button>
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={handleHostedCheckout}
+                    disabled={redirecting}
+                    className="w-full h-12 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                  >
+                    {redirecting ? (
+                      <>
+                        <StudioLoader compact label="Redirecting to Stripe" />
+                        Redirecting to Stripe Checkout
+                      </>
+                    ) : (
+                      <>
+                        <Lock className="w-4 h-4" strokeWidth={1.5} />
+                        Subscribe {formattedPrice}/month via Stripe
+                        <ExternalLink className="w-3.5 h-3.5 opacity-80" strokeWidth={1.5} />
+                      </>
+                    )}
+                  </button>
 
-                <p className="text-[11px] text-center text-[var(--text-muted)] leading-relaxed">
-                  You will be redirected to <span className="font-mono">checkout.stripe.com</span> to complete your{" "}
-                  <strong className="text-[var(--text-main)]">{currency.toUpperCase()}</strong> monthly subscription for{" "}
-                  <span className="font-mono">{user?.email}</span>.
-                </p>
+                  <p className="text-[11px] font-mono text-center text-[var(--text-muted)]">
+                    Billing account: {user?.email} · Currency: {currency.toUpperCase()}
+                  </p>
+                </div>
               </>
             )}
           </div>
         </div>
-      </div>
+      </section>
     </main>
+    </>
   );
 }
 
 export default function PaymentPage() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-main)] transition-colors">
-      <Navbar />
-      <Suspense fallback={<StudioLoader className="flex-1" label="Preparing Stripe Checkout" />}>
+      <Suspense
+        fallback={
+          <>
+            <Navbar />
+            <StudioLoader className="flex-1" label="Preparing Stripe Checkout" />
+          </>
+        }
+      >
         <PaymentContent />
       </Suspense>
       <Footer />

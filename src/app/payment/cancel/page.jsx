@@ -6,48 +6,45 @@ import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StudioLoader from "@/components/StudioLoader";
-import { XCircle, ArrowLeft, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 function CancelContent() {
   const searchParams = useSearchParams();
   const classId = searchParams.get("classId");
 
   return (
-    <main className="flex-1 flex items-center justify-center py-16 px-4">
-      <div className="w-full max-w-lg p-8 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] shadow-lg text-center space-y-6">
-        <div className="w-14 h-14 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-strong)] text-[var(--text-muted)] flex items-center justify-center mx-auto">
-          <XCircle className="w-8 h-8" />
-        </div>
-
-        <div className="space-y-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)] block">
-            Checkout Canceled
-          </span>
-          <h1 className="text-2xl font-black text-[var(--text-main)]">
-            No Charge Was Made
+    <main className="flex-1">
+      <section className="border-b border-[var(--border-main)] bg-[var(--bg-deep)] py-16 lg:py-24">
+        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-4">
+          <div className="flex items-center gap-3 font-mono text-xs text-[var(--text-muted)]">
+            <span className="w-8 h-px bg-[var(--accent)]" aria-hidden="true" />
+            <span>Stripe checkout canceled</span>
+          </div>
+          <h1 className="scene-display text-[clamp(3.6rem,8vw,6.8rem)] text-[var(--text-main)] leading-[0.86]">
+            No charge made
           </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            You canceled the Stripe Checkout session before confirming your subscription. You can return anytime and choose USD or BDT.
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-lg leading-relaxed">
+            You exited the Stripe Checkout page before confirming your subscription. Return anytime to choose USD or BDT.
           </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-          <Link
-            href={classId ? `/payment?classId=${encodeURIComponent(classId)}` : "/classes"}
-            className="btn-studio-primary px-5 py-2.5 text-xs inline-flex items-center justify-center gap-2"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Try Checkout Again
-          </Link>
-          <Link
-            href={classId ? `/classes/${encodeURIComponent(classId)}` : "/classes"}
-            className="btn-studio-secondary px-5 py-2.5 text-xs inline-flex items-center justify-center gap-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            {classId ? "Back to Class" : "Browse Classes"}
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 pt-4">
+            <Link
+              href={classId ? `/payment?classId=${encodeURIComponent(classId)}` : "/classes"}
+              className="h-11 px-6 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium inline-flex items-center gap-2 transition-colors"
+            >
+              Try checkout again
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </Link>
+            <Link
+              href={classId ? `/classes/${encodeURIComponent(classId)}` : "/classes"}
+              className="btn-studio-secondary h-11 px-6 text-xs inline-flex items-center gap-2"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
+              {classId ? "Back to class" : "Browse classes"}
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
