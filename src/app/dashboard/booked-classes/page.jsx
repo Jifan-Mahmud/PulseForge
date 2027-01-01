@@ -37,6 +37,9 @@ export default function BookedClassesPage() {
         trainerName: b.trainerName || "Certified Master Trainer",
         schedule: b.schedule || "Scheduled Session",
         price: b.price || 49.99,
+        currency: b.currency || "usd",
+        billingMode: b.billingMode || "one-time",
+        billingInterval: b.billingInterval || null,
         date: new Date(b.paidAt || b.createdAt || Date.now()).toLocaleDateString("en-US", {
           year: "numeric",
           month: "long",
@@ -121,8 +124,15 @@ export default function BookedClassesPage() {
                         {b.schedule}
                       </span>
                     </td>
-                    <td className="py-4 px-6 font-bold text-emerald-400">
-                      ${b.price}
+                    <td className="py-4 px-6 font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
+                      {String(b.currency || "usd").toLowerCase() === "bdt"
+                        ? `৳${Number(b.price || 0).toLocaleString("en-US")}`
+                        : `$${b.price}`}
+                      {b.billingMode === "subscription" && (
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] block">
+                          / {b.billingInterval || "month"}
+                        </span>
+                      )}
                     </td>
                     <td className="py-4 px-6 text-right">
                       <div className="flex items-center justify-end gap-2">

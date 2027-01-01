@@ -13,8 +13,17 @@ export function generateInvoicePDF({
   trainerName = "Certified Coach",
   schedule = "Mon, Wed, Fri • 07:00 AM",
   price = 49.99,
+  currency = "usd",
+  billingMode = "one-time",
+  billingInterval = null,
   date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
 }) {
+  const isBdt = String(currency || "usd").toLowerCase() === "bdt";
+  const currencyCode = isBdt ? "BDT" : "USD";
+  const formattedPrice = isBdt
+    ? `BDT ${Number(price).toLocaleString("en-US")}`
+    : `$${Number(price).toFixed(2)}`;
+  const isSubscription = billingMode === "subscription" || Boolean(billingInterval);
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -63,7 +72,7 @@ export function generateInvoicePDF({
   doc.setTextColor(100, 116, 139);
   doc.text(`Invoice No: INV-${bookingId.slice(-8).toUpperCase()}`, 18, 63);
   doc.text(`Issue Date: ${date}`, 18, 69);
-  doc.text(`Payment Gateway: Stripe Card Checkout`, 18, 75);
+  doc.text(`Payment Gateway: ${isSubscription ? "Stripe Hosted Checkout (Monthly)" : "Stripe Checkout"}`, 18, 75);
   doc.text(`Transaction Ref: ${transactionId}`, 18, 81);
 
   // Customer Details (Right Aligned)
@@ -93,7 +102,7 @@ export function generateInvoicePDF({
   doc.text("DESCRIPTION / TRAINING PROGRAM", 22, 101.5);
   doc.text("TRAINER", 108, 101.5);
   doc.text("SCHEDULE", 140, 101.5);
-  doc.text("AMOUNT (USD)", pageWidth - 45, 101.5);
+  doc.text(`AMOUNT (${currencyCode})`, pageWidth - 45, 101.5);
 
   // Table Row
   doc.setFont("helvetica", "bold");
@@ -111,7 +120,7 @@ export function generateInvoicePDF({
   doc.setTextColor(51, 65, 85);
   doc.text(trainerName, 108, 114);
   doc.text(schedule.length > 20 ? schedule.substring(0, 18) + "..." : schedule, 140, 114);
-  doc.text(`$${Number(price).toFixed(2)}`, pageWidth - 40, 114);
+  doc.text(formattedPrice, pageWidth - 42, 114);
 
   // Table Bottom Line
   doc.setDrawColor(226, 232, 240);
@@ -123,13 +132,13 @@ export function generateInvoicePDF({
   doc.setFontSize(9);
   doc.setTextColor(100, 116, 139);
   doc.text("Subtotal:", pageWidth - 70, totalsY);
-  doc.text(`$${Number(price).toFixed(2)}`, pageWidth - 25, totalsY, { align: "right" });
+  doc.text(formattedPrice, pageWidth - 25, totalsY, { align: "right" });
 
   doc.text("Platform Processing Fee:", pageWidth - 70, totalsY + 6);
-  doc.text("$0.00", pageWidth - 25, totalsY + 6, { align: "right" });
+  doc.text(isBdt ? "BDT 0" : "$0.00", pageWidth - 25, totalsY + 6, { align: "right" });
 
   doc.text("Sales Tax (VAT 0%):", pageWidth - 70, totalsY + 12);
-  doc.text("$0.00", pageWidth - 25, totalsY + 12, { align: "right" });
+  doc.text(isBdt ? "BDT 0" : "$0.00", pageWidth - 25, totalsY + 12, { align: "right" });
 
   // Grand Total Box
   doc.setFillColor(249, 115, 22); // orange-500
@@ -138,8 +147,8 @@ export function generateInvoicePDF({
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10.5);
-  doc.text("TOTAL PAID:", pageWidth - 70, totalsY + 25.5);
-  doc.text(`$${Number(price).toFixed(2)}`, pageWidth - 22, totalsY + 25.5, { align: "right" });
+  doc.text(isSubscription ? "PAID / MO:" : "TOTAL PAID:", pageWidth - 70, totalsY + 25.5);
+  doc.text(formattedPrice, pageWidth - 22, totalsY + 25.5, { align: "right" });
 
   // 5. Verification Seal & Notes
   doc.setFillColor(248, 250, 252);

@@ -63,14 +63,21 @@ export default function TransactionsPage() {
               <tbody className="divide-y divide-[var(--border-main)]">
                 {transactions.map((tx) => (
                   <tr key={tx._id} className="hover:bg-[var(--bg-elevated)] transition-colors">
-                    <td className="py-4 px-6 font-mono text-slate-200">
+                    <td className="py-4 px-6 font-mono text-[var(--text-secondary)]">
                       {tx.userEmail}
                     </td>
                     <td className="py-4 px-6 font-semibold text-[var(--text-main)]">
                       {tx.className}
                     </td>
-                    <td className="py-4 px-6 font-bold text-emerald-400">
-                      ${tx.price}
+                    <td className="py-4 px-6 font-bold text-[var(--positive)] tabular-nums">
+                      {String(tx.currency || "usd").toLowerCase() === "bdt"
+                        ? `৳${Number(tx.price || 0).toLocaleString("en-US")}`
+                        : `$${tx.price}`}
+                      {tx.billingMode === "subscription" && (
+                        <span className="text-[10px] font-mono text-[var(--text-muted)] ml-1">
+                          / {tx.billingInterval || "mo"}
+                        </span>
+                      )}
                     </td>
                     <td className="py-4 px-6 text-[var(--text-muted)]">
                       <span className="flex items-center gap-1.5">
